@@ -1,7 +1,7 @@
 ﻿export const environment = {
   production: true,
   defaultTitle: 'turnierplan.NET',
-  version: '2026.3.2',
+  version: '2026.3.3',
   originOverwrite: undefined,
   includeE2EData: false,
   doUpdatesCheck: true,
