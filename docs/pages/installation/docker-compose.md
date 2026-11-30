@@ -16,7 +16,7 @@ services:
     restart: unless-stopped
 
   turnierplan.application:
-    image: ghcr.io/turnierplan-net/turnierplan:2026.3.2
+    image: ghcr.io/turnierplan-net/turnierplan:2026.3.3
     depends_on:
       - turnierplan.database
     environment:
