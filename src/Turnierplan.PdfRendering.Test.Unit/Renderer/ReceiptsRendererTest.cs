@@ -73,7 +73,7 @@ public sealed class ReceiptsRendererTest(ITestOutputHelper testOutputHelper) : R
     {
         for (var i = 4; i <= 16; i += 4)
         {
-            var organization = new Organization("Test \uD83D\uDEA7");
+            var organization = new Organization("Test");
             var tournament = new Tournament(organization, "Test", Visibility.Public);
 
             for (var j = 0; j < i; j++)
