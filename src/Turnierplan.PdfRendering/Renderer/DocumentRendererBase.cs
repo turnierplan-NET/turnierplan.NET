@@ -7,21 +7,30 @@ using Turnierplan.PdfRendering.Tracing;
 
 namespace Turnierplan.PdfRendering.Renderer;
 
-public abstract class DocumentRendererBase<T> : IDocumentRenderer
-    where T : IDocumentConfiguration
+public abstract class DocumentRendererBase : IDocumentRenderer
 {
-    private readonly Lock _lock = new();
-    private bool _renderCalled;
+    protected static readonly string[] DefaultFontFamilies = ["Lato", "Noto Emoji"];
 
     private protected DocumentRendererBase()
     {
     }
 
-    public Type DocumentConfigurationType => typeof(T);
+    public abstract Type DocumentConfigurationType { get; }
+
+    public abstract void Render(Tournament tournament, IDocumentConfiguration configuration, ILocalization localization, Stream destination);
+}
+
+public abstract class DocumentRendererBase<T> : DocumentRendererBase
+    where T : IDocumentConfiguration
+{
+    private readonly Lock _lock = new();
+    private bool _renderCalled;
+
+    public override Type DocumentConfigurationType => typeof(T);
 
     protected Activity? CurrentActivity { get; private set; }
 
-    public void Render(Tournament tournament, IDocumentConfiguration configuration, ILocalization localization, Stream destination)
+    public override void Render(Tournament tournament, IDocumentConfiguration configuration, ILocalization localization, Stream destination)
     {
         lock (_lock)
         {

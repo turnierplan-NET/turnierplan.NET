@@ -26,7 +26,7 @@ public sealed partial class ReceiptsRenderer(IImageStorage imageStorage) : Docum
                 page.Size(PageSizes.A6);
                 page.Margin(1, Unit.Centimetre);
                 page.PageColor(Colors.White);
-                page.DefaultTextStyle(x => x.FontSize(8));
+                page.DefaultTextStyle(x => x.FontSize(8).FontFamily(DefaultFontFamilies));
 
                 page.Content().Column(baseColumn =>
                 {
@@ -69,7 +69,7 @@ public sealed partial class ReceiptsRenderer(IImageStorage imageStorage) : Docum
 
                             column.Item().PaddingTop(10, Unit.Millimetre).AlignCenter().Text(text =>
                             {
-                                text.DefaultTextStyle(x => x.FontSize(10));
+                                text.DefaultTextStyle(x => x.FontSize(10).FontFamily(DefaultFontFamilies));
                                 text.Span(localization.Get("Documents.Receipts.Line1"));
                                 text.Line(localization.Get("Documents.Receipts.Amount", entry.Amount, configuration.Currency)).Underline();
                                 text.Line(localization.Get("Documents.Receipts.Line2"));
