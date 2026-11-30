@@ -73,7 +73,7 @@ public sealed class ReceiptsRendererTest(ITestOutputHelper testOutputHelper) : R
     {
         for (var i = 4; i <= 16; i += 4)
         {
-            var organization = new Organization("Test");
+            var organization = new Organization("Test \uD83D\uDEA7");
             var tournament = new Tournament(organization, "Test", Visibility.Public);
 
             for (var j = 0; j < i; j++)
@@ -83,6 +83,16 @@ public sealed class ReceiptsRendererTest(ITestOutputHelper testOutputHelper) : R
 
             AssertRender(tournament, new ReceiptsDocumentConfiguration());
         }
+    }
+
+    [Fact]
+    public void ReceiptsRenderer___Render_Receipts_When_Team_Name_Contains_Emoji___Works_As_Expected()
+    {
+        var organization = new Organization("Test");
+        var tournament = new Tournament(organization, "Test", Visibility.Public);
+        tournament.AddTeam("Test \uD83D\uDEA7"); // Unicode emoji
+
+        AssertRender(tournament, new ReceiptsDocumentConfiguration());
     }
 
     [Theory]

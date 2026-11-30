@@ -125,6 +125,32 @@ public sealed class MatchPlanRendererTest(ITestOutputHelper testOutputHelper) : 
     }
 
     [Fact]
+    public void MatchPlanRenderer___Render_Match_Plan_When_Team_Name_Contains_Emoji___Works_As_Expected()
+    {
+        var organization = new Organization("Test");
+        var tournament = new Tournament(organization, "Test", Visibility.Public);
+
+        var group = tournament.AddGroup('A');
+        group.DisplayName = "Gruppe \uD83D\uDEA7"; // Unicode emoji
+
+        var team1 = tournament.AddTeam("Team \uD83C\uDF4B 1"); // Unicode emoji (fruit)
+        var team2 = tournament.AddTeam("Team \uD83C\uDDE7\uD83C\uDDE6 2"); // Unicode emoji (country flag)
+        tournament.AddGroupParticipant(group, team1);
+        tournament.AddGroupParticipant(group, team2);
+
+        tournament.GenerateMatchPlan(new MatchPlanConfiguration
+        {
+            GroupRoundConfig = new GroupRoundConfig
+            {
+                GroupMatchOrder = GroupMatchOrder.Sequential,
+                GroupPhaseRounds = 1
+            }
+        });
+
+        AssertRender(tournament, new MatchPlanDocumentConfiguration());
+    }
+
+    [Fact]
     public void MatchPlanRenderer___GetPublicTournamentUrl___Returns_Correct_Result()
     {
         var tournamentId = new PublicId(12544539674150040574);

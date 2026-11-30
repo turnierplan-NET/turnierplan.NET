@@ -25,7 +25,7 @@ public sealed class MatchPlanRenderer(IImageStorage imageStorage, IApplicationUr
                 page.MarginHorizontal(19, Unit.Millimetre);
                 page.MarginVertical(1.5f, Unit.Centimetre);
                 page.PageColor(Colors.White);
-                page.DefaultTextStyle(x => x.FontSize(8));
+                page.DefaultTextStyle(x => x.FontSize(8).FontFamily(DefaultFontFamilies));
 
                 page.Content().Column(column =>
                 {
