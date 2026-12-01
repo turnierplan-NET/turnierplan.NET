@@ -5,6 +5,7 @@ using Turnierplan.Server.Domain.Projects;
 using Turnierplan.Server.Domain.RoleAssignments;
 using Turnierplan.Server.Domain.Tournaments;
 using Turnierplan.Server.Domain.Users;
+using Turnierplan.Server.Domain.Venues;
 using Turnierplan.Server.Infrastructure.Database.EntityTypeConfigurations;
 
 namespace Turnierplan.Server.Infrastructure.Database;
@@ -39,6 +40,10 @@ internal sealed class TurnierplanContext : DbContext
 
     public DbSet<User> Users { get; set; } = null!;
 
+    public DbSet<Venue> Venues { get; set; } = null!;
+
+    public DbSet<RoleAssignment<Venue>> VenueRoleAssignments { get; set; } = null!;
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -49,10 +54,12 @@ internal sealed class TurnierplanContext : DbContext
         modelBuilder.ApplyConfiguration(new ProjectEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new TournamentEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new UserEntityTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new VenueEntityTypeConfiguration());
 
         modelBuilder.ApplyConfiguration(new RoleAssignmentEntityTypeConfiguration<ApiKey>("api_key"));
         modelBuilder.ApplyConfiguration(new RoleAssignmentEntityTypeConfiguration<Organization>());
         modelBuilder.ApplyConfiguration(new RoleAssignmentEntityTypeConfiguration<Project>());
         modelBuilder.ApplyConfiguration(new RoleAssignmentEntityTypeConfiguration<Tournament>());
+        modelBuilder.ApplyConfiguration(new RoleAssignmentEntityTypeConfiguration<Venue>());
     }
 }
