@@ -82,6 +82,7 @@
 [ ] Check if the 'turnierplan_temporary.user_mapping' is necessary
 [ ] Integrate DDL for schema and update test bash script accordingly
 [ ] Add all tables to assertions.sql in tests
+[ ] Add test case for when the IDs column of any table contain gaps (because of deleted entities for example)
 */
 -- Delete all existing data from the v2 tables | THIS PART WILL BE REPLACED WITH EF CORE DDL!!!
 -- TODO: REmove the "if not exists part"
@@ -103,6 +104,11 @@ delete
 from turnierplan_v2.api_key_request;
 delete
 from turnierplan_v2.api_key_role_assignment;
+
+delete
+from turnierplan_v2.tournament;
+delete
+from turnierplan_v2.tournament_role_assignment;
 
 delete
 from turnierplan_v2.project;
@@ -332,8 +338,9 @@ where source_table = 'IAM_Folder';
 
 -- Migrate existing tournaments w/o a folder into the corresponding organization's default project
 
-insert into turnierplan_v2.tournament (public_id, created_at, name, visibility, project_id)
-select "Tournaments"."PublicId",
+insert into turnierplan_v2.tournament (id, public_id, created_at, name, visibility, project_id)
+select "Tournaments"."Id",
+       "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
        "Tournaments"."Visibility",
@@ -345,9 +352,9 @@ where "FolderId" is null;
 
 -- Migrate existing tournaments with a folder into the corresponding project 
 
-insert into turnierplan_v2.tournament (public_id, created_at, name, visibility, project_id)
-
-select "Tournaments"."PublicId",
+insert into turnierplan_v2.tournament (id, public_id, created_at, name, visibility, project_id)
+select "Tournaments"."Id",
+       "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
        "Tournaments"."Visibility",
@@ -355,6 +362,12 @@ select "Tournaments"."PublicId",
 from turnierplan."Tournaments"
          inner join turnierplan."Folders" on "Tournaments"."FolderId" = "Folders"."Id"
          inner join turnierplan_v2.project on project.public_id = "Folders"."PublicId";
+
+-- Update the primary key sequence for the tournaments table
+
+select setval(pg_get_serial_sequence('turnierplan_v2.tournament', 'id'),
+              coalesce((select max(id) from turnierplan_v2.tournament), 1),
+              exists(select 1 FROM turnierplan_v2.tournament));
 
 -- Migrate role assignments of existing tournaments
 
