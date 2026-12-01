@@ -73,7 +73,7 @@
 [ ]  TournamentClasses
 [ ]  Tournaments
 [X]  Users
-[ ]  Venues
+[X]  Venues
 
 [ ] Add commands to delete temporary tables
 [ ] Wrap in transaction
@@ -108,6 +108,11 @@ delete
 from turnierplan_v2.project;
 delete
 from turnierplan_v2.project_role_assignment;
+
+delete
+from turnierplan_v2.venue;
+delete
+from turnierplan_v2.venue_role_assignment;
 
 delete
 from turnierplan_v2.organization;
@@ -298,6 +303,29 @@ where source_table = 'IAM_Organization';
 select setval(pg_get_serial_sequence('turnierplan_v2.organization', 'id'),
               coalesce((select max(id) from turnierplan_v2.organization), 1),
               exists(select 1 FROM turnierplan_v2.organization));
+
+-- Migrate venues (incl. role assignments) and update the primary key sequence accordingly
+
+insert into turnierplan_v2.venue (id, organization_id, public_id, created_at, name, description, address_details,
+                                  external_links)
+select "Id",
+       "OrganizationId",
+       "PublicId",
+       "CreatedAt",
+       "Name",
+       "Description",
+       "AddressDetails",
+       "ExternalLinks"
+from turnierplan."Venues";
+
+select setval(pg_get_serial_sequence('turnierplan_v2.venue', 'id'),
+              coalesce((select max(id) from turnierplan_v2.venue), 1),
+              exists(select 1 FROM turnierplan_v2.venue));
+
+insert into turnierplan_v2.venue_role_assignment (created_at, venue_id, role, principal_kind, principal_id)
+select created_at, entity_id, role, principal_kind_n, principal_id
+from turnierplan_temporary.role_assignment
+where source_table = 'IAM_Venue';
 
 -- Create a "default" project inside each organization
 
