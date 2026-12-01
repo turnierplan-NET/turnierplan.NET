@@ -22,7 +22,7 @@ public sealed class RefereeCardsRenderer : DocumentRendererBase<RefereeCardsDocu
                 page.Size(PageSizes.A4);
                 page.Margin(2, Unit.Centimetre);
                 page.PageColor(Colors.White);
-                page.DefaultTextStyle(x => x.FontSize(12));
+                page.DefaultTextStyle(x => x.FontSize(12).FontFamily(DefaultFontFamilies));
 
                 page.Content().Column(column =>
                 {

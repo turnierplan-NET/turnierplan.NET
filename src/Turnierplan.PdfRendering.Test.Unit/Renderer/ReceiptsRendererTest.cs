@@ -85,6 +85,16 @@ public sealed class ReceiptsRendererTest(ITestOutputHelper testOutputHelper) : R
         }
     }
 
+    [Fact]
+    public void ReceiptsRenderer___Render_Receipts_When_Team_Name_Contains_Emoji___Works_As_Expected()
+    {
+        var organization = new Organization("Test");
+        var tournament = new Tournament(organization, "Test", Visibility.Public);
+        tournament.AddTeam("Test \uD83D\uDEA7"); // Unicode emoji
+
+        AssertRender(tournament, new ReceiptsDocumentConfiguration());
+    }
+
     [Theory]
     [MemberData(nameof(CombineTeamsTestData))]
     public void ReceiptsRenderer___GenerateReceipts___Returns_Correct_Result(string[] tournamentTeamNames, bool combineSimilar, (string Name, int Count)[] expectedCombinedTeams)
