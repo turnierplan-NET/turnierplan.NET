@@ -82,7 +82,7 @@
 [ ] Check if the 'turnierplan_temporary.user_mapping' is necessary
 [ ] Integrate DDL for schema and update test bash script accordingly
 [ ] Add all tables to assertions.sql in tests
-[ ] Add test case for when the IDs column of any table contain gaps (because of deleted entities for example)
+[ ] Map ALL ids to "fresh" sequences + add test for when the IDs column of any table contain gaps (because of deleted entities for example)
 */
 -- Delete all existing data from the v2 tables | THIS PART WILL BE REPLACED WITH EF CORE DDL!!!
 -- TODO: REmove the "if not exists part"
