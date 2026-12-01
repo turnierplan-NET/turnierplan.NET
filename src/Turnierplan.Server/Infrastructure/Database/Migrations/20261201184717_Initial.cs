@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -176,6 +177,33 @@ namespace Turnierplan.Server.Infrastructure.Database.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "venue",
+                schema: "turnierplan_v2",
+                columns: table => new
+                {
+                    id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    organization_id = table.Column<long>(type: "bigint", nullable: false),
+                    public_id = table.Column<long>(type: "bigint", nullable: false),
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    name = table.Column<string>(type: "text", nullable: false),
+                    description = table.Column<string>(type: "text", nullable: false),
+                    address_details = table.Column<List<string>>(type: "text[]", nullable: false),
+                    external_links = table.Column<List<string>>(type: "text[]", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_venue", x => x.id);
+                    table.ForeignKey(
+                        name: "fk_venue_organization_organization_id",
+                        column: x => x.organization_id,
+                        principalSchema: "turnierplan_v2",
+                        principalTable: "organization",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "project_role_assignment",
                 schema: "turnierplan_v2",
                 columns: table => new
@@ -223,6 +251,31 @@ namespace Turnierplan.Server.Infrastructure.Database.Migrations
                         principalTable: "project",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "venue_role_assignment",
+                schema: "turnierplan_v2",
+                columns: table => new
+                {
+                    id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    venue_id = table.Column<long>(type: "bigint", nullable: false),
+                    role = table.Column<int>(type: "integer", nullable: false),
+                    principal_kind = table.Column<int>(type: "integer", nullable: false),
+                    principal_id = table.Column<Guid>(type: "uuid", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_venue_role_assignment", x => x.id);
+                    table.ForeignKey(
+                        name: "fk_venue_role_assignment_venue_venue_id",
+                        column: x => x.venue_id,
+                        principalSchema: "turnierplan_v2",
+                        principalTable: "venue",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -395,6 +448,37 @@ namespace Turnierplan.Server.Infrastructure.Database.Migrations
                 table: "user",
                 column: "principal_id",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "ix_venue_organization_id",
+                schema: "turnierplan_v2",
+                table: "venue",
+                column: "organization_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_venue_public_id",
+                schema: "turnierplan_v2",
+                table: "venue",
+                column: "public_id",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "ix_venue_role_assignment_principal_id",
+                schema: "turnierplan_v2",
+                table: "venue_role_assignment",
+                column: "principal_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_venue_role_assignment_principal_kind",
+                schema: "turnierplan_v2",
+                table: "venue_role_assignment",
+                column: "principal_kind");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_venue_role_assignment_venue_id",
+                schema: "turnierplan_v2",
+                table: "venue_role_assignment",
+                column: "venue_id");
         }
 
         /// <inheritdoc />
@@ -425,11 +509,19 @@ namespace Turnierplan.Server.Infrastructure.Database.Migrations
                 schema: "turnierplan_v2");
 
             migrationBuilder.DropTable(
+                name: "venue_role_assignment",
+                schema: "turnierplan_v2");
+
+            migrationBuilder.DropTable(
                 name: "api_key",
                 schema: "turnierplan_v2");
 
             migrationBuilder.DropTable(
                 name: "tournament",
+                schema: "turnierplan_v2");
+
+            migrationBuilder.DropTable(
+                name: "venue",
                 schema: "turnierplan_v2");
 
             migrationBuilder.DropTable(
