@@ -24,9 +24,9 @@ internal sealed class ResponseOperationTransformer : IOpenApiOperationTransforme
         {
             operation.Responses["200"] = new OpenApiResponse
             {
-                Content = new Dictionary<string, OpenApiMediaType>
+                Content = new Dictionary<string, IOpenApiMediaType>
                 {
-                    ["text/csv"] = new()
+                    ["text/csv"] = new OpenApiMediaType
                     {
                         Schema = new OpenApiSchema
                         {
@@ -41,9 +41,9 @@ internal sealed class ResponseOperationTransformer : IOpenApiOperationTransforme
         {
             operation.Responses["200"] = new OpenApiResponse
             {
-                Content = new Dictionary<string, OpenApiMediaType>
+                Content = new Dictionary<string, IOpenApiMediaType>
                 {
-                    ["application/pdf"] = new()
+                    ["application/pdf"] = new OpenApiMediaType
                     {
                         Schema = new OpenApiSchema
                         {
