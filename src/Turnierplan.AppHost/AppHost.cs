@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Configuration;
-using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
@@ -8,7 +7,7 @@ var database = builder.AddPostgres("turnierplan-postgres")
     .WithLifetime(ContainerLifetime.Persistent)
     .AddDatabase("turnierplan-database");
 
-builder.AddProject<Turnierplan_Server>("turnierplan-server")
+builder.AddDotnetProject("turnierplan-server", "../Turnierplan.Server/Turnierplan.Server.csproj")
     .WaitFor(database)
     .WithHttpHealthCheck("/health")
     .WithEnvironment("Database__ConnectionString", database.Resource.ConnectionStringExpression);
