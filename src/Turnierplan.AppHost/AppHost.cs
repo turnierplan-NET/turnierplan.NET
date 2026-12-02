@@ -10,6 +10,7 @@ var database = builder.AddPostgres("turnierplan-postgres")
 builder.AddDotnetProject("turnierplan-server", "../Turnierplan.Server/Turnierplan.Server.csproj")
     .WaitFor(database)
     .WithHttpHealthCheck("/health")
+    .WithExternalHttpEndpoints()
     .WithEnvironment("Database__ConnectionString", database.Resource.ConnectionStringExpression);
 
 if (builder.Configuration.GetValue("TURNIERPLAN_ASPIRE_RUN_CLIENT", defaultValue: false))
