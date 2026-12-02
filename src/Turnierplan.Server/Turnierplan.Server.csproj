@@ -29,8 +29,4 @@
     <PackageReference Include="Scalar.AspNetCore" Version="3.4.1" />
     <PackageReference Include="EFCore.NamingConventions" Version="11.0.0" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Infrastructure\Database\Migrations\" />
-  </ItemGroup>
 </Project>
