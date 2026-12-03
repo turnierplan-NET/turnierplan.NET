@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict IlQUZPWXZazzObGuSkFpja4fGGrfUvk3Fc7kqoMFEMOoaP7hFD61oBbmEszLGWR
+\restrict rC8xwgT9zleIpnkOqxBhOcoxgNXjgm6d6bOP1fJbBLaxhmfEUzL3NbWb3V0fnbC
 
 -- Dumped from database version 18.6 (Debian 18.6-1.pgdg13+2)
 -- Dumped by pg_dump version 18.6 (Debian 18.6-1.pgdg13+2)
@@ -829,7 +829,11 @@ COPY turnierplan."ApiKeyRequests" ("Id", "ApiKeyId", "Timestamp", "Path") FROM s
 --
 
 COPY turnierplan."ApiKeys" ("Id", "PublicId", "OrganizationId", "Name", "Description", "SecretHash", "CreatedAt", "ExpiryDate", "IsActive", "PrincipalId") FROM stdin;
-1	5851400642354496179	1	Test	test	AQAAAAIAAYagAAAAEN5H5dcq6KbYXnuPPE0vVoaAGbIr6UPrZ3V/TNDH/4o67yiqD5l44B10HeWVvLWsVQ==	2026-10-11 09:27:09.49181+00	2026-11-10 09:27:09.491587+00	t	c43a730c-03d3-4a88-b529-0e85ff293e4f
+1	5154166794900924471	1	api1		AQAAAAIAAYagAAAAEHPgBKar+i7Q7pErNniZFuRdqDaYK7fapvN116NACn88bcNnJA1qfLJL7mvXUXTYBw==	2026-12-03 21:16:36.680479+00	2027-01-02 21:16:36.680264+00	t	88b31c4f-3243-4239-89dc-54f17395fccd
+2	4747802477045425386	1	api2		AQAAAAIAAYagAAAAEHU1RXz1s5LukW0SSC6Mh7NIG3d0x1NUnCGpRXW3FUHXFX3MitAszBUay+rTG+9Rvw==	2026-12-03 21:16:40.348808+00	2027-01-02 21:16:40.348802+00	t	fabe1241-ecdb-4c07-9ea9-5324799c5e79
+4	8451347695255605893	1	api4		AQAAAAIAAYagAAAAEDKIUeGEE4p6bcJHEhiG9jE3J9hCE76n2Zl5Gjzh3VbhqrUINCXriTYvpeNKY7ydUw==	2026-12-03 21:16:53.908049+00	2027-01-02 21:16:53.908043+00	t	3ccadd93-ebfd-48fb-b764-2895525c3a91
+5	8616183913974098698	2	api10		AQAAAAIAAYagAAAAEGlzUMVTSPdEKqfy1b3lbJMTIovW3LMSTD0t8ubT+PzNHhw7ZPY0JstzywFOQuidGw==	2026-12-03 21:17:01.578814+00	2027-01-02 21:17:01.578808+00	t	64a06776-100a-4997-9789-4d27c7b9a814
+6	1364669439619973869	3	api11		AQAAAAIAAYagAAAAEP5hfcmf7FUQoRmPpffk1pGuanN9H8byKbt23TFYf+qPrMO8kT6DpNHLnY/VXaB5bQ==	2026-12-03 21:17:09.549632+00	2027-01-02 21:17:09.549626+00	t	3b29bd6d-9149-4c57-ba53-29d110c44f88
 \.
 
 
@@ -854,11 +858,6 @@ COPY turnierplan."ApplicationTeamLabel" ("ApplicationTeamId", "LabelsId") FROM s
 --
 
 COPY turnierplan."ApplicationTeams" ("Id", "Name", "ApplicationId", "ClassId") FROM stdin;
-1	test	1	1
-2	user2 1	2	2
-3	user2 2	2	2
-4	user2 3	2	2
-5	user2 4	2	2
 \.
 
 
@@ -867,8 +866,6 @@ COPY turnierplan."ApplicationTeams" ("Id", "Name", "ApplicationId", "ClassId") F
 --
 
 COPY turnierplan."Applications" ("Id", "PlanningRealmId", "SourceLinkId", "Tag", "CreatedAt", "Notes", "Contact", "ContactEmail", "ContactTelephone", "Comment", "FormSession") FROM stdin;
-1	1	\N	542471	2026-10-11 09:27:28.695638+00		test	\N	\N	\N	\N
-2	1	\N	758686	2026-10-11 09:27:33.0914+00		test2	\N	\N	\N	\N
 \.
 
 
@@ -877,6 +874,8 @@ COPY turnierplan."Applications" ("Id", "PlanningRealmId", "SourceLinkId", "Tag",
 --
 
 COPY turnierplan."Documents" ("Id", "PublicId", "TournamentId", "Type", "CreatedAt", "LastModifiedAt", "Name", "Configuration", "GenerationCount", "LastGeneration") FROM stdin;
+1	-4261808835055359526	1	2	2026-12-03 21:12:53.499142+00	2026-12-03 21:12:53.499161+00	Quittungen	{"amounts":{"1":{"amount":10}},"currency":"\\u20AC","headerInfo":"","signatureLocation":"","signatureRecipient":"","showPrimaryLogo":true,"showSecondaryLogo":false,"combineSimilarTeams":false}	0	\N
+2	-7939069195850578330	1	3	2026-12-03 21:12:55.517278+00	2026-12-03 21:12:55.517278+00	Schiri-Karten	{}	0	\N
 \.
 
 
@@ -885,6 +884,9 @@ COPY turnierplan."Documents" ("Id", "PublicId", "TournamentId", "Type", "Created
 --
 
 COPY turnierplan."Folders" ("Id", "PublicId", "OrganizationId", "CreatedAt", "Name") FROM stdin;
+1	-7891949073344408683	3	2026-12-03 21:13:45.766031+00	Ordner 1
+2	5414933333694624647	3	2026-12-03 21:14:00.568687+00	Ordner 2
+4	-968399611603908264	3	2026-12-03 21:14:44.268002+00	Ordner 3
 \.
 
 
@@ -893,9 +895,13 @@ COPY turnierplan."Folders" ("Id", "PublicId", "OrganizationId", "CreatedAt", "Na
 --
 
 COPY turnierplan."GroupParticipants" ("TournamentId", "GroupId", "TeamId", "Order", "Priority") FROM stdin;
-1	1	2	1	1
-1	1	3	2	1
-1	1	4	3	1
+1	1	3	1	1
+1	1	4	2	1
+1	1	5	3	1
+1	1	6	4	1
+1	2	7	1	1
+1	2	8	2	1
+1	2	9	3	1
 \.
 
 
@@ -905,6 +911,7 @@ COPY turnierplan."GroupParticipants" ("TournamentId", "GroupId", "TeamId", "Orde
 
 COPY turnierplan."Groups" ("Id", "TournamentId", "AlphabeticalId", "DisplayName") FROM stdin;
 1	1	A	\N
+2	1	B	\N
 \.
 
 
@@ -937,10 +944,16 @@ COPY turnierplan."IAM_Image" ("Id", "ImageId", "CreatedAt", "Role", "Principal")
 --
 
 COPY turnierplan."IAM_Organization" ("Id", "OrganizationId", "CreatedAt", "Role", "Principal") FROM stdin;
-5af2e8b5-f53d-4600-8936-573f7c888f09	1	2026-10-11 09:26:13.495544+00	1000	User:22b78ac2-74d9-4053-84cf-ff8ac261081c
-7fc86adc-d0b0-4b86-8dc3-85c7d5b2f42a	1	2026-10-11 09:27:09.566808+00	1002	ApiKey:c43a730c-03d3-4a88-b529-0e85ff293e4f
-a67c46c3-2fdd-4c96-95cf-434d2c399bb3	2	2026-10-11 09:27:48.330101+00	1000	User:22b78ac2-74d9-4053-84cf-ff8ac261081c
-305883a5-a425-4e26-b990-3dd6752c01ff	2	2026-10-11 09:27:54.083415+00	1001	User:745c3896-a88d-4c52-a6f6-409982f23dec
+027162cf-71dc-4935-8127-8bd3194b9c06	1	2026-12-03 21:11:57.86051+00	1000	User:6824c63a-9615-45a8-88a5-5da658d7fda8
+f47f8ded-7ff4-474e-8101-f19b64835a15	2	2026-12-03 21:13:07.866896+00	1000	User:6824c63a-9615-45a8-88a5-5da658d7fda8
+d18f0849-7557-4e9d-bcfb-e6f61a02ed09	3	2026-12-03 21:13:11.191992+00	1000	User:6824c63a-9615-45a8-88a5-5da658d7fda8
+c3b08598-f79a-4310-8832-0e089229fca4	5	2026-12-03 21:13:26.556062+00	1000	User:6824c63a-9615-45a8-88a5-5da658d7fda8
+3d8bc42b-2e6e-4307-9e76-50e52f1895e2	1	2026-12-03 21:16:25.627716+00	1002	User:5c1ef924-a7c1-4940-9960-732d976729c9
+506ddb71-4dce-44c5-af40-696ca0e0d5c0	1	2026-12-03 21:16:36.7465+00	1002	ApiKey:88b31c4f-3243-4239-89dc-54f17395fccd
+07301958-d40a-4709-bb51-25cccca6b48c	1	2026-12-03 21:16:40.398739+00	1002	ApiKey:fabe1241-ecdb-4c07-9ea9-5324799c5e79
+d00e677d-6142-4794-9e21-2622c05b9322	1	2026-12-03 21:16:53.958068+00	1002	ApiKey:3ccadd93-ebfd-48fb-b764-2895525c3a91
+fd4f254a-9c19-4a22-b29f-db453f6525ae	2	2026-12-03 21:17:01.628786+00	1002	ApiKey:64a06776-100a-4997-9789-4d27c7b9a814
+bedce378-fff6-434c-a801-c86b08fb1dfb	3	2026-12-03 21:17:09.600473+00	1002	ApiKey:3b29bd6d-9149-4c57-ba53-29d110c44f88
 \.
 
 
@@ -949,7 +962,6 @@ a67c46c3-2fdd-4c96-95cf-434d2c399bb3	2	2026-10-11 09:27:48.330101+00	1000	User:2
 --
 
 COPY turnierplan."IAM_PlanningRealm" ("Id", "PlanningRealmId", "CreatedAt", "Role", "Principal") FROM stdin;
-4dde8550-0bed-46e0-b3f5-6e337b890fb3	1	2026-10-11 09:27:39.251501+00	3001	User:85f07364-842d-4f94-b334-55e60837397f
 \.
 
 
@@ -958,7 +970,7 @@ COPY turnierplan."IAM_PlanningRealm" ("Id", "PlanningRealmId", "CreatedAt", "Rol
 --
 
 COPY turnierplan."IAM_Tournament" ("Id", "TournamentId", "CreatedAt", "Role", "Principal") FROM stdin;
-ed28be6e-ead9-4fa2-9e93-da2c6a66f617	1	2026-10-11 09:27:03.852886+00	1002	User:85f07364-842d-4f94-b334-55e60837397f
+5c21ca2f-ab63-4b4c-b580-4b56948f8763	1	2026-12-03 21:16:15.690329+00	1000	User:11b80721-0364-4be8-9163-268fb198f8b8
 \.
 
 
@@ -967,6 +979,7 @@ ed28be6e-ead9-4fa2-9e93-da2c6a66f617	1	2026-10-11 09:27:03.852886+00	1002	User:8
 --
 
 COPY turnierplan."IAM_Venue" ("Id", "VenueId", "CreatedAt", "Role", "Principal") FROM stdin;
+faa700e6-f99c-4d24-8532-867358d61ab7	4	2026-12-03 21:17:53.047631+00	1000	User:5c1ef924-a7c1-4940-9960-732d976729c9
 \.
 
 
@@ -975,6 +988,10 @@ COPY turnierplan."IAM_Venue" ("Id", "VenueId", "CreatedAt", "Role", "Principal")
 --
 
 COPY turnierplan."Images" ("Id", "ResourceIdentifier", "PublicId", "OrganizationId", "CreatedAt", "Name", "FileExtension", "FileSize", "Width", "Height") FROM stdin;
+1	97881c31-46c7-4a86-bc9c-c522e4cac8da	-3688923874039811364	2	2026-12-03 21:15:02.577602+00	Screenshot From 2026-09-21 21-43-57	webp	39480	1157	555
+2	d8a50719-0000-478e-a177-70774afd46a9	-7288761881586955167	2	2026-12-03 21:15:11.902286+00	Screenshot From 2026-10-06 20-37-36	webp	34826	1136	493
+4	9efc6766-2e5e-407d-b942-d58d03a1052b	-2283968149748001779	2	2026-12-03 21:15:22.68124+00	Screenshot From 2026-10-09 17-35-15	webp	13824	741	738
+5	bdf886be-f6f5-42dc-b8c0-0128f12805c0	8705214711540936496	2	2026-12-03 21:15:27.96613+00	Screenshot From 2026-10-28 18-33-18	webp	26012	494	575
 \.
 
 
@@ -1007,9 +1024,28 @@ COPY turnierplan."Labels" ("Id", "Name", "Description", "ColorCode", "PlanningRe
 --
 
 COPY turnierplan."Matches" ("Id", "TournamentId", "Index", "Court", "Kickoff", "TeamSelectorA", "TeamSelectorB", "GroupId", "FinalsRound", "PlayoffPosition", "IsCurrentlyPlaying", "ScoreA", "ScoreB", "OutcomeType") FROM stdin;
-7	1	3	0	2026-10-11 09:48:00+00	G1/2	G1/0	1	\N	\N	\N	\N	\N	\N
-5	1	1	0	2026-10-11 09:26:00+00	G1/0	G1/1	1	\N	\N	f	0	0	1
-6	1	2	0	2026-10-11 09:37:00+00	G1/1	G1/2	1	\N	\N	t	2	0	1
+16	1	7	0	2026-12-03 22:18:00+00	G1/3	G1/0	1	\N	\N	\N	\N	\N	\N
+17	1	8	0	2026-12-03 22:29:00+00	G1/1	G1/2	1	\N	\N	\N	\N	\N	\N
+18	1	9	0	2026-12-03 22:40:00+00	G2/2	G2/0	2	\N	\N	\N	\N	\N	\N
+19	1	10	0	2026-12-03 22:51:00+00	G1/1	G1/0	1	\N	\N	\N	\N	\N	\N
+20	1	11	0	2026-12-03 23:02:00+00	G1/3	G1/2	1	\N	\N	\N	\N	\N	\N
+21	1	12	0	2026-12-03 23:13:00+00	G2/1	G2/0	2	\N	\N	\N	\N	\N	\N
+22	1	13	0	2026-12-03 23:24:00+00	G1/2	G1/0	1	\N	\N	\N	\N	\N	\N
+23	1	14	0	2026-12-03 23:35:00+00	G1/3	G1/1	1	\N	\N	\N	\N	\N	\N
+24	1	15	0	2026-12-03 23:46:00+00	G2/2	G2/1	2	\N	\N	\N	\N	\N	\N
+25	1	16	0	2026-12-03 23:57:00+00	G1/0	G1/3	1	\N	\N	\N	\N	\N	\N
+26	1	17	0	2026-12-04 00:08:00+00	G1/2	G1/1	1	\N	\N	\N	\N	\N	\N
+27	1	18	0	2026-12-04 00:19:00+00	G2/0	G2/2	2	\N	\N	\N	\N	\N	\N
+28	1	19	0	2026-12-04 00:34:00+00	R1/1	R2/2	\N	1	\N	\N	\N	\N	\N
+29	1	20	0	2026-12-04 00:45:00+00	R2/1	R1/2	\N	1	\N	\N	\N	\N	\N
+30	1	21	0	2026-12-04 00:56:00+00	L19	L20	\N	\N	3	\N	\N	\N	\N
+31	1	22	0	2026-12-04 01:07:00+00	W19	W20	\N	0	1	\N	\N	\N	\N
+10	1	1	0	2026-12-03 21:12:00+00	G1/0	G1/1	1	\N	\N	f	0	0	1
+11	1	2	0	2026-12-03 21:23:00+00	G1/2	G1/3	1	\N	\N	f	0	0	1
+12	1	3	0	2026-12-03 21:34:00+00	G2/0	G2/1	2	\N	\N	f	0	0	1
+13	1	4	0	2026-12-03 21:45:00+00	G1/0	G1/2	1	\N	\N	f	4	0	1
+14	1	5	0	2026-12-03 21:56:00+00	G1/1	G1/3	1	\N	\N	f	2	0	1
+15	1	6	0	2026-12-03 22:07:00+00	G2/1	G2/2	2	\N	\N	t	0	1	1
 \.
 
 
@@ -1018,8 +1054,10 @@ COPY turnierplan."Matches" ("Id", "TournamentId", "Index", "Court", "Kickoff", "
 --
 
 COPY turnierplan."Organizations" ("Id", "PublicId", "CreatedAt", "Name") FROM stdin;
-1	-6814935668572117614	2026-10-11 09:26:13.495329+00	Test
-2	2875533160168419650	2026-10-11 09:27:48.330099+00	Org 2
+1	-1252410405200718745	2026-12-03 21:11:57.860283+00	Org 1
+2	-140709675240198336	2026-12-03 21:13:07.866895+00	Org 2
+3	-148222924600501854	2026-12-03 21:13:11.19199+00	Org 3
+5	-2946119314630125616	2026-12-03 21:13:26.55606+00	Org 5
 \.
 
 
@@ -1028,7 +1066,6 @@ COPY turnierplan."Organizations" ("Id", "PublicId", "CreatedAt", "Name") FROM st
 --
 
 COPY turnierplan."PlanningRealms" ("Id", "PublicId", "OrganizationId", "CreatedAt", "Name") FROM stdin;
-1	-3829626705773472721	1	2026-10-11 09:27:20.274032+00	Test
 \.
 
 
@@ -1053,9 +1090,13 @@ COPY turnierplan."TeamLinks" ("Id", "CreatedAt", "ApplicationTeamId", "TeamTourn
 --
 
 COPY turnierplan."Teams" ("Id", "TournamentId", "Name", "OutOfCompetition", "EntryFeePaidAt") FROM stdin;
-2	1	a	f	\N
-3	1	b	f	\N
-4	1	c	f	\N
+3	1	A	f	\N
+4	1	B	f	\N
+5	1	C	f	\N
+6	1	D	f	\N
+7	1	🎄	f	\N
+8	1	🎁	f	\N
+9	1	🎅	f	\N
 \.
 
 
@@ -1064,8 +1105,6 @@ COPY turnierplan."Teams" ("Id", "TournamentId", "Name", "OutOfCompetition", "Ent
 --
 
 COPY turnierplan."TournamentClasses" ("Id", "Name", "PlanningRealmId") FROM stdin;
-1	A	1
-2	B	1
 \.
 
 
@@ -1074,7 +1113,14 @@ COPY turnierplan."TournamentClasses" ("Id", "Name", "PlanningRealmId") FROM stdi
 --
 
 COPY turnierplan."Tournaments" ("Id", "PublicId", "OrganizationId", "CreatedAt", "Name", "FolderId", "VenueId", "Visibility", "PublicPageViews", "PrimaryLogoId", "SecondaryLogoId", "BannerImageId", "ComputationConfiguration", "MatchPlanConfiguration", "PresentationConfiguration") FROM stdin;
-1	8683956464090950655	1	2026-10-11 09:26:16.484212+00	Test	\N	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	{"fr": null, "gr": {"o": 2, "r": 1}, "sc": {"f": "2026-10-11T09:26:00Z", "p": "00:00:00", "fc": 1, "fd": "00:10:00", "fp": "00:01:00", "gc": 1, "gd": "00:10:00", "gp": "00:01:00"}}	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+1	-9206071522709655025	1	2026-12-03 21:12:03.93658+00	Turnier 1	\N	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	{"fr": {"ap": null, "fo": 1, "ts": null, "3rd": true}, "gr": {"o": 2, "r": 2}, "sc": {"f": "2026-12-03T21:12:00Z", "p": "00:05:00", "fc": 1, "fd": "00:10:00", "fp": "00:01:00", "gc": 1, "gd": "00:10:00", "gp": "00:01:00", "gsim": true}}	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+3	-6438990164148926638	3	2026-12-03 21:13:38.541762+00	Test 1	\N	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+4	103666128424916983	3	2026-12-03 21:13:45.771756+00	Test 2	1	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+5	-5836173516601377949	3	2026-12-03 21:13:51.467227+00	Test 3	1	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+6	8118448060775011222	3	2026-12-03 21:13:54.117515+00	Test 4	1	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+7	6728210692637439504	3	2026-12-03 21:14:00.568911+00	Test 5	2	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+8	-1493460827140317733	3	2026-12-03 21:14:05.957356+00	Test 6	\N	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+9	3266925345669006934	3	2026-12-03 21:14:44.268086+00	Test 7	4	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
 \.
 
 
@@ -1083,9 +1129,10 @@ COPY turnierplan."Tournaments" ("Id", "PublicId", "OrganizationId", "CreatedAt",
 --
 
 COPY turnierplan."Users" ("Id", "CreatedAt", "FullName", "EMail", "NormalizedEMail", "PasswordHash", "LastPasswordChange", "LastLogin", "SecurityStamp", "IsAdministrator", "PrincipalId", "UserName", "NormalizedUserName", "AllowCreateOrganization") FROM stdin;
-56a2da81-f57e-4866-9368-df2b942ee4a5	2026-10-11 09:26:01.539874+00	Administrator	\N	\N	AQAAAAIAAYagAAAAECme9G8qHPoJnz3sDalA5xMdoFP+gPwxpwQ44PsjtEfFyHPBhGMqS1myJ8ype272iw==	2026-10-11 09:26:01.595312+00	2026-10-11 09:26:10.241568+00	00589c62-5341-4a75-8fcc-496fb3f93425	t	22b78ac2-74d9-4053-84cf-ff8ac261081c	admin	ADMIN	t
-0d9aaafa-aab5-4386-8ae3-f2b92d42b4a2	2026-10-11 09:26:35.513919+00	\N	\N	\N	AQAAAAIAAYagAAAAENfLcYJKFJdf8ck9Ous4ka5nqUg7TweuvGmdz5bkCm+Ab2ZCHbfA18rZn0w6+XmxaQ==	2026-10-11 09:26:35.571112+00	\N	5c04008b-3907-4366-a5db-d130f089f126	f	85f07364-842d-4f94-b334-55e60837397f	user2	USER2	f
-8af32864-bcb7-4c73-88cc-c3af1b7a8bb7	2026-10-11 09:26:38.826311+00	\N	\N	\N	AQAAAAIAAYagAAAAEGUVzd4FiyurD6WEan8wxpNL8n5K1k5P42qCU27JC5H6VHs206602NWsduZXqaKXRQ==	2026-10-11 09:26:38.874564+00	\N	08a48371-1790-466a-a7e3-9866ebdc0f13	f	745c3896-a88d-4c52-a6f6-409982f23dec	user3	USER3	f
+16562f14-2099-4288-8279-cf3e7c20cc44	2026-12-03 21:11:14.766451+00	Administrator	\N	\N	AQAAAAIAAYagAAAAEBed+dBCThqtHQrt0rqIPTBzqNm1wxI1eAq/K5PTRyIPpr0Xu7Hv6AiJBkw+ELXhJQ==	2026-12-03 21:11:14.815728+00	2026-12-03 21:11:26.997122+00	39f9aa63-0a2a-4c30-9499-403bcc0f8097	t	6824c63a-9615-45a8-88a5-5da658d7fda8	admin	ADMIN	t
+6015e8ad-17f5-44d7-bd58-1ff004d216dd	2026-12-03 21:15:38.513501+00	usr2	\N	\N	AQAAAAIAAYagAAAAEIurvexQc6gZ5Bv0OCnxrZQ/dERAQdNTJmYX1tIGHXQHZBqr7Af49aGejbiyWz4Xfw==	2026-12-03 21:15:38.562098+00	\N	feae8a37-3760-4513-875c-e1c6d090a792	f	4ab2d9a1-a076-4ade-9804-4577bcebbeb7	usr2	USR2	f
+e3886cab-3f53-4aea-a37a-c0643ed0d11a	2026-12-03 21:15:53.441107+00	usr4	\N	\N	AQAAAAIAAYagAAAAEI1CgB8MHqYGN71JyVTXciRZobzGgu4TtHN8kzVRUGSd9CZcakbUoi+u7yrXPCnY0g==	2026-12-03 21:15:53.489614+00	\N	68327ba6-c201-43ae-b32d-6831e80a2bb9	f	5c1ef924-a7c1-4940-9960-732d976729c9	usr4	USR4	f
+80c07d85-096d-4a06-80a0-e85586fde4c1	2026-12-03 21:15:58.137922+00	usr5	\N	\N	AQAAAAIAAYagAAAAEAXAg4njjoaW4VFCnMjk3jLdsfjI4/437IeFeofNSi/IiOoiCYHOxpr/htCn2WMksA==	2026-12-03 21:15:58.188151+00	\N	c9412125-497d-4d39-9e92-1e9bdde6825a	f	11b80721-0364-4be8-9163-268fb198f8b8	usr5	USR5	f
 \.
 
 
@@ -1094,6 +1141,8 @@ COPY turnierplan."Users" ("Id", "CreatedAt", "FullName", "EMail", "NormalizedEMa
 --
 
 COPY turnierplan."Venues" ("Id", "PublicId", "OrganizationId", "CreatedAt", "Name", "Description", "AddressDetails", "ExternalLinks") FROM stdin;
+2	3940559289571353607	3	2026-12-03 21:17:26.382578+00	Sportplatz 1		{}	{}
+4	7492287910833378466	1	2026-12-03 21:17:41.36844+00	Sportplatz 2		{}	{}
 \.
 
 
@@ -1125,7 +1174,7 @@ COPY turnierplan."__EFMigrationHistory" ("MigrationId", "ProductVersion") FROM s
 --
 
 COPY turnierplan."__TPVersionHistory" ("Version", "Major", "Minor", "Patch", "Timestamp") FROM stdin;
-2026.3.0	2026	3	0	2026-10-11 09:26:01.323204+00
+2026.3.2	2026	3	2	2026-12-03 21:11:14.575015+00
 \.
 
 
@@ -1140,7 +1189,7 @@ SELECT pg_catalog.setval('turnierplan."ApiKeyRequests_Id_seq"', 1, false);
 -- Name: ApiKeys_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."ApiKeys_Id_seq"', 1, true);
+SELECT pg_catalog.setval('turnierplan."ApiKeys_Id_seq"', 6, true);
 
 
 --
@@ -1154,35 +1203,35 @@ SELECT pg_catalog.setval('turnierplan."ApplicationChangeLogs_Id_seq"', 1, false)
 -- Name: ApplicationTeams_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."ApplicationTeams_Id_seq"', 5, true);
+SELECT pg_catalog.setval('turnierplan."ApplicationTeams_Id_seq"', 1, false);
 
 
 --
 -- Name: Applications_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Applications_Id_seq"', 2, true);
+SELECT pg_catalog.setval('turnierplan."Applications_Id_seq"', 1, false);
 
 
 --
 -- Name: Documents_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Documents_Id_seq"', 1, false);
+SELECT pg_catalog.setval('turnierplan."Documents_Id_seq"', 2, true);
 
 
 --
 -- Name: Folders_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Folders_Id_seq"', 1, false);
+SELECT pg_catalog.setval('turnierplan."Folders_Id_seq"', 4, true);
 
 
 --
 -- Name: Images_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Images_Id_seq"', 1, false);
+SELECT pg_catalog.setval('turnierplan."Images_Id_seq"', 5, true);
 
 
 --
@@ -1210,14 +1259,14 @@ SELECT pg_catalog.setval('turnierplan."Labels_Id_seq"', 1, false);
 -- Name: Organizations_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Organizations_Id_seq"', 2, true);
+SELECT pg_catalog.setval('turnierplan."Organizations_Id_seq"', 5, true);
 
 
 --
 -- Name: PlanningRealms_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."PlanningRealms_Id_seq"', 1, true);
+SELECT pg_catalog.setval('turnierplan."PlanningRealms_Id_seq"', 1, false);
 
 
 --
@@ -1231,21 +1280,21 @@ SELECT pg_catalog.setval('turnierplan."TeamLinks_Id_seq"', 1, false);
 -- Name: TournamentClasses_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."TournamentClasses_Id_seq"', 2, true);
+SELECT pg_catalog.setval('turnierplan."TournamentClasses_Id_seq"', 1, false);
 
 
 --
 -- Name: Tournaments_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Tournaments_Id_seq"', 1, true);
+SELECT pg_catalog.setval('turnierplan."Tournaments_Id_seq"', 9, true);
 
 
 --
 -- Name: Venues_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Venues_Id_seq"', 1, false);
+SELECT pg_catalog.setval('turnierplan."Venues_Id_seq"', 4, true);
 
 
 --
@@ -2246,5 +2295,4 @@ ALTER TABLE ONLY turnierplan."Venues"
 -- PostgreSQL database dump complete
 --
 
-\unrestrict IlQUZPWXZazzObGuSkFpja4fGGrfUvk3Fc7kqoMFEMOoaP7hFD61oBbmEszLGWR
-
+\unrestrict rC8xwgT9zleIpnkOqxBhOcoxgNXjgm6d6bOP1fJbBLaxhmfEUzL3NbWb3V0fnbC

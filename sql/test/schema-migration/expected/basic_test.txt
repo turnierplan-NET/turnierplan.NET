@@ -2,24 +2,52 @@
 ----+-----------------+--------------------
   1 |               1 |                  1
   2 |               2 |                  2
-(2 rows)
+  3 |               3 |                  3
+  4 |               4 |                  4
+(4 rows)
+
+ id |  entity_type   | old_id | new_id 
+----+----------------+--------+--------
+  1 | organization   |      1 |      1
+  2 | organization   |      2 |      2
+  3 | organization   |      3 |      3
+  4 | organization   |      5 |      4
+  5 | folder_project |      1 |      5
+  6 | folder_project |      2 |      6
+  7 | folder_project |      4 |      7
+  8 | tournament     |      1 |      1
+  9 | tournament     |      3 |      2
+ 10 | tournament     |      8 |      3
+ 11 | tournament     |      4 |      4
+ 12 | tournament     |      5 |      5
+ 13 | tournament     |      6 |      6
+ 14 | tournament     |      7 |      7
+ 15 | tournament     |      9 |      8
+(15 rows)
 
  new_identifier |            old_identifier            | normalized_user_name 
 ----------------+--------------------------------------+----------------------
-              1 | 56a2da81-f57e-4866-9368-df2b942ee4a5 | ADMIN
-              2 | 0d9aaafa-aab5-4386-8ae3-f2b92d42b4a2 | USER2
-              3 | 8af32864-bcb7-4c73-88cc-c3af1b7a8bb7 | USER3
-(3 rows)
+              1 | 16562f14-2099-4288-8279-cf3e7c20cc44 | ADMIN
+              2 | 6015e8ad-17f5-44d7-bd58-1ff004d216dd | USR2
+              3 | e3886cab-3f53-4aea-a37a-c0643ed0d11a | USR4
+              4 | 80c07d85-096d-4a06-80a0-e85586fde4c1 | USR5
+(4 rows)
 
- id |   source_table    |              source_principal               | entity_id |          created_at           | role | principal_kind | principal_kind_n |             principal_id             
-----+-------------------+---------------------------------------------+-----------+-------------------------------+------+----------------+------------------+--------------------------------------
-  2 | IAM_Organization  | ApiKey:c43a730c-03d3-4a88-b529-0e85ff293e4f |         1 | 2026-10-11 09:27:09.566808+00 | 1002 | ApiKey         |                1 | c43a730c-03d3-4a88-b529-0e85ff293e4f
-  1 | IAM_Organization  | User:22b78ac2-74d9-4053-84cf-ff8ac261081c   |         1 | 2026-10-11 09:26:13.495544+00 | 1000 | User           |                2 | 22b78ac2-74d9-4053-84cf-ff8ac261081c
-  3 | IAM_Organization  | User:22b78ac2-74d9-4053-84cf-ff8ac261081c   |         2 | 2026-10-11 09:27:48.330101+00 | 1000 | User           |                2 | 22b78ac2-74d9-4053-84cf-ff8ac261081c
-  4 | IAM_Organization  | User:745c3896-a88d-4c52-a6f6-409982f23dec   |         2 | 2026-10-11 09:27:54.083415+00 | 1001 | User           |                2 | 745c3896-a88d-4c52-a6f6-409982f23dec
-  5 | IAM_PlanningRealm | User:85f07364-842d-4f94-b334-55e60837397f   |         1 | 2026-10-11 09:27:39.251501+00 | 3001 | User           |                2 | 85f07364-842d-4f94-b334-55e60837397f
-  6 | IAM_Tournament    | User:85f07364-842d-4f94-b334-55e60837397f   |         1 | 2026-10-11 09:27:03.852886+00 | 1002 | User           |                2 | 85f07364-842d-4f94-b334-55e60837397f
-(6 rows)
+ id |   source_table   |              source_principal               | entity_id |          created_at           | role | principal_kind | principal_kind_n |             principal_id             
+----+------------------+---------------------------------------------+-----------+-------------------------------+------+----------------+------------------+--------------------------------------
+  6 | IAM_Organization | ApiKey:88b31c4f-3243-4239-89dc-54f17395fccd |         1 | 2026-12-03 21:16:36.7465+00   | 1002 | ApiKey         |                1 | 88b31c4f-3243-4239-89dc-54f17395fccd
+  7 | IAM_Organization | ApiKey:fabe1241-ecdb-4c07-9ea9-5324799c5e79 |         1 | 2026-12-03 21:16:40.398739+00 | 1002 | ApiKey         |                1 | fabe1241-ecdb-4c07-9ea9-5324799c5e79
+  8 | IAM_Organization | ApiKey:3ccadd93-ebfd-48fb-b764-2895525c3a91 |         1 | 2026-12-03 21:16:53.958068+00 | 1002 | ApiKey         |                1 | 3ccadd93-ebfd-48fb-b764-2895525c3a91
+  9 | IAM_Organization | ApiKey:64a06776-100a-4997-9789-4d27c7b9a814 |         2 | 2026-12-03 21:17:01.628786+00 | 1002 | ApiKey         |                1 | 64a06776-100a-4997-9789-4d27c7b9a814
+ 10 | IAM_Organization | ApiKey:3b29bd6d-9149-4c57-ba53-29d110c44f88 |         3 | 2026-12-03 21:17:09.600473+00 | 1002 | ApiKey         |                1 | 3b29bd6d-9149-4c57-ba53-29d110c44f88
+  1 | IAM_Organization | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         1 | 2026-12-03 21:11:57.86051+00  | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  2 | IAM_Organization | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         2 | 2026-12-03 21:13:07.866896+00 | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  3 | IAM_Organization | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         3 | 2026-12-03 21:13:11.191992+00 | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  4 | IAM_Organization | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         5 | 2026-12-03 21:13:26.556062+00 | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  5 | IAM_Organization | User:5c1ef924-a7c1-4940-9960-732d976729c9   |         1 | 2026-12-03 21:16:25.627716+00 | 1002 | User           |                2 | 5c1ef924-a7c1-4940-9960-732d976729c9
+ 11 | IAM_Tournament   | User:11b80721-0364-4be8-9163-268fb198f8b8   |         1 | 2026-12-03 21:16:15.690329+00 | 1000 | User           |                2 | 11b80721-0364-4be8-9163-268fb198f8b8
+ 12 | IAM_Venue        | User:5c1ef924-a7c1-4940-9960-732d976729c9   |         4 | 2026-12-03 21:17:53.047631+00 | 1000 | User           |                2 | 5c1ef924-a7c1-4940-9960-732d976729c9
+(12 rows)
 
       migration_id      | product_version 
 ------------------------+-----------------
@@ -28,7 +56,7 @@
 
  version  | major | minor | patch |           timestamp           
 ----------+-------+-------+-------+-------------------------------
- 2026.3.0 |  2026 |     3 |     0 | 2026-10-11 09:26:01.323204+00
+ 2026.3.2 |  2026 |     3 |     2 | 2026-12-03 21:11:14.575015+00
 (1 row)
 
  id | public_id | principal_id | created_at | name | description | secret_hash | expiry_date | is_active 
@@ -45,60 +73,81 @@
 
  id |      public_id       |          created_at           | name  
 ----+----------------------+-------------------------------+-------
-  1 | -6814935668572117614 | 2026-10-11 09:26:13.495329+00 | Test
-  2 |  2875533160168419650 | 2026-10-11 09:27:48.330099+00 | Org 2
-(2 rows)
+  1 | -1252410405200718745 | 2026-12-03 21:11:57.860283+00 | Org 1
+  2 |  -140709675240198336 | 2026-12-03 21:13:07.866895+00 | Org 2
+  3 |  -148222924600501854 | 2026-12-03 21:13:11.19199+00  | Org 3
+  4 | -2946119314630125616 | 2026-12-03 21:13:26.55606+00  | Org 5
+(4 rows)
 
  id |          created_at           | organization_id | role | principal_kind |             principal_id             
 ----+-------------------------------+-----------------+------+----------------+--------------------------------------
-  1 | 2026-10-11 09:27:09.566808+00 |               1 | 1002 |              1 | c43a730c-03d3-4a88-b529-0e85ff293e4f
-  2 | 2026-10-11 09:26:13.495544+00 |               1 | 1000 |              2 | 22b78ac2-74d9-4053-84cf-ff8ac261081c
-  3 | 2026-10-11 09:27:48.330101+00 |               2 | 1000 |              2 | 22b78ac2-74d9-4053-84cf-ff8ac261081c
-  4 | 2026-10-11 09:27:54.083415+00 |               2 | 1001 |              2 | 745c3896-a88d-4c52-a6f6-409982f23dec
-(4 rows)
+  1 | 2026-12-03 21:16:36.7465+00   |               1 | 1002 |              1 | 88b31c4f-3243-4239-89dc-54f17395fccd
+  2 | 2026-12-03 21:16:40.398739+00 |               1 | 1002 |              1 | fabe1241-ecdb-4c07-9ea9-5324799c5e79
+  3 | 2026-12-03 21:16:53.958068+00 |               1 | 1002 |              1 | 3ccadd93-ebfd-48fb-b764-2895525c3a91
+  4 | 2026-12-03 21:17:01.628786+00 |               2 | 1002 |              1 | 64a06776-100a-4997-9789-4d27c7b9a814
+  5 | 2026-12-03 21:17:09.600473+00 |               3 | 1002 |              1 | 3b29bd6d-9149-4c57-ba53-29d110c44f88
+  6 | 2026-12-03 21:11:57.86051+00  |               1 | 1000 |              2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  7 | 2026-12-03 21:13:07.866896+00 |               2 | 1000 |              2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  8 | 2026-12-03 21:13:11.191992+00 |               3 | 1000 |              2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+  9 | 2026-12-03 21:13:26.556062+00 |               4 | 1000 |              2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
+ 10 | 2026-12-03 21:16:25.627716+00 |               1 | 1002 |              2 | 5c1ef924-a7c1-4940-9960-732d976729c9
+(10 rows)
 
  id |          name           | organization_id 
 ----+-------------------------+-----------------
-  1 | Default project (Test)  |               1
+  1 | Default project (Org 1) |               1
   2 | Default project (Org 2) |               2
-(2 rows)
+  3 | Default project (Org 3) |               3
+  4 | Default project (Org 5) |               4
+(4 rows)
 
- id | organization_id | public_id | created_at | name 
-----+-----------------+-----------+------------+------
-(0 rows)
+ id | organization_id |      public_id       |          created_at           |   name   
+----+-----------------+----------------------+-------------------------------+----------
+  5 |               3 | -7891949073344408683 | 2026-12-03 21:13:45.766031+00 | Ordner 1
+  6 |               3 |  5414933333694624647 | 2026-12-03 21:14:00.568687+00 | Ordner 2
+  7 |               3 |  -968399611603908264 | 2026-12-03 21:14:44.268002+00 | Ordner 3
+(3 rows)
 
  id | created_at | project_id | role | principal_kind | principal_id 
 ----+------------+------------+------+----------------+--------------
 (0 rows)
 
- id | project_id |      public_id      |          created_at           | name | visibility 
-----+------------+---------------------+-------------------------------+------+------------
-  1 |          1 | 8683956464090950655 | 2026-10-11 09:26:16.484212+00 | Test |          2
-(1 row)
+ id | project_id |      public_id       |          created_at           |   name    | visibility 
+----+------------+----------------------+-------------------------------+-----------+------------
+  1 |          1 | -9206071522709655025 | 2026-12-03 21:12:03.93658+00  | Turnier 1 |          2
+  2 |          3 | -6438990164148926638 | 2026-12-03 21:13:38.541762+00 | Test 1    |          2
+  3 |          3 | -1493460827140317733 | 2026-12-03 21:14:05.957356+00 | Test 6    |          2
+  4 |          5 |   103666128424916983 | 2026-12-03 21:13:45.771756+00 | Test 2    |          2
+  5 |          5 | -5836173516601377949 | 2026-12-03 21:13:51.467227+00 | Test 3    |          2
+  6 |          5 |  8118448060775011222 | 2026-12-03 21:13:54.117515+00 | Test 4    |          2
+  7 |          6 |  6728210692637439504 | 2026-12-03 21:14:00.568911+00 | Test 5    |          2
+  8 |          7 |  3266925345669006934 | 2026-12-03 21:14:44.268086+00 | Test 7    |          2
+(8 rows)
 
  id |          created_at           | tournament_id | role | principal_kind |             principal_id             
 ----+-------------------------------+---------------+------+----------------+--------------------------------------
-  1 | 2026-10-11 09:27:03.852886+00 |             1 | 1002 |              2 | 85f07364-842d-4f94-b334-55e60837397f
+  1 | 2026-12-03 21:16:15.690329+00 |             1 | 1000 |              2 | 11b80721-0364-4be8-9163-268fb198f8b8
 (1 row)
 
  id |             principal_id             |          created_at           | user_name | normalized_user_name |   full_name   | e_mail | normalized_e_mail |                                    password_hash                                     | is_administrator | allow_create_organization |     last_password_change      |          last_login           |            security_stamp            
 ----+--------------------------------------+-------------------------------+-----------+----------------------+---------------+--------+-------------------+--------------------------------------------------------------------------------------+------------------+---------------------------+-------------------------------+-------------------------------+--------------------------------------
-  1 | 22b78ac2-74d9-4053-84cf-ff8ac261081c | 2026-10-11 09:26:01.539874+00 | admin     | ADMIN                | Administrator |        |                   | AQAAAAIAAYagAAAAECme9G8qHPoJnz3sDalA5xMdoFP+gPwxpwQ44PsjtEfFyHPBhGMqS1myJ8ype272iw== | t                | t                         | 2026-10-11 09:26:01.595312+00 | 2026-10-11 09:26:10.241568+00 | 00589c62-5341-4a75-8fcc-496fb3f93425
-  2 | 85f07364-842d-4f94-b334-55e60837397f | 2026-10-11 09:26:35.513919+00 | user2     | USER2                |               |        |                   | AQAAAAIAAYagAAAAENfLcYJKFJdf8ck9Ous4ka5nqUg7TweuvGmdz5bkCm+Ab2ZCHbfA18rZn0w6+XmxaQ== | f                | f                         | 2026-10-11 09:26:35.571112+00 |                               | 5c04008b-3907-4366-a5db-d130f089f126
-  3 | 745c3896-a88d-4c52-a6f6-409982f23dec | 2026-10-11 09:26:38.826311+00 | user3     | USER3                |               |        |                   | AQAAAAIAAYagAAAAEGUVzd4FiyurD6WEan8wxpNL8n5K1k5P42qCU27JC5H6VHs206602NWsduZXqaKXRQ== | f                | f                         | 2026-10-11 09:26:38.874564+00 |                               | 08a48371-1790-466a-a7e3-9866ebdc0f13
-(3 rows)
+  1 | 6824c63a-9615-45a8-88a5-5da658d7fda8 | 2026-12-03 21:11:14.766451+00 | admin     | ADMIN                | Administrator |        |                   | AQAAAAIAAYagAAAAEBed+dBCThqtHQrt0rqIPTBzqNm1wxI1eAq/K5PTRyIPpr0Xu7Hv6AiJBkw+ELXhJQ== | t                | t                         | 2026-12-03 21:11:14.815728+00 | 2026-12-03 21:11:26.997122+00 | 39f9aa63-0a2a-4c30-9499-403bcc0f8097
+  2 | 4ab2d9a1-a076-4ade-9804-4577bcebbeb7 | 2026-12-03 21:15:38.513501+00 | usr2      | USR2                 | usr2          |        |                   | AQAAAAIAAYagAAAAEIurvexQc6gZ5Bv0OCnxrZQ/dERAQdNTJmYX1tIGHXQHZBqr7Af49aGejbiyWz4Xfw== | f                | f                         | 2026-12-03 21:15:38.562098+00 |                               | feae8a37-3760-4513-875c-e1c6d090a792
+  3 | 5c1ef924-a7c1-4940-9960-732d976729c9 | 2026-12-03 21:15:53.441107+00 | usr4      | USR4                 | usr4          |        |                   | AQAAAAIAAYagAAAAEI1CgB8MHqYGN71JyVTXciRZobzGgu4TtHN8kzVRUGSd9CZcakbUoi+u7yrXPCnY0g== | f                | f                         | 2026-12-03 21:15:53.489614+00 |                               | 68327ba6-c201-43ae-b32d-6831e80a2bb9
+  4 | 11b80721-0364-4be8-9163-268fb198f8b8 | 2026-12-03 21:15:58.137922+00 | usr5      | USR5                 | usr5          |        |                   | AQAAAAIAAYagAAAAEAXAg4njjoaW4VFCnMjk3jLdsfjI4/437IeFeofNSi/IiOoiCYHOxpr/htCn2WMksA== | f                | f                         | 2026-12-03 21:15:58.188151+00 |                               | c9412125-497d-4d39-9e92-1e9bdde6825a
+(4 rows)
 
             sequencename             | last_value 
 -------------------------------------+------------
  api_key_id_seq                      |           
- organization_id_seq                 |          2
- user_id_seq                         |          3
+ organization_id_seq                 |          4
+ user_id_seq                         |          4
  api_key_request_id_seq              |           
  api_key_role_assignment_id_seq      |           
- organization_role_assignment_id_seq |          4
- project_id_seq                      |          2
+ organization_role_assignment_id_seq |         10
+ project_id_seq                      |          7
  project_role_assignment_id_seq      |           
- tournament_id_seq                   |          1
+ tournament_id_seq                   |          8
  tournament_role_assignment_id_seq   |          1
 (10 rows)
 
