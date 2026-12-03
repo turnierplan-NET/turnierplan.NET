@@ -291,20 +291,42 @@ update turnierplan_temporary.role_assignment
 set principal_kind_n = 2
 where role_assignment.principal_kind = 'User';
 
--- Migrate organizations (incl. role assignments) and update the primary key sequence accordingly
+-- Create a temporary table which contains the mappings from the old primary keys to the new primary keys. This is
+-- necessary, because all entities are inserted into the schema v2 tables without directly copying the IDs.
 
-insert into turnierplan_v2.organization (id, public_id, created_at, name)
-select "Id", "PublicId", "CreatedAt", "Name"
+create table turnierplan_temporary.id_mapping
+(
+    id          serial not null,
+    entity_type text   not null,
+    old_id      bigint not null,
+    new_id      bigint not null
+);
+
+-- Migrate organizations (incl. role assignments)
+
+insert into turnierplan_v2.organization (public_id, created_at, name)
+select "PublicId", "CreatedAt", "Name"
 from turnierplan."Organizations";
 
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'organization',
+       (select "Organizations"."Id"
+        from turnierplan."Organizations"
+        where "Organizations"."PublicId" = organization.public_id),
+       organization.id
+from turnierplan_v2.organization;
+
 insert into turnierplan_v2.organization_role_assignment (created_at, organization_id, role, principal_kind, principal_id)
-select created_at, entity_id, role, principal_kind_n, principal_id
+select created_at,
+       (select id_mapping.new_id
+        from turnierplan_temporary.id_mapping
+        where id_mapping.entity_type = 'organization'
+          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       role,
+       principal_kind_n,
+       principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Organization';
-
-select setval(pg_get_serial_sequence('turnierplan_v2.organization', 'id'),
-              coalesce((select max(id) from turnierplan_v2.organization), 1),
-              exists(select 1 FROM turnierplan_v2.organization));
 
 -- Create a "default" project inside each organization
 
