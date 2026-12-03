@@ -1,4 +1,5 @@
 select * from turnierplan_temporary.default_project;
+select * from turnierplan_temporary.id_mapping;
 select * from turnierplan_temporary.user_mapping;
 select * from turnierplan_temporary.role_assignment;
 
