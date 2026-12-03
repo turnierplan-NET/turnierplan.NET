@@ -354,16 +354,31 @@ insert into turnierplan_v2.project (public_id, created_at, name, organization_id
 select "PublicId", "CreatedAt", "Name", "OrganizationId"
 from turnierplan."Folders";
 
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'folder_project',
+       (select "Folders"."Id"
+        from turnierplan."Folders"
+        where "Folders"."PublicId" = project.public_id),
+       project.id
+from turnierplan_v2.project
+where (select count(*) from turnierplan_temporary.default_project where default_project_id = project.id) = 0;
+
 insert into turnierplan_v2.project_role_assignment (created_at, project_id, role, principal_kind, principal_id)
-select created_at, entity_id, role, principal_kind_n, principal_id
+select created_at,
+       (select id_mapping.new_id
+        from turnierplan_temporary.id_mapping
+        where id_mapping.entity_type = 'folder_project'
+          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       role,
+       principal_kind_n,
+       principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Folder';
 
 -- Migrate existing tournaments w/o a folder into the corresponding organization's default project
 
-insert into turnierplan_v2.tournament (id, public_id, created_at, name, visibility, project_id)
-select "Tournaments"."Id",
-       "Tournaments"."PublicId",
+insert into turnierplan_v2.tournament (public_id, created_at, name, visibility, project_id)
+select "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
        "Tournaments"."Visibility",
@@ -373,11 +388,10 @@ from turnierplan."Tournaments"
          inner join turnierplan_temporary.default_project on default_project.organization_id = "Organizations"."Id"
 where "FolderId" is null;
 
--- Migrate existing tournaments with a folder into the corresponding project 
+-- Migrate existing tournaments with a folder into the corresponding project
 
-insert into turnierplan_v2.tournament (id, public_id, created_at, name, visibility, project_id)
-select "Tournaments"."Id",
-       "Tournaments"."PublicId",
+insert into turnierplan_v2.tournament (public_id, created_at, name, visibility, project_id)
+select "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
        "Tournaments"."Visibility",
@@ -386,15 +400,26 @@ from turnierplan."Tournaments"
          inner join turnierplan."Folders" on "Tournaments"."FolderId" = "Folders"."Id"
          inner join turnierplan_v2.project on project.public_id = "Folders"."PublicId";
 
--- Update the primary key sequence for the tournaments table
+-- Create ID mappings for the tournaments
 
-select setval(pg_get_serial_sequence('turnierplan_v2.tournament', 'id'),
-              coalesce((select max(id) from turnierplan_v2.tournament), 1),
-              exists(select 1 FROM turnierplan_v2.tournament));
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'tournament',
+       (select "Tournaments"."Id"
+        from turnierplan."Tournaments"
+        where "Tournaments"."PublicId" = tournament.public_id),
+       tournament.id
+from turnierplan_v2.tournament;
 
 -- Migrate role assignments of existing tournaments
 
 insert into turnierplan_v2.tournament_role_assignment (created_at, tournament_id, role, principal_kind, principal_id)
-select created_at, entity_id, role, principal_kind_n, principal_id
+select created_at,
+       (select id_mapping.new_id
+        from turnierplan_temporary.id_mapping
+        where id_mapping.entity_type = 'tournament'
+          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       role,
+       principal_kind_n,
+       principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Tournament';
