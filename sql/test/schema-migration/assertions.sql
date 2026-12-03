@@ -15,3 +15,5 @@ select * from turnierplan_v2.project_role_assignment;
 select * from turnierplan_v2.tournament;
 select * from turnierplan_v2.tournament_role_assignment;
 select * from turnierplan_v2.user;
+
+select sequencename, last_value from pg_sequences where schemaname = 'turnierplan_v2';

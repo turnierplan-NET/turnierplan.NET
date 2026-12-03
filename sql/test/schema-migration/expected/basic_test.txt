@@ -88,3 +88,17 @@
   3 | 745c3896-a88d-4c52-a6f6-409982f23dec | 2026-10-11 09:26:38.826311+00 | user3     | USER3                |               |        |                   | AQAAAAIAAYagAAAAEGUVzd4FiyurD6WEan8wxpNL8n5K1k5P42qCU27JC5H6VHs206602NWsduZXqaKXRQ== | f                | f                         | 2026-10-11 09:26:38.874564+00 |                               | 08a48371-1790-466a-a7e3-9866ebdc0f13
 (3 rows)
 
+            sequencename             | last_value 
+-------------------------------------+------------
+ api_key_id_seq                      |           
+ organization_id_seq                 |          2
+ user_id_seq                         |          3
+ api_key_request_id_seq              |           
+ api_key_role_assignment_id_seq      |           
+ organization_role_assignment_id_seq |          4
+ project_id_seq                      |          2
+ project_role_assignment_id_seq      |           
+ tournament_id_seq                   |          1
+ tournament_role_assignment_id_seq   |          1
+(10 rows)
+
