@@ -87,11 +87,30 @@
 -- TODO: REmove the "if not exists part"
 create table if not exists turnierplan_v2."__TPVersionHistory"
 (
-    version   text                     not null unique,
-    major     integer                  not null,
-    minor     integer                  not null,
-    patch     integer                  not null,
-    timestamp timestamp with time zone not null
+    version
+    text
+    not
+    null
+    unique,
+    major
+    integer
+    not
+    null,
+    minor
+    integer
+    not
+    null,
+    patch
+    integer
+    not
+    null,
+    timestamp
+    timestamp
+    with
+    time
+    zone
+    not
+    null
 );
 
 delete
@@ -129,14 +148,17 @@ create schema turnierplan_temporary;
 
 -- Define a function to create a pseudo-random public ID
 
-create or replace function turnierplan_temporary.random_public_id() returns bigint
+create
+or replace function turnierplan_temporary.random_public_id() returns bigint
     language plpgsql as
 $$
 declare
-    result bigint;
+result bigint;
 begin
-    select * into result from random(-9223372036854775808, 9223372036854775807);
-    return result;
+select *
+into result
+from random(-9223372036854775808, 9223372036854775807);
+return result;
 end;
 $$;
 
@@ -206,7 +228,7 @@ select 'IAM_ApiKey',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_ApiKey";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -218,7 +240,7 @@ select 'IAM_Folder',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Folder";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -230,7 +252,7 @@ select 'IAM_Image',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Image";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -242,7 +264,7 @@ select 'IAM_Organization',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Organization";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -254,7 +276,7 @@ select 'IAM_PlanningRealm',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_PlanningRealm";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -266,7 +288,7 @@ select 'IAM_Tournament',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Tournament";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -278,7 +300,7 @@ select 'IAM_Venue',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Venue";
 
 update turnierplan_temporary.role_assignment
@@ -299,8 +321,8 @@ create table turnierplan_temporary.id_mapping
     new_id      bigint not null
 );
 
--- Migrate organizations (incl. role assignments)
-
+-- Migrate organizations, create ID mappings and migrate role assignments
+    
 insert into turnierplan_v2.organization (public_id, created_at, name)
 select "PublicId", "CreatedAt", "Name"
 from turnierplan."Organizations";
