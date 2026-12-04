@@ -75,17 +75,25 @@
 [X]  Users
 [ ]  Venues
 
-[ ] Add commands to delete temporary tables
 [ ] Wrap in transaction
 [ ] Ensure the numeric role ids are consistent
-[ ] Remove delete commands at the top and insert DDL for the entire schema v2 (once finished)
-[ ] Check if the 'turnierplan_temporary.user_mapping' is necessary
+[ ] Remove 'drop schema if exists turnierplan_temporary cascade;'
 [ ] Integrate DDL for schema and update test bash script accordingly
 [ ] Add all tables to assertions.sql in tests
+[ ] Add migration for API keys
+
 */
--- Delete all existing data from the v2 tables | THIS PART WILL BE REPLACED WITH EF CORE DDL!!!
--- TODO: REmove the "if not exists part"
-create table if not exists turnierplan_v2."__TPVersionHistory"
+
+
+
+
+
+
+
+-- Create the version history table first. Also, don't use 'if not exists' because we want
+-- to ensure that turnierplan.NET was never started until now with a new version.
+
+create table turnierplan_v2."__TPVersionHistory"
 (
     version   text                     not null unique,
     major     integer                  not null,
@@ -94,52 +102,23 @@ create table if not exists turnierplan_v2."__TPVersionHistory"
     timestamp timestamp with time zone not null
 );
 
-delete
-from turnierplan_v2."__TPVersionHistory";
-delete
-from turnierplan_v2.api_key;
-delete
-from turnierplan_v2.api_key_request;
-delete
-from turnierplan_v2.api_key_role_assignment;
+-- Create a temporary schema which contains some temporary tables required during the migration.
+-- This step will explicitly fail if the schema already exists from a previous (failed) migration run.
 
-delete
-from turnierplan_v2.tournament;
-delete
-from turnierplan_v2.tournament_role_assignment;
-
-delete
-from turnierplan_v2.project;
-delete
-from turnierplan_v2.project_role_assignment;
-
-delete
-from turnierplan_v2.organization;
-delete
-from turnierplan_v2.organization_role_assignment;
-delete
-from turnierplan_v2.user;
--- END OF PART THAT WILL BE REMOVED
-
-
--- Create a temporary schema which contains some temporary tables required during the migration
-
-drop schema if exists turnierplan_temporary cascade;
 create schema turnierplan_temporary;
 
 -- Define a function to create a pseudo-random public ID
 
-create
-or replace function turnierplan_temporary.random_public_id() returns bigint
+create function turnierplan_temporary.random_public_id() returns bigint
     language plpgsql as
 $$
 declare
-result bigint;
+    result bigint;
 begin
-select *
-into result
-from random(-9223372036854775808, 9223372036854775807);
-return result;
+    select *
+    into result
+    from random(-9223372036854775808, 9223372036854775807);
+    return result;
 end;
 $$;
 
@@ -149,9 +128,8 @@ insert into turnierplan_v2."__TPVersionHistory" (version, major, minor, patch, t
 select "Version", "Major", "Minor", "Patch", "Timestamp"
 from turnierplan."__TPVersionHistory";
 
--- Schema v1 uses a guid as the primary key while schema v2 uses a numeric id. Because of this, a temporary
--- table is created which holds both the old guid and the new numeric id. This relation is required for the
--- migration of role assignments further below.
+-- Schema v1 uses a guid as the primary key while schema v2 uses a numeric id. However, this is no problem
+-- below because role assignments are based on the principal ID which stays a guid.
 
 insert into turnierplan_v2.user (principal_id, created_at, user_name, normalized_user_name, full_name, e_mail,
                                  normalized_e_mail, password_hash, is_administrator, allow_create_organization,
@@ -170,18 +148,6 @@ select "PrincipalId",
        "LastLogin",
        "SecurityStamp"
 from turnierplan."Users";
-
-create table turnierplan_temporary.user_mapping
-(
-    new_identifier       bigint primary key,
-    old_identifier       uuid not null unique,
-    normalized_user_name text not null unique
-);
-
-insert into turnierplan_temporary.user_mapping (new_identifier, old_identifier, normalized_user_name)
-select turnierplan_v2.user.id, turnierplan."Users"."Id", turnierplan_v2.user.normalized_user_name
-from turnierplan_v2.user
-         inner join turnierplan."Users" on normalized_user_name = "NormalizedUserName";
 
 -- Dump all role assignments from the schema v1 into a single temporary table. This reduces the number of duplicated
 -- commands required for the mapping of the API key and user principal IDs. The old schema stores the principal as a
