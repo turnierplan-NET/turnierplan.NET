@@ -18,12 +18,13 @@
   8 | tournament     |      1 |      1
   9 | tournament     |      3 |      2
  10 | tournament     |      8 |      3
- 11 | tournament     |      4 |      4
- 12 | tournament     |      5 |      5
- 13 | tournament     |      6 |      6
- 14 | tournament     |      7 |      7
- 15 | tournament     |      9 |      8
-(15 rows)
+ 11 | tournament     |     10 |      4
+ 12 | tournament     |      6 |      5
+ 13 | tournament     |      5 |      6
+ 14 | tournament     |      4 |      7
+ 15 | tournament     |      7 |      8
+ 16 | tournament     |      9 |      9
+(16 rows)
 
  new_identifier |            old_identifier            | normalized_user_name 
 ----------------+--------------------------------------+----------------------
@@ -35,6 +36,11 @@
 
  id |   source_table    |              source_principal               | entity_id |          created_at           | role | principal_kind | principal_kind_n |             principal_id             
 ----+-------------------+---------------------------------------------+-----------+-------------------------------+------+----------------+------------------+--------------------------------------
+  8 | IAM_Organization  | ApiKey:88b31c4f-3243-4239-89dc-54f17395fccd |         1 | 2026-12-03 21:16:36.7465+00   | 1002 | ApiKey         |                1 | 88b31c4f-3243-4239-89dc-54f17395fccd
+  9 | IAM_Organization  | ApiKey:fabe1241-ecdb-4c07-9ea9-5324799c5e79 |         1 | 2026-12-03 21:16:40.398739+00 | 1002 | ApiKey         |                1 | fabe1241-ecdb-4c07-9ea9-5324799c5e79
+ 10 | IAM_Organization  | ApiKey:3ccadd93-ebfd-48fb-b764-2895525c3a91 |         1 | 2026-12-03 21:16:53.958068+00 | 1002 | ApiKey         |                1 | 3ccadd93-ebfd-48fb-b764-2895525c3a91
+ 11 | IAM_Organization  | ApiKey:64a06776-100a-4997-9789-4d27c7b9a814 |         2 | 2026-12-03 21:17:01.628786+00 | 1002 | ApiKey         |                1 | 64a06776-100a-4997-9789-4d27c7b9a814
+ 12 | IAM_Organization  | ApiKey:3b29bd6d-9149-4c57-ba53-29d110c44f88 |         3 | 2026-12-03 21:17:09.600473+00 | 1002 | ApiKey         |                1 | 3b29bd6d-9149-4c57-ba53-29d110c44f88
   1 | IAM_Image         | User:4ab2d9a1-a076-4ade-9804-4577bcebbeb7   |         4 | 2026-12-03 21:22:26.686475+00 | 1002 | User           |                2 | 4ab2d9a1-a076-4ade-9804-4577bcebbeb7
   2 | IAM_Image         | User:5c1ef924-a7c1-4940-9960-732d976729c9   |         1 | 2026-12-03 21:22:35.168175+00 | 1001 | User           |                2 | 5c1ef924-a7c1-4940-9960-732d976729c9
   3 | IAM_Organization  | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         1 | 2026-12-03 21:11:57.86051+00  | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
@@ -42,11 +48,6 @@
   5 | IAM_Organization  | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         3 | 2026-12-03 21:13:11.191992+00 | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
   6 | IAM_Organization  | User:6824c63a-9615-45a8-88a5-5da658d7fda8   |         5 | 2026-12-03 21:13:26.556062+00 | 1000 | User           |                2 | 6824c63a-9615-45a8-88a5-5da658d7fda8
   7 | IAM_Organization  | User:5c1ef924-a7c1-4940-9960-732d976729c9   |         1 | 2026-12-03 21:16:25.627716+00 | 1002 | User           |                2 | 5c1ef924-a7c1-4940-9960-732d976729c9
-  8 | IAM_Organization  | ApiKey:88b31c4f-3243-4239-89dc-54f17395fccd |         1 | 2026-12-03 21:16:36.7465+00   | 1002 | ApiKey         |                1 | 88b31c4f-3243-4239-89dc-54f17395fccd
-  9 | IAM_Organization  | ApiKey:fabe1241-ecdb-4c07-9ea9-5324799c5e79 |         1 | 2026-12-03 21:16:40.398739+00 | 1002 | ApiKey         |                1 | fabe1241-ecdb-4c07-9ea9-5324799c5e79
- 10 | IAM_Organization  | ApiKey:3ccadd93-ebfd-48fb-b764-2895525c3a91 |         1 | 2026-12-03 21:16:53.958068+00 | 1002 | ApiKey         |                1 | 3ccadd93-ebfd-48fb-b764-2895525c3a91
- 11 | IAM_Organization  | ApiKey:64a06776-100a-4997-9789-4d27c7b9a814 |         2 | 2026-12-03 21:17:01.628786+00 | 1002 | ApiKey         |                1 | 64a06776-100a-4997-9789-4d27c7b9a814
- 12 | IAM_Organization  | ApiKey:3b29bd6d-9149-4c57-ba53-29d110c44f88 |         3 | 2026-12-03 21:17:09.600473+00 | 1002 | ApiKey         |                1 | 3b29bd6d-9149-4c57-ba53-29d110c44f88
  13 | IAM_PlanningRealm | User:4ab2d9a1-a076-4ade-9804-4577bcebbeb7   |         4 | 2026-12-03 21:25:16.461222+00 | 1002 | User           |                2 | 4ab2d9a1-a076-4ade-9804-4577bcebbeb7
  14 | IAM_PlanningRealm | User:5c1ef924-a7c1-4940-9960-732d976729c9   |         4 | 2026-12-03 21:25:24.795752+00 | 3001 | User           |                2 | 5c1ef924-a7c1-4940-9960-732d976729c9
  15 | IAM_Tournament    | User:11b80721-0364-4be8-9163-268fb198f8b8   |         1 | 2026-12-03 21:16:15.690329+00 | 1000 | User           |                2 | 11b80721-0364-4be8-9163-268fb198f8b8
@@ -121,12 +122,13 @@
   1 |          1 | -9206071522709655025 | 2026-12-03 21:12:03.93658+00  | Turnier 1 |          2
   2 |          3 | -6438990164148926638 | 2026-12-03 21:13:38.541762+00 | Test 1    |          2
   3 |          3 | -1493460827140317733 | 2026-12-03 21:14:05.957356+00 | Test 6    |          2
-  4 |          5 |   103666128424916983 | 2026-12-03 21:13:45.771756+00 | Test 2    |          2
-  5 |          5 | -5836173516601377949 | 2026-12-03 21:13:51.467227+00 | Test 3    |          2
-  6 |          5 |  8118448060775011222 | 2026-12-03 21:13:54.117515+00 | Test 4    |          2
-  7 |          6 |  6728210692637439504 | 2026-12-03 21:14:00.568911+00 | Test 5    |          2
-  8 |          7 |  3266925345669006934 | 2026-12-03 21:14:44.268086+00 | Test 7    |          2
-(8 rows)
+  4 |          1 |  1572834832566819599 | 2026-12-03 21:29:48.258878+00 | T2        |          2
+  5 |          5 |  8118448060775011222 | 2026-12-03 21:13:54.117515+00 | Test 4    |          2
+  6 |          5 | -5836173516601377949 | 2026-12-03 21:13:51.467227+00 | Test 3    |          2
+  7 |          5 |   103666128424916983 | 2026-12-03 21:13:45.771756+00 | Test 2    |          2
+  8 |          6 |  6728210692637439504 | 2026-12-03 21:14:00.568911+00 | Test 5    |          2
+  9 |          7 |  3266925345669006934 | 2026-12-03 21:14:44.268086+00 | Test 7    |          2
+(9 rows)
 
  id |          created_at           | tournament_id | role | principal_kind |             principal_id             
 ----+-------------------------------+---------------+------+----------------+--------------------------------------
@@ -144,14 +146,14 @@
             sequencename             | last_value 
 -------------------------------------+------------
  api_key_id_seq                      |           
+ organization_id_seq                 |          4
+ user_id_seq                         |          4
  api_key_request_id_seq              |           
  api_key_role_assignment_id_seq      |           
- organization_id_seq                 |          4
  organization_role_assignment_id_seq |         10
  project_id_seq                      |          7
  project_role_assignment_id_seq      |           
- tournament_id_seq                   |          8
+ tournament_id_seq                   |          9
  tournament_role_assignment_id_seq   |          1
- user_id_seq                         |          4
 (10 rows)
 
