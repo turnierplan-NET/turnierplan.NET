@@ -115,9 +115,7 @@ $$
 declare
     result bigint;
 begin
-    select *
-    into result
-    from random(-9223372036854775808, 9223372036854775807);
+    select * into result from random(-9223372036854775808, 9223372036854775807);
     return result;
 end;
 $$;
