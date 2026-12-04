@@ -87,30 +87,11 @@
 -- TODO: REmove the "if not exists part"
 create table if not exists turnierplan_v2."__TPVersionHistory"
 (
-    version
-    text
-    not
-    null
-    unique,
-    major
-    integer
-    not
-    null,
-    minor
-    integer
-    not
-    null,
-    patch
-    integer
-    not
-    null,
-    timestamp
-    timestamp
-    with
-    time
-    zone
-    not
-    null
+    version   text                     not null unique,
+    major     integer                  not null,
+    minor     integer                  not null,
+    patch     integer                  not null,
+    timestamp timestamp with time zone not null
 );
 
 delete
