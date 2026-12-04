@@ -267,7 +267,7 @@ create table turnierplan_temporary.id_mapping
 );
 
 -- Migrate organizations, create ID mappings and migrate role assignments
-    
+
 insert into turnierplan_v2.organization (public_id, created_at, name)
 select "PublicId", "CreatedAt", "Name"
 from turnierplan."Organizations";
