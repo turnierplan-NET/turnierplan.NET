@@ -2,7 +2,12 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { TranslateDirective } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
-import { VenueDto } from '../../../api-temporary';
+
+type VenueData = {
+  id: string;
+  name: string;
+  description: string;
+};
 
 @Component({
   selector: 'tp-venue-tile',
@@ -12,5 +17,5 @@ import { VenueDto } from '../../../api-temporary';
 })
 export class VenueTileComponent {
   @Input()
-  public venue?: VenueDto;
+  public venue?: VenueData;
 }
