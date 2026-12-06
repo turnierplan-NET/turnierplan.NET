@@ -3,7 +3,7 @@ using FluentValidation.Validators;
 
 namespace Turnierplan.Server.Infrastructure.Validation;
 
-internal sealed class NotEmptyAndTrimmedValidator<T> : PropertyValidator<T, string?>, INotEmptyValidator
+internal sealed class NotEmptyAndTrimmedValidator<T> : PropertyValidator<T, string?>
 {
     public override string Name => nameof(NotEmptyAndTrimmedValidator<>);
 
@@ -24,6 +24,6 @@ internal sealed class NotEmptyAndTrimmedValidator<T> : PropertyValidator<T, stri
 
     protected override string GetDefaultMessageTemplate(string errorCode)
     {
-        return "'{PropertyName}' must not be empty and must not have whitespace at the start or end.";// Localized(errorCode, Name);
+        return "'{PropertyName}' must not be empty and must not have whitespace at the start or end.";
     }
 }
