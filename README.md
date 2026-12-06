@@ -21,7 +21,7 @@ Visit the **turnierplan.NET** documentation using the following link: [docs.turn
 This section describes how to set up the development environment. First, you need to install the following tools installed on your machine:
 
 - Docker
-- .NET 10.0 SDK
+- .NET 11.0 SDK
 - Node.js v24.x and npm
 - Your preferred IDE such as [JetBrains Rider](https://www.jetbrains.com/rider/) or [Visual Studio](https://visualstudio.microsoft.com/vs/)
 
