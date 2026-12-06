@@ -298,7 +298,7 @@ select created_at,
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Organization';
 
--- Migrate venues
+-- Migrate venues, create ID mappings and migrate role assignments
 
 insert into turnierplan_v2.venue (organization_id, public_id, created_at, name, description, address_details,
                                   external_links)
@@ -310,6 +310,13 @@ select turnierplan_temporary.get_mapped_entity_id('organization', "OrganizationI
        "AddressDetails",
        "ExternalLinks"
 from turnierplan."Venues";
+
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'venue',
+       "Venues"."Id",
+       venue.id
+from turnierplan_v2.venue
+         inner join turnierplan."Venues" on venue.public_id = "Venues"."PublicId";
 
 insert into turnierplan_v2.venue_role_assignment (created_at, venue_id, role, principal_kind, principal_id)
 select created_at,
