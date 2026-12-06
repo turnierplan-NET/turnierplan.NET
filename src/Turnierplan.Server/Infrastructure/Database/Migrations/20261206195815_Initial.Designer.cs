@@ -13,8 +13,8 @@ using Turnierplan.Server.Infrastructure.Database;
 namespace Turnierplan.Server.Infrastructure.Database.Migrations;
 
 [DbContext(typeof(TurnierplanContext))]
-[Migration("20261206091412_VenueForeignKey")]
-partial class _20261206091412_VenueForeignKey
+[Migration("20261206195815_Initial")]
+partial class _20261206195815_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

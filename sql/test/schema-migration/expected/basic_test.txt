@@ -50,7 +50,7 @@
 
       migration_id      | product_version 
 ------------------------+-----------------
- 20261201184717_Initial | 11.0.0
+ 20261206195815_Initial | 11.0.0
 (1 row)
 
  version  | major | minor | patch |           timestamp           

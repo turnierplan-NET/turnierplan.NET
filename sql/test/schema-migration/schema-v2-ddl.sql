@@ -123,7 +123,7 @@ CREATE TABLE turnierplan_v2.venue (
     address_details text[] NOT NULL,
     external_links text[] NOT NULL,
     CONSTRAINT pk_venue PRIMARY KEY (id),
-    CONSTRAINT fk_venue_organization_organization_id FOREIGN KEY (organization_id) REFERENCES turnierplan_v2.organization (id) ON DELETE CASCADE
+    CONSTRAINT fk_venue_organization_organization_id FOREIGN KEY (organization_id) REFERENCES turnierplan_v2.organization (id) ON DELETE RESTRICT
 );
 
 CREATE TABLE turnierplan_v2.project_role_assignment (
@@ -227,7 +227,7 @@ CREATE INDEX ix_venue_role_assignment_principal_kind ON turnierplan_v2.venue_rol
 CREATE INDEX ix_venue_role_assignment_venue_id ON turnierplan_v2.venue_role_assignment (venue_id);
 
 INSERT INTO turnierplan_v2."__EFMigrationHistory" (migration_id, product_version)
-VALUES ('20261201184717_Initial', '11.0.0');
+VALUES ('20261206195815_Initial', '11.0.0');
 
 COMMIT;
 
