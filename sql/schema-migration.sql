@@ -75,57 +75,41 @@
 [X]  Users
 [ ]  Venues
 
-[ ] Add commands to delete temporary tables
 [ ] Wrap in transaction
 [ ] Ensure the numeric role ids are consistent
-[ ] Remove delete commands at the top and insert DDL for the entire schema v2 (once finished)
-[ ] Check if the 'turnierplan_temporary.user_mapping' is necessary
+[ ] Remove 'drop schema if exists turnierplan_temporary cascade;'
 [ ] Integrate DDL for schema and update test bash script accordingly
 [ ] Add all tables to assertions.sql in tests
+[ ] Add migration for API keys
+
 */
--- Delete all existing data from the v2 tables | THIS PART WILL BE REPLACED WITH EF CORE DDL!!!
--- TODO: REmove the "if not exists part"
-create table if not exists turnierplan_v2."__TPVersionHistory"
+
+
+
+
+
+
+
+-- Create the version history table first. Also, don't use 'if not exists' because we want
+-- to ensure that turnierplan.NET was never started until now with a new version.
+
+create table turnierplan_v2."__TPVersionHistory"
 (
-    version   text                     not null
-        unique,
+    version   text                     not null unique,
     major     integer                  not null,
     minor     integer                  not null,
     patch     integer                  not null,
     timestamp timestamp with time zone not null
 );
 
-delete
-from turnierplan_v2."__TPVersionHistory";
-delete
-from turnierplan_v2.api_key;
-delete
-from turnierplan_v2.api_key_request;
-delete
-from turnierplan_v2.api_key_role_assignment;
+-- Create a temporary schema which contains some temporary tables required during the migration.
+-- This step will explicitly fail if the schema already exists from a previous (failed) migration run.
 
-delete
-from turnierplan_v2.project;
-delete
-from turnierplan_v2.project_role_assignment;
-
-delete
-from turnierplan_v2.organization;
-delete
-from turnierplan_v2.organization_role_assignment;
-delete
-from turnierplan_v2.user;
--- END OF PART THAT WILL BE REMOVED
-
-
--- Create a temporary schema which contains some temporary tables required during the migration
-
-drop schema if exists turnierplan_temporary cascade;
 create schema turnierplan_temporary;
 
 -- Define a function to create a pseudo-random public ID
 
-create or replace function turnierplan_temporary.random_public_id() returns bigint
+create function turnierplan_temporary.random_public_id() returns bigint
     language plpgsql as
 $$
 declare
@@ -142,9 +126,8 @@ insert into turnierplan_v2."__TPVersionHistory" (version, major, minor, patch, t
 select "Version", "Major", "Minor", "Patch", "Timestamp"
 from turnierplan."__TPVersionHistory";
 
--- Schema v1 uses a guid as the primary key while schema v2 uses a numeric id. Because of this, a temporary
--- table is created which holds both the old guid and the new numeric id. This relation is required for the
--- migration of role assignments further below.
+-- Schema v1 uses a guid as the primary key while schema v2 uses a numeric id. However, this is no problem
+-- below because role assignments are based on the principal ID which stays a guid.
 
 insert into turnierplan_v2.user (principal_id, created_at, user_name, normalized_user_name, full_name, e_mail,
                                  normalized_e_mail, password_hash, is_administrator, allow_create_organization,
@@ -163,18 +146,6 @@ select "PrincipalId",
        "LastLogin",
        "SecurityStamp"
 from turnierplan."Users";
-
-create table turnierplan_temporary.user_mapping
-(
-    new_identifier       bigint primary key,
-    old_identifier       uuid not null unique,
-    normalized_user_name text not null unique
-);
-
-insert into turnierplan_temporary.user_mapping (new_identifier, old_identifier, normalized_user_name)
-select turnierplan_v2.user.id, turnierplan."Users"."Id", turnierplan_v2.user.normalized_user_name
-from turnierplan_v2.user
-         inner join turnierplan."Users" on normalized_user_name = "NormalizedUserName";
 
 -- Dump all role assignments from the schema v1 into a single temporary table. This reduces the number of duplicated
 -- commands required for the mapping of the API key and user principal IDs. The old schema stores the principal as a
@@ -202,7 +173,7 @@ select 'IAM_ApiKey',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_ApiKey";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -214,7 +185,7 @@ select 'IAM_Folder',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Folder";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -226,7 +197,7 @@ select 'IAM_Image',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Image";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -238,7 +209,7 @@ select 'IAM_Organization',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Organization";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -250,7 +221,7 @@ select 'IAM_PlanningRealm',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_PlanningRealm";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -262,7 +233,7 @@ select 'IAM_Tournament',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Tournament";
 
 insert into turnierplan_temporary.role_assignment (source_table, source_principal, entity_id, created_at, role,
@@ -274,7 +245,7 @@ select 'IAM_Venue',
        "Role",
        split_part("Principal", ':', 1),
        0,
-       split_part("Principal", ':', 2)::uuid
+       split_part("Principal", ':', 2) ::uuid
 from turnierplan."IAM_Venue";
 
 update turnierplan_temporary.role_assignment
@@ -284,20 +255,41 @@ update turnierplan_temporary.role_assignment
 set principal_kind_n = 2
 where role_assignment.principal_kind = 'User';
 
--- Migrate organizations (incl. role assignments) and update the primary key sequence accordingly
+-- Create a temporary table which contains the mappings from the old primary keys to the new primary keys. This is
+-- necessary, because all entities are inserted into the schema v2 tables without directly copying the IDs.
 
-insert into turnierplan_v2.organization (id, public_id, created_at, name)
-select "Id", "PublicId", "CreatedAt", "Name"
+create table turnierplan_temporary.id_mapping
+(
+    id          serial not null,
+    entity_type text   not null,
+    old_id      bigint not null,
+    new_id      bigint not null
+);
+
+-- Migrate organizations, create ID mappings and migrate role assignments
+
+insert into turnierplan_v2.organization (public_id, created_at, name)
+select "PublicId", "CreatedAt", "Name"
 from turnierplan."Organizations";
 
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'organization',
+       "Organizations"."Id",
+       organization.id
+from turnierplan_v2.organization
+         inner join turnierplan."Organizations" on organization.public_id = "Organizations"."PublicId";
+
 insert into turnierplan_v2.organization_role_assignment (created_at, organization_id, role, principal_kind, principal_id)
-select created_at, entity_id, role, principal_kind_n, principal_id
+select created_at,
+       (select id_mapping.new_id
+        from turnierplan_temporary.id_mapping
+        where id_mapping.entity_type = 'organization'
+          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       role,
+       principal_kind_n,
+       principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Organization';
-
-select setval(pg_get_serial_sequence('turnierplan_v2.organization', 'id'),
-              coalesce((select max(id) from turnierplan_v2.organization), 1),
-              exists(select 1 FROM turnierplan_v2.organization));
 
 -- Create a "default" project inside each organization
 
@@ -325,8 +317,23 @@ insert into turnierplan_v2.project (public_id, created_at, name, organization_id
 select "PublicId", "CreatedAt", "Name", "OrganizationId"
 from turnierplan."Folders";
 
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'folder_project',
+       "Folders"."Id",
+       project.id
+from turnierplan_v2.project
+         inner join turnierplan."Folders" on project.public_id = "Folders"."PublicId"
+where (select count(*) from turnierplan_temporary.default_project where default_project_id = project.id) = 0;
+
 insert into turnierplan_v2.project_role_assignment (created_at, project_id, role, principal_kind, principal_id)
-select created_at, entity_id, role, principal_kind_n, principal_id
+select created_at,
+       (select id_mapping.new_id
+        from turnierplan_temporary.id_mapping
+        where id_mapping.entity_type = 'folder_project'
+          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       role,
+       principal_kind_n,
+       principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Folder';
 
@@ -343,10 +350,9 @@ from turnierplan."Tournaments"
          inner join turnierplan_temporary.default_project on default_project.organization_id = "Organizations"."Id"
 where "FolderId" is null;
 
--- Migrate existing tournaments with a folder into the corresponding project 
+-- Migrate existing tournaments with a folder into the corresponding project
 
 insert into turnierplan_v2.tournament (public_id, created_at, name, visibility, project_id)
-
 select "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
@@ -356,9 +362,25 @@ from turnierplan."Tournaments"
          inner join turnierplan."Folders" on "Tournaments"."FolderId" = "Folders"."Id"
          inner join turnierplan_v2.project on project.public_id = "Folders"."PublicId";
 
+-- Create ID mappings for the tournaments
+
+insert into turnierplan_temporary.id_mapping (entity_type, old_id, new_id)
+select 'tournament',
+       "Tournaments"."Id",
+       tournament.id
+from turnierplan_v2.tournament
+         inner join turnierplan."Tournaments" on tournament.public_id = "Tournaments"."PublicId";
+
 -- Migrate role assignments of existing tournaments
 
 insert into turnierplan_v2.tournament_role_assignment (created_at, tournament_id, role, principal_kind, principal_id)
-select created_at, entity_id, role, principal_kind_n, principal_id
+select created_at,
+       (select id_mapping.new_id
+        from turnierplan_temporary.id_mapping
+        where id_mapping.entity_type = 'tournament'
+          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       role,
+       principal_kind_n,
+       principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Tournament';
