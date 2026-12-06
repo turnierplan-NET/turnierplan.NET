@@ -28,6 +28,9 @@ internal sealed class VenueEntityTypeConfiguration : IEntityTypeConfiguration<Ve
         builder.Property(x => x.Name)
             .IsRequired();
 
+        builder.Property(x => x.Description)
+            .IsRequired();
+
         builder.Property(x => x.AddressDetails);
 
         builder.Property(x => x.ExternalLinks);
