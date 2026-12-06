@@ -257,6 +257,23 @@ create table turnierplan_temporary.id_mapping
     new_id      bigint not null
 );
 
+-- Create a function for easy access of the id mapping table data
+
+create function turnierplan_temporary.get_mapped_entity_id(entity_type text, old_id bigint) returns bigint
+    language plpgsql as
+$$
+declare
+    result bigint;
+begin
+    select id_mapping.new_id
+    into result
+    from turnierplan_temporary.id_mapping
+    where id_mapping.entity_type = $1
+      and id_mapping.old_id = $2;
+    return result;
+end;
+$$;
+
 -- Migrate organizations, create ID mappings and migrate role assignments
 
 insert into turnierplan_v2.organization (public_id, created_at, name)
@@ -272,10 +289,7 @@ from turnierplan_v2.organization
 
 insert into turnierplan_v2.organization_role_assignment (created_at, organization_id, role, principal_kind, principal_id)
 select created_at,
-       (select id_mapping.new_id
-        from turnierplan_temporary.id_mapping
-        where id_mapping.entity_type = 'organization'
-          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       turnierplan_temporary.get_mapped_entity_id('organization', turnierplan_temporary.role_assignment.entity_id),
        role,
        principal_kind_n,
        principal_id
@@ -286,10 +300,7 @@ where source_table = 'IAM_Organization';
 
 insert into turnierplan_v2.venue (organization_id, public_id, created_at, name, description, address_details,
                                   external_links)
-select (select id_mapping.new_id
-        from turnierplan_temporary.id_mapping
-        where id_mapping.entity_type = 'organization'
-          and id_mapping.old_id = "OrganizationId"),
+select turnierplan_temporary.get_mapped_entity_id('organization', "OrganizationId"),
        "PublicId",
        "CreatedAt",
        "Name",
@@ -300,10 +311,7 @@ from turnierplan."Venues";
 
 insert into turnierplan_v2.venue_role_assignment (created_at, venue_id, role, principal_kind, principal_id)
 select created_at,
-       (select id_mapping.new_id
-        from turnierplan_temporary.id_mapping
-        where id_mapping.entity_type = 'venue'
-          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       turnierplan_temporary.get_mapped_entity_id('venue', turnierplan_temporary.role_assignment.entity_id),
        role,
        principal_kind_n,
        principal_id
@@ -346,10 +354,7 @@ where (select count(*) from turnierplan_temporary.default_project where default_
 
 insert into turnierplan_v2.project_role_assignment (created_at, project_id, role, principal_kind, principal_id)
 select created_at,
-       (select id_mapping.new_id
-        from turnierplan_temporary.id_mapping
-        where id_mapping.entity_type = 'folder_project'
-          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       turnierplan_temporary.get_mapped_entity_id('folder_project', turnierplan_temporary.role_assignment.entity_id),
        role,
        principal_kind_n,
        principal_id
@@ -394,10 +399,7 @@ from turnierplan_v2.tournament
 
 insert into turnierplan_v2.tournament_role_assignment (created_at, tournament_id, role, principal_kind, principal_id)
 select created_at,
-       (select id_mapping.new_id
-        from turnierplan_temporary.id_mapping
-        where id_mapping.entity_type = 'tournament'
-          and id_mapping.old_id = turnierplan_temporary.role_assignment.entity_id),
+       turnierplan_temporary.get_mapped_entity_id('tournament', turnierplan_temporary.role_assignment.entity_id),
        role,
        principal_kind_n,
        principal_id
