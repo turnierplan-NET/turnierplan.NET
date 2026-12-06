@@ -82,9 +82,11 @@
 [ ] Add migration for API keys
 
 */
--- Delete all existing data from the v2 tables | THIS PART WILL BE REPLACED WITH EF CORE DDL!!!
--- TODO: REmove the "if not exists part"
-create table if not exists turnierplan_v2."__TPVersionHistory"
+    
+-- Create the version history table first. Also, don't use 'if not exists' because we want
+-- to ensure that turnierplan.NET was never started until now with a new version.
+
+create table turnierplan_v2."__TPVersionHistory"
 (
     version   text                     not null unique,
     major     integer                  not null,
