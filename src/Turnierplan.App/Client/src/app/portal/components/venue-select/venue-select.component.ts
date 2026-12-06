@@ -7,10 +7,10 @@ import { SmallSpinnerComponent } from '../../../core/components/small-spinner/sm
 import { FormsModule } from '@angular/forms';
 import { ActionButtonComponent } from '../action-button/action-button.component';
 import { NgClass } from '@angular/common';
-import { VenueDto } from '../../../api-temporary';
-import { getVenues } from '../../../api-temporary';
-import { TurnierplanApi } from '../../../api-temporary';
-import { PublicId } from '../../../api-temporary';
+import { TurnierplanApi } from '../../../api/turnierplan-api';
+import { PublicId } from '../../../api/models/public-id';
+import { getVenues } from '../../../api/fn/venues/get-venues';
+import { GetVenuesResponseItem } from '../../../api/models/get-venues-response-item';
 
 @Component({
   templateUrl: './venue-select.component.html',
@@ -24,7 +24,7 @@ export class VenueSelectComponent {
   protected isSaving = false;
   protected initialVenueId: string = '';
   protected currentVenueId: string = '';
-  protected venues: VenueDto[] = [];
+  protected venues: GetVenuesResponseItem[] = [];
 
   constructor(
     private readonly turnierplanApi: TurnierplanApi,
@@ -33,8 +33,8 @@ export class VenueSelectComponent {
 
   public initialize(organizationId: string, currentVenueId?: PublicId): void {
     this.turnierplanApi.invoke(getVenues, { organizationId: organizationId }).subscribe({
-      next: (venues) => {
-        this.venues = venues;
+      next: (response) => {
+        this.venues = response.venues;
         this.initialVenueId = currentVenueId ?? '';
         this.currentVenueId = currentVenueId ?? '';
         this.isLoading = false;

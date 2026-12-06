@@ -9,10 +9,10 @@ import { PageFrameComponent } from '../../components/page-frame/page-frame.compo
 import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { NgClass } from '@angular/common';
 import { ActionButtonComponent } from '../../components/action-button/action-button.component';
-import { OrganizationDto } from '../../../api-temporary';
-import { TurnierplanApi } from '../../../api-temporary';
-import { getOrganization } from '../../../api-temporary';
-import { createVenue } from '../../../api-temporary';
+import { createVenue } from '../../../api/fn/venues/create-venue';
+import { TurnierplanApi } from '../../../api/turnierplan-api';
+import { getOrganization } from '../../../api/fn/organizations/get-organization';
+import { GetOrganizationResponse } from '../../../api/models/get-organization-response';
 
 @Component({
   templateUrl: './create-venue.component.html',
@@ -31,7 +31,7 @@ import { createVenue } from '../../../api-temporary';
 export class CreateVenueComponent implements OnDestroy {
   protected loadingState: LoadingState = { isLoading: false };
 
-  protected organization?: OrganizationDto;
+  protected organization?: GetOrganizationResponse;
   protected venueName = new FormControl('', { nonNullable: true });
 
   private readonly destroyed$ = new Subject<void>();

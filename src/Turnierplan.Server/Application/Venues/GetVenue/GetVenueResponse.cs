@@ -6,6 +6,8 @@ internal sealed record GetVenueResponse
 {
     public required PublicId Id { get; init; }
 
+    public required PublicId OrganizationId { get; init; }
+
     public required string Scope { get; init; }
 
     public required string Name { get; init; }

@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.Venues;
 using Turnierplan.Server.Infrastructure.Authorization;
 using Turnierplan.Server.Infrastructure.Database;
-using Turnierplan.Server.Infrastructure.Database.Extensions;
 using Turnierplan.Server.Infrastructure.Endpoints;
 
 namespace Turnierplan.Server.Application.Venues.GetVenue;
@@ -21,7 +21,7 @@ internal sealed class GetVenueEndpoint : EndpointBase<GetVenueResponse>
         ResponseRolesStore responseRolesStore,
         CancellationToken cancellationToken)
     {
-        var venue = await context.Venues.FindByPublicIdAsync(id, cancellationToken);
+        var venue = await context.Venues.Where(x => x.PublicId == id).Include(venue => venue.Organization).FirstOrDefaultAsync(cancellationToken);
 
         if (venue is null)
         {
@@ -33,6 +33,7 @@ internal sealed class GetVenueEndpoint : EndpointBase<GetVenueResponse>
         return Results.Ok(new GetVenueResponse
         {
             Id = venue.PublicId,
+            OrganizationId = venue.Organization.PublicId,
             Scope = ScopeIdentifier.Create(venue),
             Name = venue.Name,
             Description = venue.Description,
