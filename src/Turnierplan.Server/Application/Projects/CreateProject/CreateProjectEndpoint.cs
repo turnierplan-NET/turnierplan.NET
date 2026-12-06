@@ -10,7 +10,7 @@ namespace Turnierplan.Server.Application.Projects.CreateProject;
 internal sealed class CreateProjectEndpoint : EndpointBase<CreateProjectResponse>
 {
     public CreateProjectEndpoint()
-        : base(HttpMethod.Post, "/projects", PolicyNames.CreateOrganization)
+        : base(HttpMethod.Post, "/projects", PolicyNames.Default)
     {
     }
 
