@@ -49,7 +49,7 @@ public sealed class GroupResultsNthRankedTeamSelectorTest
     {
         // Arrange
         var tournament = new Tournament(string.Empty);
-        var teams = Enumerable.Range(0, 8).Select(x => tournament.AddTeam(string.Empty)).ToArray();
+        var teams = Enumerable.Range(0, 8).Select(_ => tournament.AddTeam(string.Empty)).ToArray();
         var groupA = tournament.AddGroup('A');
         var groupB = tournament.AddGroup('B');
         tournament.AddGroupParticipant(groupA, teams[0]);
