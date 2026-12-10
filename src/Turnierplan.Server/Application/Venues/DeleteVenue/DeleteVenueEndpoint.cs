@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.Venues;
 using Turnierplan.Server.Infrastructure.Authorization;
 using Turnierplan.Server.Infrastructure.Database;
-using Turnierplan.Server.Infrastructure.Database.Extensions;
 using Turnierplan.Server.Infrastructure.Endpoints;
 
 namespace Turnierplan.Server.Application.Venues.DeleteVenue;
@@ -20,12 +20,7 @@ internal sealed class DeleteVenueEndpoint : EndpointBase
         TurnierplanContext context,
         CancellationToken cancellationToken)
     {
-        var venue = await context.Venues.FindByPublicIdAsync(id, cancellationToken);
-
-        if (venue is null)
-        {
-            return Results.NotFound();
-        }
+        var venue = await context.Venues.Where(x => x.PublicId == id).FirstAsync(cancellationToken);
 
         context.Venues.Remove(venue);
 

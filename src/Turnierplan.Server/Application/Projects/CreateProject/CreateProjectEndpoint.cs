@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Turnierplan.Server.Domain.Organizations;
 using Turnierplan.Server.Infrastructure.Authorization;
 using Turnierplan.Server.Infrastructure.Database;
-using Turnierplan.Server.Infrastructure.Database.Extensions;
 using Turnierplan.Server.Infrastructure.Endpoints;
 
 namespace Turnierplan.Server.Application.Projects.CreateProject;
@@ -20,12 +20,7 @@ internal sealed class CreateProjectEndpoint : EndpointBase<CreateProjectResponse
         ResponseRolesStore responseRolesStore,
         CancellationToken cancellationToken)
     {
-        var organization = await context.Organizations.FindByPublicIdAsync(request.OrganizationId, cancellationToken);
-
-        if (organization is null)
-        {
-            return Results.NotFound();
-        }
+        var organization = await context.Organizations.Where(x => x.PublicId == request.OrganizationId).FirstAsync(cancellationToken);
 
         var project = organization.AddProject(request.Name);
 
