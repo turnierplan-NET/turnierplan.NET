@@ -6,6 +6,6 @@ export const environment = {
   includeE2EData: true,
   doUpdatesCheck: false,
   featureFlags: {
-    resourcePlanners: true
+    resourcePlanners: false
   }
 };
