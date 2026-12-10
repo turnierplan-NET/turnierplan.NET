@@ -8,6 +8,11 @@
     <UserSecretsId>2606c507-78c2-4d50-a7e9-152869c52210</UserSecretsId>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- OpenAPI document must be generated with version 3.1 since the ng-openapi-gen package currently does not support 3.2. -->
+    <OpenApiGenerateDocumentsOptions>--openapi-version OpenApi3_1</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.6.0" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />

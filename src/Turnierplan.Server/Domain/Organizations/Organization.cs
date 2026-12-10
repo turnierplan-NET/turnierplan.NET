@@ -1,10 +1,12 @@
 using Turnierplan.Server.Domain.Projects;
+using Turnierplan.Server.Domain.Venues;
 
 namespace Turnierplan.Server.Domain.Organizations;
 
 internal sealed class Organization : EntityBase<long>, IEntityWithPublicId
 {
     private readonly List<Project> _projects = [];
+    private readonly List<Venue> _venues = [];
 
     public Organization(string name)
     {
@@ -32,11 +34,21 @@ internal sealed class Organization : EntityBase<long>, IEntityWithPublicId
 
     public IReadOnlyList<Project> Projects => _projects.AsReadOnly();
 
+    public IReadOnlyList<Venue> Venues => _venues.AsReadOnly();
+
     public Project AddProject(string name)
     {
         var project = new Project(this, name);
         _projects.Add(project);
 
         return project;
+    }
+
+    public Venue AddVenue(string name, string description)
+    {
+        var venue = new Venue(this, name, description);
+        _venues.Add(venue);
+
+        return venue;
     }
 }

@@ -32,5 +32,10 @@ internal sealed class OrganizationEntityTypeConfiguration : IEntityTypeConfigura
             .WithOne(x => x.Organization)
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired();
+
+        builder.HasMany(x => x.Venues)
+            .WithOne(x => x.Organization)
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired();
     }
 }

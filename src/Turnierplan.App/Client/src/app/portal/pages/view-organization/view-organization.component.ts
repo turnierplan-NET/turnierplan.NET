@@ -25,12 +25,10 @@ import { DeleteWidgetComponent } from '../../components/delete-widget/delete-wid
 import { TranslateDatePipe } from '../../pipes/translate-date.pipe';
 import { IdWidgetComponent } from '../../components/id-widget/id-widget.component';
 import { GetOrganizationResponse } from '../../../api/models/get-organization-response';
-import { VenueDto } from '../../../api-temporary';
 import { TournamentPlannerHeaderDto } from '../../../api-temporary';
 import { ApiKeyDto } from '../../../api-temporary';
 import { TurnierplanApi } from '../../../api/turnierplan-api';
 import { getOrganization } from '../../../api/fn/organizations/get-organization';
-import { getVenues } from '../../../api-temporary';
 import { getTournamentPlanners } from '../../../api-temporary';
 import { setOrganizationName } from '../../../api-temporary';
 import { deleteOrganization } from '../../../api-temporary';
@@ -50,6 +48,8 @@ import { filter } from 'rxjs/operators';
 import { ResourcePlannerHeaderDto } from '../../../api-temporary';
 import { getResourcePlanners } from '../../../api-temporary';
 import { environment } from '../../../../environments/environment';
+import { getVenues } from '../../../api/fn/venues/get-venues';
+import { GetVenuesResponseItem } from '../../../api/models/get-venues-response-item';
 
 @Component({
   templateUrl: './view-organization.component.html',
@@ -95,7 +95,7 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
 
   protected loadingState: LoadingState = { isLoading: true };
   protected organization?: GetOrganizationResponse;
-  protected venues?: VenueDto[];
+  protected venues?: GetVenuesResponseItem[];
   protected tournamentPlanners?: TournamentPlannerHeaderDto[];
   protected resourcePlanners?: ResourcePlannerHeaderDto[];
   protected images?: GetImagesEndpointResponse;
@@ -223,8 +223,8 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
       // Load venues only when the page is opened
       this.isLoadingVenues = true;
       this.turnierplanApi.invoke(getVenues, { organizationId: this.organization.id }).subscribe({
-        next: (venues: any /* TODO */) => {
-          this.venues = venues;
+        next: (response) => {
+          this.venues = response.venues;
           this.isLoadingVenues = false;
         },
         error: (error) => {

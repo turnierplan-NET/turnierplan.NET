@@ -1,14 +1,14 @@
-using Turnierplan.Core.PublicId;
+using Turnierplan.Server.Domain;
 
-namespace Turnierplan.App.Models;
+namespace Turnierplan.Server.Application.Venues.GetVenue;
 
-public sealed record VenueDto
+internal sealed record GetVenueResponse
 {
     public required PublicId Id { get; init; }
 
     public required PublicId OrganizationId { get; init; }
 
-    public required string RbacScopeId { get; init; }
+    public required string Scope { get; init; }
 
     public required string Name { get; init; }
 
