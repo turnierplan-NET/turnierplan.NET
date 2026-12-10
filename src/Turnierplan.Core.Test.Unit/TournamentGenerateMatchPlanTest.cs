@@ -4,9 +4,8 @@ using Turnierplan.Core.Configuration;
 using Turnierplan.Core.TeamSelectors;
 using Xunit;
 
-namespace Turnierplan.Core.Test.Unit.Tournament;
+namespace Turnierplan.Core.Test.Unit;
 
-// TODO: Move to parent namespace
 public sealed class TournamentGenerateMatchPlanTest
 {
     private static readonly Group[] __groups = [..Enumerable.Range(0, 5).Select(x => new Group((char)('A' + x)))];
@@ -904,7 +903,7 @@ public sealed class TournamentGenerateMatchPlanTest
             }
         };
 
-        var tournament = new Core.Tournament(string.Empty);
+        var tournament = new Tournament(string.Empty);
         tournament._matches.Add(new Match(1, new NullTeamSelector(), new NullTeamSelector(), null!));
 
         var action = () => tournament.GenerateMatchPlan(config);
@@ -936,9 +935,9 @@ public sealed class TournamentGenerateMatchPlanTest
     /// <remarks>Helper method to simplify the creation of <see cref="DateTime"/> objects.</remarks>
     private static DateTime KickoffAt(int hours, int minutes) => new(2024, 1, 1, hours, minutes, 0);
 
-    private static Core.Tournament CreateTestTournament(int[] teamsPerGroup)
+    private static Tournament CreateTestTournament(int[] teamsPerGroup)
     {
-        var tournament = new Core.Tournament(string.Empty);
+        var tournament = new Tournament(string.Empty);
 
         if (teamsPerGroup.Length == 1 && teamsPerGroup[0] < 0)
         {
