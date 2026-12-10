@@ -2,9 +2,8 @@ using FluentAssertions;
 using Turnierplan.Core.TeamSelectors;
 using Xunit;
 
-namespace Turnierplan.Core.Test.Unit.Tournament;
+namespace Turnierplan.Core.Test.Unit;
 
-// TODO: Move to parent namespace
 public sealed class TournamentGenerateTeamSelectorsTest
 {
     [Fact]
@@ -102,9 +101,9 @@ public sealed class TournamentGenerateTeamSelectorsTest
         matchTeamSelectors[5].SelectionMode.Should().Be(MatchTeamSelector.Mode.Loser);
     }
 
-    private static Core.Tournament CreateTestTournament()
+    private static Tournament CreateTestTournament()
     {
-        var tournament = new Core.Tournament(string.Empty);
+        var tournament = new Tournament(string.Empty);
 
         for (var i = 0; i < 7; i++)
         {
