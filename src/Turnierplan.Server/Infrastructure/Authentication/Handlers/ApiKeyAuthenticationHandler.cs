@@ -2,12 +2,12 @@ using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.ApiKeys;
 using Turnierplan.Server.Domain.RoleAssignments;
 using Turnierplan.Server.Infrastructure.Database;
-using Turnierplan.Server.Infrastructure.Database.Extensions;
 
 namespace Turnierplan.Server.Infrastructure.Authentication.Handlers;
 
@@ -54,7 +54,7 @@ internal sealed class ApiKeyAuthenticationHandler : AuthenticationHandler<Authen
             return AuthenticateResult.Fail("There exists no valid API key with the specified ID and secret.");
         }
 
-        var apiKey = await _turnierplanContext.ApiKeys.FindByPublicIdAsync(apiKeyIdParsed, Context.RequestAborted);
+        var apiKey = await _turnierplanContext.ApiKeys.Where(x => x.PublicId == apiKeyIdParsed).FirstOrDefaultAsync(Context.RequestAborted);
 
         if (apiKey is null || !apiKey.IsActive || apiKey.IsExpired)
         {
