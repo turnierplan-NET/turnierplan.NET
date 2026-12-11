@@ -1010,6 +1010,16 @@ export const de = {
       OrganizationNotice: 'Es wird eine neue Helferliste in der Organisation <span class="fw-bold">{{organizationName}}</span> angelegt.',
       Submit: 'Erstellen'
     },
+    CreateProject: {
+      Title: 'Neues Projekt erstellen',
+      Form: {
+        Name: 'Name',
+        NameInvalid: 'Der Name eines neuen Projekts darf nicht leer sein.',
+        NameValid: 'Dieser Name kann verwendet werden.'
+      },
+      OrganizationNotice: 'Es wird ein neues Projekt in der Organisation <span class="fw-bold">{{organizationName}}</span> angelegt.',
+      Submit: 'Erstellen'
+    },
     ViewResourcePlanner: {
       Pages: {
         Resources: 'Ressourcen',

@@ -22,6 +22,7 @@ import { UploadImageComponent } from './pages/upload-image/upload-image.componen
 import { CreateResourcePlannerComponent } from './pages/create-resource-planner/create-resource-planner.component';
 import { ViewResourcePlannerComponent } from './pages/view-resource-planner/view-resource-planner.component';
 import { environment } from '../../environments/environment';
+import { CreateProjectComponent } from './pages/create-project/create-project.component';
 
 export const portalRoutes: Routes = [
   {
@@ -72,7 +73,10 @@ export const portalRoutes: Routes = [
             }
           ]
         : []),
-
+      {
+        path: 'organization/:id/create/project',
+        component: CreateProjectComponent
+      },
       {
         path: 'organization/:id/create/tournament-planner',
         component: CreateTournamentPlannerComponent

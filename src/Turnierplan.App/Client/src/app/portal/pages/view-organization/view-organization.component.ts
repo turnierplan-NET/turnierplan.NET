@@ -88,6 +88,7 @@ import { getProjects } from '../../../api/fn/projects/get-projects';
   ]
 })
 export class ViewOrganizationComponent implements OnInit, OnDestroy {
+  public static readonly projectsPageId = 7;
   public static readonly imagesPageId = 5;
 
   private static readonly venuesPageId = 1;
@@ -118,7 +119,7 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
   protected currentPage = 0;
   protected pages: PageFrameNavigationTab[] = [
     {
-      id: 7,
+      id: ViewOrganizationComponent.projectsPageId,
       title: 'Portal.ViewOrganization.Pages.Projects',
       icon: 'bi-folder2'
     },
