@@ -169,6 +169,7 @@ export const de = {
     },
     ViewOrganization: {
       Pages: {
+        Projects: 'Projekte',
         Tournaments: 'Turniere',
         Venues: 'Spielstätten',
         TournamentPlanners: 'Turnierplaner',
@@ -178,7 +179,7 @@ export const de = {
         Settings: 'Einstellungen'
       },
       Badges: {
-        TournamentCount: 'Turniere',
+        ProjectCount: 'Projekte',
         VenueCount: 'Spielstätten',
         TournamentPlannerCount: 'Turnierplaner',
         ResourcePlannerCount: 'Helferlisten',
@@ -186,13 +187,13 @@ export const de = {
         ImagesTotalSize: 'Gesamtgröße',
         ApiKeyCount: 'API-Schlüssel'
       },
-      NewTournament: 'Neues Turnier',
+      NewProject: 'Neues Projekt',
       NewVenue: 'Neue Spielstätte',
       NewTournamentPlanner: 'Neuer Turnierplaner',
       NewResourcePlanner: 'Neue Helferliste',
       UploadImage: 'Bild hochladen',
       NewApiKey: 'Neuer API-Schlüssel',
-      NoTournaments: 'In dieser Organisation gibt es aktuell keine Turniere.\nErstellen Sie ein Turner mit der Schaltfläche oben rechts.',
+      NoProjects: 'In dieser Organisation gibt es aktuell keine Projekte.\nErstellen Sie ein Projekt mit der Schaltfläche oben rechts.',
       NoVenues:
         'In dieser Organisation gibt es aktuell keine Spielstätten.\nErstellen Sie eine Spielstätte mit der Schaltfläche oben rechts.',
       NoTournamentPlanners:
@@ -201,13 +202,14 @@ export const de = {
         'In dieser Organisation gibt es aktuell keine Helferlisten.\nErstellen Sie eine Helferliste mit der Schaltfläche oben rechts.',
       OpenTournamentPlanner: 'öffnen',
       OpenResourcePlanner: 'öffnen',
-      TournamentExplorer: {
-        EmptyFolder: 'In diesem Ordner befinden sich keine Turniere. Wählen Sie einen anderen Ordner oder erstellen Sie ein Turnier.',
-        RenameFolder: {
+      ProjectExplorer: {
+        NewTournament: 'Neues Turnier',
+        EmptyProject: 'In diesem Projekt befinden sich keine Turniere. Wählen Sie ein anderes Projekt oder erstellen Sie ein Turnier.',
+        RenameProject: {
           Button: 'Name ändern',
-          Title: 'Ordner umbenennen',
-          EnterNewName: 'Geben Sie den neuen Namen für den Ordner ein:',
-          RequiredFeedback: 'Der Ordername darf nicht leer sein.'
+          Title: 'Projekt umbenennen',
+          EnterNewName: 'Geben Sie den neuen Namen für das Projekt ein:',
+          RequiredFeedback: 'Der Projektname darf nicht leer sein.'
         },
         Timetable: 'Zeitplan',
         Statistics: 'Statistik',
@@ -300,20 +302,11 @@ export const de = {
         Name: 'Name',
         NameInvalid: 'Der Name eines neuen Turniers darf nicht leer sein.',
         NameValid: 'Dieser Name kann verwendet werden.',
-        Folder: 'Ordner',
-        FolderTooltip: 'Mithilfe von Ordnern können Sie Ihre Turniere organisieren.',
-        UseNoFolder: 'Keinen Ordner verwenden',
-        UseExistingFolder: 'Zu bestehendem Ordner hinzufügen',
-        ExistingFolderDisabledTooltip:
-          'In Ihrer aktuellen Organisation gibt es aktuell keine Ordner. Erstellen Sie mit der unteren Option einen neuen Ordner.',
-        CreateNewFolder: 'Neuen Ordner erstellen',
-        NamePlaceholder: 'Geben Sie den Namen für den neuen Ordner ein...',
-        FolderNameInvalid: 'Der Name eines neuen Ordners darf nicht leer sein.',
-        FolderNameValid: 'Dieser Name kann verwendet werden.',
         Visibility: 'Sichtbarkeit',
         VisibilityTooltip: 'Legen Sie fest, ob das Turnier von jedem gesehen kann oder nur, wenn Sie eingeloggt sind.'
       },
-      OrganizationNotice: 'Es wird ein neues Turnier in der Organisation <span class="fw-bold">{{organizationName}}</span> angelegt.',
+      OrganizationNotice:
+        'Es wird ein neues Turnier in der Organisation <span class="fw-bold">{{organizationName}}</span> im Projekt <span class="fw-bold">{{projectName}}</span> angelegt.',
       VisibilityPrivateNotice:
         'Ihr Turnier wird auf <em>Privat</em> gestellt. Wenn Sie einen PDF-Spielplan mit QR-Code erstellen, kann der QR-Code nicht von Ihren Gästen verwendet werden.',
       Submit: 'Erstellen'
@@ -1005,6 +998,16 @@ export const de = {
         NameValid: 'Dieser Name kann verwendet werden.'
       },
       OrganizationNotice: 'Es wird eine neue Helferliste in der Organisation <span class="fw-bold">{{organizationName}}</span> angelegt.',
+      Submit: 'Erstellen'
+    },
+    CreateProject: {
+      Title: 'Neues Projekt erstellen',
+      Form: {
+        Name: 'Name',
+        NameInvalid: 'Der Name eines neuen Projekts darf nicht leer sein.',
+        NameValid: 'Dieser Name kann verwendet werden.'
+      },
+      OrganizationNotice: 'Es wird ein neues Projekt in der Organisation <span class="fw-bold">{{organizationName}}</span> angelegt.',
       Submit: 'Erstellen'
     },
     ViewResourcePlanner: {

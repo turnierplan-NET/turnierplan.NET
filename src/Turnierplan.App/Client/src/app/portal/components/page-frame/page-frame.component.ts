@@ -25,6 +25,8 @@ export interface PageFrameNavigationTab {
   title: string;
   icon: string;
   authorization?: Action;
+  redirectTo?: number;
+  hidden?: boolean;
 }
 
 @Component({
@@ -84,9 +86,14 @@ export class PageFrameComponent implements OnInit, OnChanges {
         const value = this.localStorageService.getNavigationTab(this.contextEntityId);
         if (value !== undefined) {
           this.toggleNavigationTab(value);
+          return;
         }
       } else {
         console.error('Cannot retrieve active navigation tab because [contextEntityId] is not set.');
+      }
+
+      if (this.currentTabId) {
+        this.navigationTabSelected.emit(this.navigationTabs.find((x) => x.id === this.currentTabId));
       }
     }
   }
@@ -101,6 +108,11 @@ export class PageFrameComponent implements OnInit, OnChanges {
         } else {
           this.currentTabId = this.navigationTabs[0].id;
         }
+
+        const activeTab = this.navigationTabs.find((x) => x.id === this.currentTabId);
+        if (activeTab && activeTab.redirectTo) {
+          this.currentTabId = activeTab.redirectTo;
+        }
       } else {
         this.currentTabId = undefined;
       }
@@ -111,6 +123,11 @@ export class PageFrameComponent implements OnInit, OnChanges {
     const navigationTab = this.navigationTabs?.find((x) => x.id === id);
 
     if (!navigationTab) {
+      return;
+    }
+
+    if (navigationTab.redirectTo) {
+      this.toggleNavigationTab(navigationTab.redirectTo);
       return;
     }
 
