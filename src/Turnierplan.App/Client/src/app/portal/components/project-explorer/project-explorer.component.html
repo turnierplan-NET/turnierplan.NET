@@ -8,16 +8,27 @@
 <!--              [routerLink]="'create/tournament'" />-->
 <!--          }-->
 
-@if (projects().length === 0) {
+@if (projects_().length === 0) {
   <div class="p-3"></div>
 } @else {
-  <div class="d-flex flex-row p-3 pb-0">
-    <span>{{ projects().length }}</span>
-  </div>
   @if (selectedProject(); as project) {
+    <div class="d-flex flex-row p-3 pb-0">
+      <div ngbDropdown class="d-inline-block">
+        <button type="button" class="btn btn-sm btn-outline-primary" ngbDropdownToggle [disabled]="projects_().length === 1">
+          {{ project.name }}
+        </button>
+        <div ngbDropdownMenu>
+          @for (otherProject of projects_(); track otherProject.id) {
+            @if (otherProject.id !== project.id) {
+              <button ngbDropdownItem (click)="switchToProject(otherProject)">{{ otherProject.name }}</button>
+            }
+          }
+        </div>
+      </div>
+    </div>
     <hr />
     <div class="px-3">
-      <div class="mb-2 d-flex flex-row align-items-center gap-2">
+      <div class="mb-3 d-flex flex-row align-items-center gap-2">
         <div class="fs-5 fw-bold">{{ project.name }}</div>
         @if (isUpdatingProjectName()) {
           <tp-small-spinner class="ms-2" />

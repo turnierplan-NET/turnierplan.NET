@@ -18,6 +18,8 @@ import { RbacWidgetComponent } from '../rbac-widget/rbac-widget.component';
 import { RenameButtonComponent } from '../rename-button/rename-button.component';
 import { SmallSpinnerComponent } from '../../../core/components/small-spinner/small-spinner.component';
 import { Actions } from '../../../generated/actions';
+import { updateProjectName } from '../../../api/fn/projects/update-project-name';
+import { NgbDropdown, NgbDropdownItem, NgbDropdownMenu, NgbDropdownToggle } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   imports: [
@@ -30,7 +32,11 @@ import { Actions } from '../../../generated/actions';
     IsActionAllowedDirective,
     RbacWidgetComponent,
     RenameButtonComponent,
-    SmallSpinnerComponent
+    SmallSpinnerComponent,
+    NgbDropdown,
+    NgbDropdownToggle,
+    NgbDropdownMenu,
+    NgbDropdownItem
   ],
   selector: 'tp-project-explorer',
   templateUrl: './project-explorer.component.html'
@@ -42,6 +48,7 @@ export class ProjectExplorerComponent {
 
   protected readonly Actions = Actions;
 
+  protected readonly projects_ = signal<GetProjectsResponseItem[]>([]);
   protected readonly selectedProject = signal<GetProjectsResponseItem | undefined>(undefined);
   protected readonly isLoading = signal<boolean>(false);
   protected readonly isUpdatingProjectName = signal<boolean>(false);
@@ -53,6 +60,7 @@ export class ProjectExplorerComponent {
   constructor() {
     effect(() => {
       const projects = this.projects();
+      this.projects_.set(projects);
 
       if (projects.length === 0) {
         this.selectedProject.set(undefined);
@@ -76,7 +84,23 @@ export class ProjectExplorerComponent {
     );
   }
 
-  protected renameProject(id: string, name: string) {
-    // TODO: Implement
+  protected renameProject(projectId: string, name: string): void {
+    this.isUpdatingProjectName.set(true);
+    this.turnierplanApi.invoke(updateProjectName, { id: projectId, body: { name: name } }).subscribe({
+      next: () => {
+        this.projects_.update((projects) => {
+          const p = projects.find((x) => x.id === projectId)!;
+          p.name = name;
+          return projects;
+        });
+        this.isUpdatingProjectName.set(false);
+      },
+      error: (error) => this.requestError.emit(error)
+    });
+  }
+
+  protected switchToProject(project: GetProjectsResponseItem): void {
+    this.selectedProject.set(project);
+    this.localStorageService.setCurrentProject(this.organization().id, project.id);
   }
 }
