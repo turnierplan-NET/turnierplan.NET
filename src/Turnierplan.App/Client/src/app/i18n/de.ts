@@ -188,7 +188,6 @@ export const de = {
         ApiKeyCount: 'API-Schlüssel'
       },
       NewProject: 'Neues Projekt',
-      NewTournament: 'Neues Turnier',
       NewVenue: 'Neue Spielstätte',
       NewTournamentPlanner: 'Neuer Turnierplaner',
       NewResourcePlanner: 'Neue Helferliste',
@@ -204,6 +203,7 @@ export const de = {
       OpenTournamentPlanner: 'öffnen',
       OpenResourcePlanner: 'öffnen',
       ProjectExplorer: {
+        NewTournament: 'Neues Turnier',
         EmptyProject: 'In diesem Projekt befinden sich keine Turniere. Wählen Sie ein anderes Projekt oder erstellen Sie ein Turnier.',
         RenameProject: {
           Button: 'Name ändern',
@@ -302,20 +302,11 @@ export const de = {
         Name: 'Name',
         NameInvalid: 'Der Name eines neuen Turniers darf nicht leer sein.',
         NameValid: 'Dieser Name kann verwendet werden.',
-        Folder: 'Ordner',
-        FolderTooltip: 'Mithilfe von Ordnern können Sie Ihre Turniere organisieren.',
-        UseNoFolder: 'Keinen Ordner verwenden',
-        UseExistingFolder: 'Zu bestehendem Ordner hinzufügen',
-        ExistingFolderDisabledTooltip:
-          'In Ihrer aktuellen Organisation gibt es aktuell keine Ordner. Erstellen Sie mit der unteren Option einen neuen Ordner.',
-        CreateNewFolder: 'Neuen Ordner erstellen',
-        NamePlaceholder: 'Geben Sie den Namen für den neuen Ordner ein...',
-        FolderNameInvalid: 'Der Name eines neuen Ordners darf nicht leer sein.',
-        FolderNameValid: 'Dieser Name kann verwendet werden.',
         Visibility: 'Sichtbarkeit',
         VisibilityTooltip: 'Legen Sie fest, ob das Turnier von jedem gesehen kann oder nur, wenn Sie eingeloggt sind.'
       },
-      OrganizationNotice: 'Es wird ein neues Turnier in der Organisation <span class="fw-bold">{{organizationName}}</span> angelegt.',
+      OrganizationNotice:
+        'Es wird ein neues Turnier in der Organisation <span class="fw-bold">{{organizationName}}</span> im Projekt <span class="fw-bold">{{projectName}}</span> angelegt.',
       VisibilityPrivateNotice:
         'Ihr Turnier wird auf <em>Privat</em> gestellt. Wenn Sie einen PDF-Spielplan mit QR-Code erstellen, kann der QR-Code nicht von Ihren Gästen verwendet werden.',
       Submit: 'Erstellen'

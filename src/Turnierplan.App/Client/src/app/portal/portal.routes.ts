@@ -82,7 +82,7 @@ export const portalRoutes: Routes = [
         component: CreateTournamentPlannerComponent
       },
       {
-        path: 'organization/:id/create/tournament',
+        path: 'project/:id/create/tournament',
         component: CreateTournamentComponent
       },
       {

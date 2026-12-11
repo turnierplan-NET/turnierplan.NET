@@ -1,13 +1,3 @@
-<!--          @case (0) {-->
-<!--            <tp-action-button-->
-<!--              *tpIsActionAllowed="[organization.id, Actions.GenericWrite]"-->
-<!--              [tpE2E]="'view-organization-page-new-tournament-button'"-->
-<!--              [title]="'Portal.ViewOrganization.NewTournament'"-->
-<!--              [type]="'outline-success'"-->
-<!--              [icon]="'plus-circle'"-->
-<!--              [routerLink]="'create/tournament'" />-->
-<!--          }-->
-
 @if (projects_().length === 0) {
   <div class="p-3"></div>
 } @else {
@@ -47,6 +37,12 @@
         <tp-id-widget [id]="project.id" [compact]="true" />
       </div>
       <div class="d-flex flex-row align-items-center gap-2">
+        <tp-action-button
+          *tpIsActionAllowed="[project.id, Actions.GenericWrite]"
+          [title]="'Portal.ViewOrganization.ProjectExplorer.NewTournament'"
+          [type]="'outline-success'"
+          [icon]="'plus-circle'"
+          [routerLink]="'../../project/' + project.id + '/create/tournament'" />
         <tp-rbac-widget
           *tpIsActionAllowed="[project.id, Actions.ReadOrWriteRoleAssignments]"
           [target]="{ scope: 'Project:' + project.id, name: project.name }"
