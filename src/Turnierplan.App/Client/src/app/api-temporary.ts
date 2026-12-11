@@ -158,7 +158,6 @@ export const getTournamentPlanners: any = undefined;
 export const getTournamentPlanner: any = undefined;
 export type TeamLinkDto = any;
 export type OrganizationDto = any;
-export const setFolderName: any = undefined;
 export enum Visibility {
   Public = 'Public',
   Private = 'Private'
