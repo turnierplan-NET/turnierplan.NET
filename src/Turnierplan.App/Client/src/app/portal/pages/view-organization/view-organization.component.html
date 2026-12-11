@@ -9,15 +9,23 @@
       (navigationTabSelected)="togglePage($event.id)">
       <ng-template #buttons>
         @switch (currentPage) {
-          @case (0) {
+          @case (7) {
             <tp-action-button
               *tpIsActionAllowed="[organization.id, Actions.GenericWrite]"
-              [tpE2E]="'view-organization-page-new-tournament-button'"
-              [title]="'Portal.ViewOrganization.NewTournament'"
+              [title]="'Portal.ViewOrganization.NewProject'"
               [type]="'outline-success'"
               [icon]="'plus-circle'"
-              [routerLink]="'create/tournament'" />
+              [routerLink]="'create/project'" />
           }
+          <!--          @case (0) {-->
+          <!--            <tp-action-button-->
+          <!--              *tpIsActionAllowed="[organization.id, Actions.GenericWrite]"-->
+          <!--              [tpE2E]="'view-organization-page-new-tournament-button'"-->
+          <!--              [title]="'Portal.ViewOrganization.NewTournament'"-->
+          <!--              [type]="'outline-success'"-->
+          <!--              [icon]="'plus-circle'"-->
+          <!--              [routerLink]="'create/tournament'" />-->
+          <!--          }-->
           @case (1) {
             <tp-action-button
               *tpIsActionAllowed="[organization.id, Actions.GenericWrite]"
@@ -74,6 +82,17 @@
       <ng-template #mainContent>
         <div class="card">
           @switch (currentPage) {
+            @case (7) {
+              <div class="card-header d-flex flex-row align-items-center">
+                <tp-badge context="ViewOrganization" label="ProjectCount" [value]="projects.length" />
+              </div>
+              <div class="card-body p-0">
+                <tp-project-explorer
+                  [organization]="organization"
+                  [projects]="projects"
+                  (requestError)="loadingState = { isLoading: false, error: $event }" />
+              </div>
+            }
             @case (0) {
               <div class="card-header d-flex flex-row align-items-center">
                 <!-- TODO: Implement projects view with dynamic tournament loading -->
@@ -89,10 +108,10 @@
               } @else {
                 <div class="card-body p-0">
                   <!-- TODO: Implement projects view with dynamic tournament loading -->
-<!--                  <tp-tournament-explorer-->
-<!--                    [organization]="organization"-->
-<!--                    [tournaments]="tournaments"-->
-<!--                    (requestError)="loadingState = { isLoading: false, error: $event }" />-->
+                  <!--                  <tp-tournament-explorer-->
+                  <!--                    [organization]="organization"-->
+                  <!--                    [tournaments]="tournaments"-->
+                  <!--                    (requestError)="loadingState = { isLoading: false, error: $event }" />-->
                 </div>
               }
             }

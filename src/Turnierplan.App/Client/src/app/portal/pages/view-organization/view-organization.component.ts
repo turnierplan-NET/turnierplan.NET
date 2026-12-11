@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
-import { Observable, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
+import { mergeMap, Observable, of, Subject, switchMap, takeUntil, tap, zip } from 'rxjs';
 
 import { NotificationService } from '../../../core/services/notification.service';
 import { PageFrameNavigationTab, PageFrameComponent } from '../../components/page-frame/page-frame.component';
@@ -50,6 +50,9 @@ import { getResourcePlanners } from '../../../api-temporary';
 import { environment } from '../../../../environments/environment';
 import { getVenues } from '../../../api/fn/venues/get-venues';
 import { GetVenuesResponseItem } from '../../../api/models/get-venues-response-item';
+import { ProjectExplorerComponent } from '../../components/project-explorer/project-explorer.component';
+import { GetProjectsResponseItem } from '../../../api/models/get-projects-response-item';
+import { getProjects } from '../../../api/fn/projects/get-projects';
 
 @Component({
   templateUrl: './view-organization.component.html',
@@ -80,7 +83,8 @@ import { GetVenuesResponseItem } from '../../../api/models/get-venues-response-i
     ImageManagerComponent,
     FileSizePipe,
     DeleteOffcanvasComponent,
-    NgbTooltip
+    NgbTooltip,
+    ProjectExplorerComponent
   ]
 })
 export class ViewOrganizationComponent implements OnInit, OnDestroy {
@@ -95,6 +99,7 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
 
   protected loadingState: LoadingState = { isLoading: true };
   protected organization?: GetOrganizationResponse;
+  protected projects?: GetProjectsResponseItem[];
   protected venues?: GetVenuesResponseItem[];
   protected tournamentPlanners?: TournamentPlannerHeaderDto[];
   protected resourcePlanners?: ResourcePlannerHeaderDto[];
@@ -113,10 +118,15 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
   protected currentPage = 0;
   protected pages: PageFrameNavigationTab[] = [
     {
-      id: 0,
-      title: 'Portal.ViewOrganization.Pages.Tournaments',
-      icon: 'bi-trophy'
+      id: 7,
+      title: 'Portal.ViewOrganization.Pages.Projects',
+      icon: 'bi-folder2'
     },
+    // {
+    //   id: 0,
+    //   title: 'Portal.ViewOrganization.Pages.Tournaments',
+    //   icon: 'bi-trophy'
+    // },
     {
       id: ViewOrganizationComponent.venuesPageId,
       title: 'Portal.ViewOrganization.Pages.Venues',
@@ -191,11 +201,19 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
           }
           this.loadingState = { isLoading: true };
           return this.turnierplanApi.invoke(getOrganization, { id: organizationId });
+        }),
+        mergeMap((organization) => {
+          if (!organization) {
+            return of([undefined, undefined]);
+          }
+
+          return zip(of(organization), this.turnierplanApi.invoke(getProjects, { organizationId: organization.id }));
         })
       )
       .subscribe({
-        next: (organization) => {
-          this.organization = organization;
+        next: (result) => {
+          this.organization = result[0];
+          this.projects = result[1].projects;
 
           this.titleService.setTitleFrom(this.organization);
 

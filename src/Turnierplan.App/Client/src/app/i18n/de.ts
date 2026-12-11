@@ -169,6 +169,7 @@ export const de = {
     },
     ViewOrganization: {
       Pages: {
+         Projects: 'Projekte',
         Tournaments: 'Turniere',
         Venues: 'Spielstätten',
         TournamentPlanners: 'Turnierplaner',
@@ -178,6 +179,7 @@ export const de = {
         Settings: 'Einstellungen'
       },
       Badges: {
+        ProjectCount: 'Projekte',
         TournamentCount: 'Turniere',
         VenueCount: 'Spielstätten',
         TournamentPlannerCount: 'Turnierplaner',
@@ -186,6 +188,7 @@ export const de = {
         ImagesTotalSize: 'Gesamtgröße',
         ApiKeyCount: 'API-Schlüssel'
       },
+      NewProject: 'Neues Projekt',
       NewTournament: 'Neues Turnier',
       NewVenue: 'Neue Spielstätte',
       NewTournamentPlanner: 'Neuer Turnierplaner',
