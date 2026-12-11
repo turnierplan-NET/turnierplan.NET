@@ -20,6 +20,14 @@ export class LocalStorageService {
     return this.getValueFromLocalStorage(`tp_currentFolder_${organizationId}`, (x) => x);
   }
 
+  public setCurrentProject(organizationId: string, projectId: string): void {
+    localStorage.setItem(`tp_currentProject_${organizationId}`, projectId);
+  }
+
+  public getCurrentProjectId(organizationId: string): string | undefined {
+    return this.getValueFromLocalStorage(`tp_currentProject_${organizationId}`, (x) => x);
+  }
+
   public setDisplayAccumulateScore(enable: boolean): void {
     localStorage.setItem('tp_showAccumulatedScore', enable ? 'true' : 'false');
   }

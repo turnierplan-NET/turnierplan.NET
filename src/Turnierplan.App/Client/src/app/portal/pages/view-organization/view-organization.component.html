@@ -17,15 +17,6 @@
               [icon]="'plus-circle'"
               [routerLink]="'create/project'" />
           }
-          <!--          @case (0) {-->
-          <!--            <tp-action-button-->
-          <!--              *tpIsActionAllowed="[organization.id, Actions.GenericWrite]"-->
-          <!--              [tpE2E]="'view-organization-page-new-tournament-button'"-->
-          <!--              [title]="'Portal.ViewOrganization.NewTournament'"-->
-          <!--              [type]="'outline-success'"-->
-          <!--              [icon]="'plus-circle'"-->
-          <!--              [routerLink]="'create/tournament'" />-->
-          <!--          }-->
           @case (1) {
             <tp-action-button
               *tpIsActionAllowed="[organization.id, Actions.GenericWrite]"
@@ -93,28 +84,6 @@
                   (requestError)="loadingState = { isLoading: false, error: $event }" />
               </div>
             }
-            @case (0) {
-              <div class="card-header d-flex flex-row align-items-center">
-                <!-- TODO: Implement projects view with dynamic tournament loading -->
-                <tp-badge context="ViewOrganization" label="TournamentCount" [value]="0" />
-              </div>
-              <!-- TODO: Implement projects view with dynamic tournament loading -->
-              @if (true) {
-                <div class="card-body">
-                  <div class="d-flex flex-row justify-content-center py-4 text-center">
-                    <span class="tp-text-pre-wrap" translate="Portal.ViewOrganization.NoTournaments"></span>
-                  </div>
-                </div>
-              } @else {
-                <div class="card-body p-0">
-                  <!-- TODO: Implement projects view with dynamic tournament loading -->
-                  <!--                  <tp-tournament-explorer-->
-                  <!--                    [organization]="organization"-->
-                  <!--                    [tournaments]="tournaments"-->
-                  <!--                    (requestError)="loadingState = { isLoading: false, error: $event }" />-->
-                </div>
-              }
-            }
             @case (1) {
               @if (isLoadingVenues || !venues) {
                 <tp-loading-indicator class="my-5" [marginY]="false" />
@@ -138,6 +107,7 @@
               }
             }
             @case (4) {
+              <!-- TODO: Integrate into projects page once backend is updated -->
               @if (isLoadingTournamentPlanners || !tournamentPlanners) {
                 <tp-loading-indicator class="my-5" [marginY]="false" />
               } @else {

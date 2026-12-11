@@ -122,11 +122,13 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
       title: 'Portal.ViewOrganization.Pages.Projects',
       icon: 'bi-folder2'
     },
-    // {
-    //   id: 0,
-    //   title: 'Portal.ViewOrganization.Pages.Tournaments',
-    //   icon: 'bi-trophy'
-    // },
+    {
+      id: 0,
+      title: 'Portal.ViewOrganization.Pages.Tournaments',
+      icon: 'bi-trophy',
+      redirectTo: 7,
+      hidden: true
+    },
     {
       id: ViewOrganizationComponent.venuesPageId,
       title: 'Portal.ViewOrganization.Pages.Venues',
@@ -135,7 +137,9 @@ export class ViewOrganizationComponent implements OnInit, OnDestroy {
     {
       id: ViewOrganizationComponent.tournamentPlannersPageId,
       title: 'Portal.ViewOrganization.Pages.TournamentPlanners',
-      icon: 'bi-ticket-perforated'
+      icon: 'bi-ticket-perforated',
+      redirectTo: 7,
+      hidden: true
     },
     ...(environment.featureFlags.resourcePlanners
       ? [

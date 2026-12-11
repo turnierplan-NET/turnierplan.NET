@@ -169,7 +169,7 @@ export const de = {
     },
     ViewOrganization: {
       Pages: {
-         Projects: 'Projekte',
+        Projects: 'Projekte',
         Tournaments: 'Turniere',
         Venues: 'Spielstätten',
         TournamentPlanners: 'Turnierplaner',
@@ -204,13 +204,13 @@ export const de = {
         'In dieser Organisation gibt es aktuell keine Helferlisten.\nErstellen Sie eine Helferliste mit der Schaltfläche oben rechts.',
       OpenTournamentPlanner: 'öffnen',
       OpenResourcePlanner: 'öffnen',
-      TournamentExplorer: {
-        EmptyFolder: 'In diesem Ordner befinden sich keine Turniere. Wählen Sie einen anderen Ordner oder erstellen Sie ein Turnier.',
-        RenameFolder: {
+      ProjectExplorer: {
+        EmptyProject: 'In diesem Projekt befinden sich keine Turniere. Wählen Sie ein anderes Project oder erstellen Sie ein Turnier.',
+        RenameProject: {
           Button: 'Name ändern',
-          Title: 'Ordner umbenennen',
-          EnterNewName: 'Geben Sie den neuen Namen für den Ordner ein:',
-          RequiredFeedback: 'Der Ordername darf nicht leer sein.'
+          Title: 'Projekt umbenennen',
+          EnterNewName: 'Geben Sie den neuen Namen für das Projekt ein:',
+          RequiredFeedback: 'Der Projektname darf nicht leer sein.'
         },
         Timetable: 'Zeitplan',
         Statistics: 'Statistik',
