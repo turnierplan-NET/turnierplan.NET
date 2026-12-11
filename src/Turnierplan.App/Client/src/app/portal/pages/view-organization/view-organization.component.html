@@ -78,10 +78,16 @@
                 <tp-badge context="ViewOrganization" label="ProjectCount" [value]="projects.length" />
               </div>
               <div class="card-body p-0">
-                <tp-project-explorer
-                  [organization]="organization"
-                  [projects]="projects"
-                  (requestError)="loadingState = { isLoading: false, error: $event }" />
+                @if (projects.length === 0) {
+                  <div class="d-flex flex-row justify-content-center py-4 text-center">
+                    <span class="tp-text-pre-wrap" translate="Portal.ViewOrganization.NoProjects"></span>
+                  </div>
+                } @else {
+                  <tp-project-explorer
+                    [organization]="organization"
+                    [projects]="projects"
+                    (requestError)="loadingState = { isLoading: false, error: $event }" />
+                }
               </div>
             }
             @case (1) {

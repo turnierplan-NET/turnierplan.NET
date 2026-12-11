@@ -180,7 +180,6 @@ export const de = {
       },
       Badges: {
         ProjectCount: 'Projekte',
-        TournamentCount: 'Turniere',
         VenueCount: 'Spielstätten',
         TournamentPlannerCount: 'Turnierplaner',
         ResourcePlannerCount: 'Helferlisten',
@@ -195,7 +194,7 @@ export const de = {
       NewResourcePlanner: 'Neue Helferliste',
       UploadImage: 'Bild hochladen',
       NewApiKey: 'Neuer API-Schlüssel',
-      NoTournaments: 'In dieser Organisation gibt es aktuell keine Turniere.\nErstellen Sie ein Turner mit der Schaltfläche oben rechts.',
+      NoProjects: 'In dieser Organisation gibt es aktuell keine Projekte.\nErstellen Sie ein Projekt mit der Schaltfläche oben rechts.',
       NoVenues:
         'In dieser Organisation gibt es aktuell keine Spielstätten.\nErstellen Sie eine Spielstätte mit der Schaltfläche oben rechts.',
       NoTournamentPlanners:
@@ -205,7 +204,7 @@ export const de = {
       OpenTournamentPlanner: 'öffnen',
       OpenResourcePlanner: 'öffnen',
       ProjectExplorer: {
-        EmptyProject: 'In diesem Projekt befinden sich keine Turniere. Wählen Sie ein anderes Project oder erstellen Sie ein Turnier.',
+        EmptyProject: 'In diesem Projekt befinden sich keine Turniere. Wählen Sie ein anderes Projekt oder erstellen Sie ein Turnier.',
         RenameProject: {
           Button: 'Name ändern',
           Title: 'Projekt umbenennen',
