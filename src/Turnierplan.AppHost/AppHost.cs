@@ -5,10 +5,14 @@ var database = builder.AddPostgres("turnierplan-postgres")
     .WithLifetime(ContainerLifetime.Persistent)
     .AddDatabase("turnierplan-database");
 
-builder.AddDotnetProject("turnierplan-server", "../Turnierplan.Server/Turnierplan.Server.csproj")
+var server = builder.AddDotnetProject("turnierplan-server", "../Turnierplan.Server/Turnierplan.Server.csproj")
     .WaitFor(database)
     .WithHttpHealthCheck("/health")
     .WithEnvironment("Database__ConnectionString", database.Resource.ConnectionStringExpression);
+
+builder.AddExternalService("turnierplan-api-docs","http://localhost:3350/scalar")
+    .WithHttpHealthCheck("/scalar")
+    .WithParentRelationship(server);
 
 if (builder.Configuration.GetValue("TURNIERPLAN_ASPIRE_RUN_CLIENT", defaultValue: false))
 {
