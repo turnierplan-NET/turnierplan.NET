@@ -497,7 +497,8 @@ set team_selector_a = concat('G',
                              (select id
                               from turnierplan_v2.group
                               where tournament_id = match.tournament_id
-                                and legacy_id = (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[1]::int), '/',
+                                and legacy_id = (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[1]::int),
+                             '/',
                              (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[2])
 where team_selector_a like 'G%';
 
@@ -506,7 +507,8 @@ set team_selector_b = concat('G',
                              (select id
                               from turnierplan_v2.group
                               where tournament_id = match.tournament_id
-                                and legacy_id = (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[1]::int), '/',
+                                and legacy_id = (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[1]::int),
+                             '/',
                              (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[2])
 where team_selector_b like 'G%';
 
@@ -519,7 +521,8 @@ set team_selector_a = concat('R',
                              (select id
                               from turnierplan_v2.group
                               where tournament_id = match.tournament_id
-                                and legacy_id = (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[1]::int), '/',
+                                and legacy_id = (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[1]::int),
+                             '/',
                              (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[2])
 where team_selector_a like 'R%';
 
@@ -528,7 +531,8 @@ set team_selector_b = concat('R',
                              (select id
                               from turnierplan_v2.group
                               where tournament_id = match.tournament_id
-                                and legacy_id = (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[1]::int), '/',
+                                and legacy_id = (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[1]::int),
+                             '/',
                              (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[2])
 where team_selector_b like 'R%';
 
