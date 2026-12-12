@@ -51,8 +51,8 @@
 [ ]  ApplicationTeams
 [ ]  Documents
 [X]  Folders
-[ ]  GroupParticipants
-[ ]  Groups
+[X]  GroupParticipants
+[X]  Groups
 [X]  IAM_ApiKey
 [X]  IAM_Folder
 [X]  IAM_Image
@@ -64,12 +64,12 @@
 [ ]  InvitationLinkEntries
 [ ]  InvitationLinks
 [ ]  Labels
-[ ]  Matches
+[X]  Matches
 [X]  Organizations
 [ ]  PlanningRealms
-[ ]  RankingOverwrites
+[X]  RankingOverwrites
 [ ]  TeamLinks
-[ ]  Teams
+[X]  Teams
 [ ]  TournamentClasses
 [ ]  Tournaments
 [X]  Users
