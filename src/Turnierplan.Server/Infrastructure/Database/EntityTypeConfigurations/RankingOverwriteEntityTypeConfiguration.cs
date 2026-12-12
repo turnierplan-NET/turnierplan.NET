@@ -1,16 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Turnierplan.Core.Tournament;
+using Turnierplan.Server.Domain.Tournaments;
 
-namespace Turnierplan.Dal.EntityConfigurations;
+namespace Turnierplan.Server.Infrastructure.Database.EntityTypeConfigurations;
 
-public sealed class RankingOverwriteEntityTypeConfiguration : IEntityTypeConfiguration<RankingOverwrite>
+internal sealed class RankingOverwriteEntityTypeConfiguration : IEntityTypeConfiguration<RankingOverwrite>
 {
     public void Configure(EntityTypeBuilder<RankingOverwrite> builder)
     {
-        builder.ToTable("RankingOverwrites", TurnierplanContext.Schema);
+        builder.ToTable("ranking_overwrite", TurnierplanContext.Schema);
 
-        builder.HasKey("TournamentId", "Id");
+        builder.HasKey(x => x.Id);
 
         builder.Property(x => x.Id)
             .IsRequired();

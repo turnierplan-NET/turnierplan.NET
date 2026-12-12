@@ -34,4 +34,12 @@ internal sealed class Tournament : EntityBase<long>, IEntityWithPublicId
     public Visibility Visibility { get; set; }
 
     public bool IsPublic => Visibility is Visibility.Public;
+
+    public List<Team> Teams { get; set; } = [];
+
+    public List<Group> Groups { get; set; } = [];
+
+    public List<Match> Matches { get; set; } = [];
+
+    public List<RankingOverwrite> RankingOverwrites { get; set; } = [];
 }

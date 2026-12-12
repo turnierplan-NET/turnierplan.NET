@@ -1,17 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Turnierplan.Core.Tournament;
-using Turnierplan.Dal.Converters;
+using Turnierplan.Server.Domain.Tournaments;
 
-namespace Turnierplan.Dal.EntityConfigurations;
+namespace Turnierplan.Server.Infrastructure.Database.EntityTypeConfigurations;
 
-public sealed class MatchEntityTypeConfiguration : IEntityTypeConfiguration<Match>
+internal sealed class MatchEntityTypeConfiguration : IEntityTypeConfiguration<Match>
 {
     public void Configure(EntityTypeBuilder<Match> builder)
     {
-        builder.ToTable("Matches", TurnierplanContext.Schema);
+        builder.ToTable("match", TurnierplanContext.Schema);
 
-        builder.HasKey("TournamentId", "Id");
+        builder.HasKey(x => x.Id);
 
         builder.Property(x => x.Id)
             .IsRequired();
@@ -25,18 +24,10 @@ public sealed class MatchEntityTypeConfiguration : IEntityTypeConfiguration<Matc
         builder.Property(x => x.Kickoff);
 
         builder.Property(x => x.TeamSelectorA)
-            .HasConversion(new TeamSelectorConverter())
             .IsRequired();
 
         builder.Property(x => x.TeamSelectorB)
-            .HasConversion(new TeamSelectorConverter())
             .IsRequired();
-
-        builder.Ignore(x => x.TeamA);
-
-        builder.Ignore(x => x.TeamB);
-
-        builder.Property(x => x.OutcomeType);
 
         builder.Property(x => x.FinalsRound);
 
@@ -48,10 +39,11 @@ public sealed class MatchEntityTypeConfiguration : IEntityTypeConfiguration<Matc
 
         builder.Property(x => x.ScoreB);
 
-        builder.Ignore(x => x.IsGroupMatch);
+        builder.Property(x => x.OutcomeType);
 
-        builder.Ignore(x => x.IsDecidingMatch);
-
-        builder.Ignore(x => x.IsFinished);
+        builder.HasOne(x => x.Group)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
     }
 }

@@ -26,13 +26,23 @@ internal sealed class TurnierplanContext : DbContext
 
     public DbSet<RoleAssignment<ApiKey>> ApiKeyRoleAssignments { get; set; } = null!;
 
-    public DbSet<Project> Projects { get; set; } = null!;
+    public DbSet<Group> Group { get; set; } = null!;
 
-    public DbSet<RoleAssignment<Project>> ProjectRoleAssignments { get; set; } = null!;
+    public DbSet<GroupParticipant> GroupParticipants { get; set; } = null!;
+
+    public DbSet<Match> Matches { get; set; } = null!;
 
     public DbSet<Organization> Organizations { get; set; } = null!;
 
     public DbSet<RoleAssignment<Organization>> OrganizationRoleAssignments { get; set; } = null!;
+
+    public DbSet<Project> Projects { get; set; } = null!;
+
+    public DbSet<RoleAssignment<Project>> ProjectRoleAssignments { get; set; } = null!;
+
+    public DbSet<RankingOverwrite> RankingOverwrites { get; set; } = null!;
+
+    public DbSet<Team> Teams { get; set; } = null!;
 
     public DbSet<Tournament> Tournaments { get; set; } = null!;
 
@@ -50,8 +60,13 @@ internal sealed class TurnierplanContext : DbContext
 
         modelBuilder.ApplyConfiguration(new ApiKeyEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new ApiKeyRequestEntityTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new GroupEntityTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new GroupParticipantEntityTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new MatchEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new OrganizationEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new ProjectEntityTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new RankingOverwriteEntityTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new TeamEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new TournamentEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new UserEntityTypeConfiguration());
         modelBuilder.ApplyConfiguration(new VenueEntityTypeConfiguration());

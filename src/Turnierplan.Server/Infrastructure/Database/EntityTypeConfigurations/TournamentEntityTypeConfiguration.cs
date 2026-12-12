@@ -37,5 +37,25 @@ internal sealed class TournamentEntityTypeConfiguration : IEntityTypeConfigurati
             .IsRequired();
 
         builder.Ignore(x => x.IsPublic);
+
+        builder.HasMany(x => x.Teams)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade)
+            .IsRequired();
+
+        builder.HasMany(x => x.Groups)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade)
+            .IsRequired();
+
+        builder.HasMany(x => x.Matches)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade)
+            .IsRequired();
+
+        builder.HasMany(x => x.RankingOverwrites)
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade)
+            .IsRequired();
     }
 }
