@@ -474,8 +474,8 @@ insert into turnierplan_v2.match (index, court, kickoff, team_selector_a, team_s
 select "Matches"."Index",
        "Matches"."Court",
        "Matches"."Kickoff",
-       'Z',
-       'Z',
+       "Matches"."TeamSelectorA",
+       "Matches"."TeamSelectorB",
        "Matches"."FinalsRound",
        "Matches"."PlayoffPosition",
        "Matches"."IsCurrentlyPlaying",
@@ -489,3 +489,30 @@ select "Matches"."Index",
        turnierplan_temporary.get_mapped_entity_id('tournament', "Matches"."TournamentId"),
        "Matches"."Id"
 from turnierplan."Matches";
+
+-- Team selectors 'G' reference a group by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('G', (select id
+                                   from turnierplan_v2.group
+                                   where tournament_id = match.tournament_id
+                                     and legacy_id = (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[1]::int), '/',
+                             (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[2])
+where team_selector_a like 'G%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('G', (select id
+                                   from turnierplan_v2.group
+                                   where tournament_id = match.tournament_id
+                                     and legacy_id = (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[1]::int), '/',
+                             (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[2])
+where team_selector_b like 'G%';
+
+-- Team selectors 'N' reference one or multiple groups by id
+
+-- Team selectors 'R' reference a group by id
+
+-- Team selectors 'W/L' reference a match by index in schema v1 - but new schema references match by id
+
+-- Team selectors 'T' reference a team by id
+
