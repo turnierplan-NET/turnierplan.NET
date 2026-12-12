@@ -82,7 +82,7 @@
 [ ] Add migration for API keys
 
 */
-    
+
 -- Create the version history table first. Also, don't use 'if not exists' because we want
 -- to ensure that turnierplan.NET was never started until now with a new version.
 
@@ -419,8 +419,10 @@ where source_table = 'IAM_Tournament';
 -- In the new schema, each team has a globally unique numeric id. Because of this, we must add a temporary column
 -- to hold the legacy id until the end of the migration.
 
-alter table turnierplan_v2.team add column legacy_id int;
-alter table turnierplan_v2.group add column legacy_id int;
+alter table turnierplan_v2.team
+    add column legacy_id int;
+alter table turnierplan_v2.group
+    add column legacy_id int;
 
 -- Migrate all teams, groups, group participants and ranking overwrites
 
@@ -548,5 +550,7 @@ where team_selector_b like 'T%';
 
 -- Drop the legacy_id columns since they are no longer needed
 
-alter table turnierplan_v2.team drop column legacy_id;
-alter table turnierplan_v2.group drop column legacy_id;
+alter table turnierplan_v2.team
+    drop column legacy_id;
+alter table turnierplan_v2.group
+    drop column legacy_id;
