@@ -13,8 +13,8 @@ using Turnierplan.Server.Infrastructure.Database;
 namespace Turnierplan.Server.Infrastructure.Database.Migrations;
 
 [DbContext(typeof(TurnierplanContext))]
-[Migration("20261206195815_Initial")]
-partial class _20261206195815_Initial
+[Migration("20261212100839_Initial")]
+partial class _20261212100839_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -406,6 +406,220 @@ partial class _20261206195815_Initial
                 b.ToTable("venue_role_assignment", "turnierplan_v2");
             });
 
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Group", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<char>("AlphabeticalId")
+                    .HasColumnType("character(1)")
+                    .HasColumnName("alphabetical_id");
+
+                b.Property<string>("DisplayName")
+                    .HasColumnType("text")
+                    .HasColumnName("display_name");
+
+                b.Property<long>("TournamentId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tournament_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_group");
+
+                b.HasIndex("TournamentId")
+                    .HasDatabaseName("ix_group_tournament_id");
+
+                b.ToTable("group", "turnierplan_v2");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.GroupParticipant", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<long>("GroupId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("group_id");
+
+                b.Property<int>("Order")
+                    .HasColumnType("integer")
+                    .HasColumnName("order");
+
+                b.Property<int>("Priority")
+                    .HasColumnType("integer")
+                    .HasColumnName("priority");
+
+                b.Property<long>("TeamId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("team_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_group_participant");
+
+                b.HasIndex("GroupId")
+                    .HasDatabaseName("ix_group_participant_group_id");
+
+                b.HasIndex("TeamId")
+                    .HasDatabaseName("ix_group_participant_team_id");
+
+                b.ToTable("group_participant", "turnierplan_v2");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Match", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<short>("Court")
+                    .HasColumnType("smallint")
+                    .HasColumnName("court");
+
+                b.Property<int?>("FinalsRound")
+                    .HasColumnType("integer")
+                    .HasColumnName("finals_round");
+
+                b.Property<long?>("GroupId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("group_id");
+
+                b.Property<int>("Index")
+                    .HasColumnType("integer")
+                    .HasColumnName("index");
+
+                b.Property<bool?>("IsCurrentlyPlaying")
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_currently_playing");
+
+                b.Property<DateTime?>("Kickoff")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("kickoff");
+
+                b.Property<int?>("OutcomeType")
+                    .HasColumnType("integer")
+                    .HasColumnName("outcome_type");
+
+                b.Property<int?>("PlayoffPosition")
+                    .HasColumnType("integer")
+                    .HasColumnName("playoff_position");
+
+                b.Property<int?>("ScoreA")
+                    .HasColumnType("integer")
+                    .HasColumnName("score_a");
+
+                b.Property<int?>("ScoreB")
+                    .HasColumnType("integer")
+                    .HasColumnName("score_b");
+
+                b.Property<string>("TeamSelectorA")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("team_selector_a");
+
+                b.Property<string>("TeamSelectorB")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("team_selector_b");
+
+                b.Property<long>("TournamentId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tournament_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_match");
+
+                b.HasIndex("GroupId")
+                    .HasDatabaseName("ix_match_group_id");
+
+                b.HasIndex("TournamentId")
+                    .HasDatabaseName("ix_match_tournament_id");
+
+                b.ToTable("match", "turnierplan_v2");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.RankingOverwrite", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<long?>("AssignTeamId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("assign_team_id");
+
+                b.Property<bool>("HideRanking")
+                    .HasColumnType("boolean")
+                    .HasColumnName("hide_ranking");
+
+                b.Property<int>("PlacementRank")
+                    .HasColumnType("integer")
+                    .HasColumnName("placement_rank");
+
+                b.Property<long>("TournamentId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tournament_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_ranking_overwrite");
+
+                b.HasIndex("AssignTeamId")
+                    .HasDatabaseName("ix_ranking_overwrite_assign_team_id");
+
+                b.HasIndex("TournamentId")
+                    .HasDatabaseName("ix_ranking_overwrite_tournament_id");
+
+                b.ToTable("ranking_overwrite", "turnierplan_v2");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Team", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<DateTime?>("EntryFeePaidAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("entry_fee_paid_at");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("name");
+
+                b.Property<bool>("OutOfCompetition")
+                    .HasColumnType("boolean")
+                    .HasColumnName("out_of_competition");
+
+                b.Property<long>("TournamentId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tournament_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_team");
+
+                b.HasIndex("TournamentId")
+                    .HasDatabaseName("ix_team_tournament_id");
+
+                b.ToTable("team", "turnierplan_v2");
+            });
+
         modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Tournament", b =>
             {
                 var id = b.Property<long>("Id")
@@ -667,6 +881,83 @@ partial class _20261206195815_Initial
                 b.Navigation("Scope");
             });
 
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Group", b =>
+            {
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Tournament", null)
+                    .WithMany("Groups")
+                    .HasForeignKey("TournamentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_group_tournament_tournament_id");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.GroupParticipant", b =>
+            {
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Group", "Group")
+                    .WithMany("Participants")
+                    .HasForeignKey("GroupId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_group_participant_group_group_id");
+
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Team", "Team")
+                    .WithMany()
+                    .HasForeignKey("TeamId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_group_participant_teams_team_id");
+
+                b.Navigation("Group");
+
+                b.Navigation("Team");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Match", b =>
+            {
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Group", "Group")
+                    .WithMany()
+                    .HasForeignKey("GroupId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_match_group_group_id");
+
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Tournament", null)
+                    .WithMany("Matches")
+                    .HasForeignKey("TournamentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_match_tournament_tournament_id");
+
+                b.Navigation("Group");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.RankingOverwrite", b =>
+            {
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Team", "AssignTeam")
+                    .WithMany()
+                    .HasForeignKey("AssignTeamId")
+                    .OnDelete(DeleteBehavior.SetNull)
+                    .HasConstraintName("fk_ranking_overwrite_teams_assign_team_id");
+
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Tournament", null)
+                    .WithMany("RankingOverwrites")
+                    .HasForeignKey("TournamentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_ranking_overwrite_tournament_tournament_id");
+
+                b.Navigation("AssignTeam");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Team", b =>
+            {
+                b.HasOne("Turnierplan.Server.Domain.Tournaments.Tournament", null)
+                    .WithMany("Teams")
+                    .HasForeignKey("TournamentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_team_tournament_tournament_id");
+            });
+
         modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Tournament", b =>
             {
                 b.HasOne("Turnierplan.Server.Domain.Projects.Project", "Project")
@@ -701,6 +992,22 @@ partial class _20261206195815_Initial
                 b.Navigation("Projects");
 
                 b.Navigation("Venues");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Group", b =>
+            {
+                b.Navigation("Participants");
+            });
+
+        modelBuilder.Entity("Turnierplan.Server.Domain.Tournaments.Tournament", b =>
+            {
+                b.Navigation("Groups");
+
+                b.Navigation("Matches");
+
+                b.Navigation("RankingOverwrites");
+
+                b.Navigation("Teams");
             });
 #pragma warning restore 612, 618
     }

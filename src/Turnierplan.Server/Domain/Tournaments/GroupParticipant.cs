@@ -1,20 +1,24 @@
 namespace Turnierplan.Server.Domain.Tournaments;
 
-internal sealed class GroupParticipant
+internal sealed class GroupParticipant : EntityBase<long>
 {
     public GroupParticipant(Group group, Team team, int order, int priority)
     {
+        Id = 0;
         Group = group;
         Team = team;
         Order = order;
         Priority = priority;
     }
 
-    public GroupParticipant(int order, int priority)
+    public GroupParticipant(long id, int order, int priority)
     {
+        Id = id;
         Order = order;
         Priority = priority;
     }
+
+    public override long Id { get; protected set; }
 
     public Group Group { get; private set; } = null!;
 

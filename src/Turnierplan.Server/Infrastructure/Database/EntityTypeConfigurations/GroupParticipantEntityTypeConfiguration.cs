@@ -10,7 +10,10 @@ internal sealed class GroupParticipantEntityTypeConfiguration : IEntityTypeConfi
     {
         builder.ToTable("group_participant", TurnierplanContext.Schema);
 
-        builder.HasKey("group_id", "team_id");
+        builder.HasKey(x => x.Id);
+
+        builder.Property(x => x.Id)
+            .IsRequired();
 
         builder.Property(x => x.Order)
             .IsRequired();

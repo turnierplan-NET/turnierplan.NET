@@ -8,7 +8,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Turnierplan.Server.Infrastructure.Database.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206195815_Initial : Migration
+public partial class _20261212100839_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -279,6 +279,53 @@ public partial class _20261206195815_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "group",
+            schema: "turnierplan_v2",
+            columns: table => new
+            {
+                id = table.Column<long>(type: "bigint", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                alphabetical_id = table.Column<char>(type: "character(1)", nullable: false),
+                display_name = table.Column<string>(type: "text", nullable: true),
+                tournament_id = table.Column<long>(type: "bigint", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_group", x => x.id);
+                table.ForeignKey(
+                    name: "fk_group_tournament_tournament_id",
+                    column: x => x.tournament_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "tournament",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "team",
+            schema: "turnierplan_v2",
+            columns: table => new
+            {
+                id = table.Column<long>(type: "bigint", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                name = table.Column<string>(type: "text", nullable: false),
+                out_of_competition = table.Column<bool>(type: "boolean", nullable: false),
+                entry_fee_paid_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                tournament_id = table.Column<long>(type: "bigint", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_team", x => x.id);
+                table.ForeignKey(
+                    name: "fk_team_tournament_tournament_id",
+                    column: x => x.tournament_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "tournament",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "tournament_role_assignment",
             schema: "turnierplan_v2",
             columns: table => new
@@ -296,6 +343,108 @@ public partial class _20261206195815_Initial : Migration
                 table.PrimaryKey("pk_tournament_role_assignment", x => x.id);
                 table.ForeignKey(
                     name: "fk_tournament_role_assignment_tournament_tournament_id",
+                    column: x => x.tournament_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "tournament",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "match",
+            schema: "turnierplan_v2",
+            columns: table => new
+            {
+                id = table.Column<long>(type: "bigint", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                index = table.Column<int>(type: "integer", nullable: false),
+                court = table.Column<short>(type: "smallint", nullable: false),
+                kickoff = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                team_selector_a = table.Column<string>(type: "text", nullable: false),
+                team_selector_b = table.Column<string>(type: "text", nullable: false),
+                finals_round = table.Column<int>(type: "integer", nullable: true),
+                playoff_position = table.Column<int>(type: "integer", nullable: true),
+                is_currently_playing = table.Column<bool>(type: "boolean", nullable: true),
+                score_a = table.Column<int>(type: "integer", nullable: true),
+                score_b = table.Column<int>(type: "integer", nullable: true),
+                outcome_type = table.Column<int>(type: "integer", nullable: true),
+                group_id = table.Column<long>(type: "bigint", nullable: true),
+                tournament_id = table.Column<long>(type: "bigint", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_match", x => x.id);
+                table.ForeignKey(
+                    name: "fk_match_group_group_id",
+                    column: x => x.group_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "group",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "fk_match_tournament_tournament_id",
+                    column: x => x.tournament_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "tournament",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "group_participant",
+            schema: "turnierplan_v2",
+            columns: table => new
+            {
+                id = table.Column<long>(type: "bigint", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                group_id = table.Column<long>(type: "bigint", nullable: false),
+                team_id = table.Column<long>(type: "bigint", nullable: false),
+                order = table.Column<int>(type: "integer", nullable: false),
+                priority = table.Column<int>(type: "integer", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_group_participant", x => x.id);
+                table.ForeignKey(
+                    name: "fk_group_participant_group_group_id",
+                    column: x => x.group_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "group",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "fk_group_participant_teams_team_id",
+                    column: x => x.team_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "team",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "ranking_overwrite",
+            schema: "turnierplan_v2",
+            columns: table => new
+            {
+                id = table.Column<long>(type: "bigint", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                placement_rank = table.Column<int>(type: "integer", nullable: false),
+                hide_ranking = table.Column<bool>(type: "boolean", nullable: false),
+                assign_team_id = table.Column<long>(type: "bigint", nullable: true),
+                tournament_id = table.Column<long>(type: "bigint", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_ranking_overwrite", x => x.id);
+                table.ForeignKey(
+                    name: "fk_ranking_overwrite_teams_assign_team_id",
+                    column: x => x.assign_team_id,
+                    principalSchema: "turnierplan_v2",
+                    principalTable: "team",
+                    principalColumn: "id",
+                    onDelete: ReferentialAction.SetNull);
+                table.ForeignKey(
+                    name: "fk_ranking_overwrite_tournament_tournament_id",
                     column: x => x.tournament_id,
                     principalSchema: "turnierplan_v2",
                     principalTable: "tournament",
@@ -340,6 +489,36 @@ public partial class _20261206195815_Initial : Migration
             schema: "turnierplan_v2",
             table: "api_key_role_assignment",
             column: "principal_kind");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_group_tournament_id",
+            schema: "turnierplan_v2",
+            table: "group",
+            column: "tournament_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_group_participant_group_id",
+            schema: "turnierplan_v2",
+            table: "group_participant",
+            column: "group_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_group_participant_team_id",
+            schema: "turnierplan_v2",
+            table: "group_participant",
+            column: "team_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_match_group_id",
+            schema: "turnierplan_v2",
+            table: "match",
+            column: "group_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_match_tournament_id",
+            schema: "turnierplan_v2",
+            table: "match",
+            column: "tournament_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_organization_public_id",
@@ -396,6 +575,24 @@ public partial class _20261206195815_Initial : Migration
             schema: "turnierplan_v2",
             table: "project_role_assignment",
             column: "project_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_ranking_overwrite_assign_team_id",
+            schema: "turnierplan_v2",
+            table: "ranking_overwrite",
+            column: "assign_team_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_ranking_overwrite_tournament_id",
+            schema: "turnierplan_v2",
+            table: "ranking_overwrite",
+            column: "tournament_id");
+
+        migrationBuilder.CreateIndex(
+            name: "ix_team_tournament_id",
+            schema: "turnierplan_v2",
+            table: "team",
+            column: "tournament_id");
 
         migrationBuilder.CreateIndex(
             name: "ix_tournament_project_id",
@@ -493,11 +690,23 @@ public partial class _20261206195815_Initial : Migration
             schema: "turnierplan_v2");
 
         migrationBuilder.DropTable(
+            name: "group_participant",
+            schema: "turnierplan_v2");
+
+        migrationBuilder.DropTable(
+            name: "match",
+            schema: "turnierplan_v2");
+
+        migrationBuilder.DropTable(
             name: "organization_role_assignment",
             schema: "turnierplan_v2");
 
         migrationBuilder.DropTable(
             name: "project_role_assignment",
+            schema: "turnierplan_v2");
+
+        migrationBuilder.DropTable(
+            name: "ranking_overwrite",
             schema: "turnierplan_v2");
 
         migrationBuilder.DropTable(
@@ -517,11 +726,19 @@ public partial class _20261206195815_Initial : Migration
             schema: "turnierplan_v2");
 
         migrationBuilder.DropTable(
-            name: "tournament",
+            name: "group",
+            schema: "turnierplan_v2");
+
+        migrationBuilder.DropTable(
+            name: "team",
             schema: "turnierplan_v2");
 
         migrationBuilder.DropTable(
             name: "venue",
+            schema: "turnierplan_v2");
+
+        migrationBuilder.DropTable(
+            name: "tournament",
             schema: "turnierplan_v2");
 
         migrationBuilder.DropTable(
