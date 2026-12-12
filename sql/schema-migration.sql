@@ -421,7 +421,6 @@ where source_table = 'IAM_Tournament';
 
 alter table turnierplan_v2.team add column legacy_id int;
 alter table turnierplan_v2.group add column legacy_id int;
-alter table turnierplan_v2.match add column legacy_id int;
 
 -- Migrate all teams, groups, group participants and ranking overwrites
 
@@ -470,7 +469,7 @@ from turnierplan."RankingOverwrites";
 
 insert into turnierplan_v2.match (index, court, kickoff, team_selector_a, team_selector_b, finals_round,
                                   playoff_position, is_currently_playing, score_a, score_b, outcome_type, group_id,
-                                  tournament_id, legacy_id)
+                                  tournament_id)
 select "Matches"."Index",
        "Matches"."Court",
        "Matches"."Kickoff",
@@ -486,8 +485,7 @@ select "Matches"."Index",
         from turnierplan_v2.group
         where tournament_id = turnierplan_temporary.get_mapped_entity_id('tournament', "Matches"."TournamentId")
           and legacy_id = "Matches"."GroupId"),
-       turnierplan_temporary.get_mapped_entity_id('tournament', "Matches"."TournamentId"),
-       "Matches"."Id"
+       turnierplan_temporary.get_mapped_entity_id('tournament', "Matches"."TournamentId")
 from turnierplan."Matches";
 
 -- Team selectors 'G' reference a group by id
@@ -516,3 +514,21 @@ where team_selector_b like 'G%';
 
 -- Team selectors 'T' reference a team by id
 
+update turnierplan_v2.match
+set team_selector_a = concat('T', (select id
+                                   from turnierplan_v2.team
+                                   where tournament_id = match.tournament_id
+                                     and legacy_id = (regexp_match(team_selector_a, '^G(\d+)$'))[1]::int))
+where team_selector_a like 'T%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('T', (select id
+                                   from turnierplan_v2.team
+                                   where tournament_id = match.tournament_id
+                                     and legacy_id = (regexp_match(team_selector_b, '^G(\d+)$'))[1]::int))
+where team_selector_b like 'T%';
+
+-- Drop the legacy_id columns since they are no longer needed
+
+alter table turnierplan_v2.team drop column legacy_id;
+alter table turnierplan_v2.group drop column legacy_id;
