@@ -512,6 +512,24 @@ where team_selector_b like 'G%';
 
 -- Team selectors 'W/L' reference a match by index in schema v1 - but new schema references match by id
 
+update turnierplan_v2.match
+set team_selector_a = concat((regexp_match(team_selector_a, '^([WL])'))[1],
+                             (select id
+                              from turnierplan_v2.match as target_match
+                              where target_match.tournament_id = match.tournament_id
+                                and target_match.index = (regexp_match(match.team_selector_a, '^[WL](\d+)$'))[1]::int))
+where team_selector_a like 'W%'
+   or team_selector_a like 'L%';
+
+update turnierplan_v2.match
+set team_selector_b = concat((regexp_match(team_selector_b, '^([WL])'))[1],
+                             (select id
+                              from turnierplan_v2.match as target_match
+                              where target_match.tournament_id = match.tournament_id
+                                and target_match.index = (regexp_match(match.team_selector_b, '^[WL](\d+)$'))[1]::int))
+where team_selector_b like 'W%'
+   or team_selector_b like 'L%';
+
 -- Team selectors 'T' reference a team by id
 
 update turnierplan_v2.match
