@@ -2,19 +2,19 @@ namespace Turnierplan.Server.Domain.Tournaments;
 
 internal sealed class GroupParticipant : EntityBase<long>
 {
-    public GroupParticipant(Group group, Team team, int order, int priority)
+    public GroupParticipant(Group group, Team team, int orderIndex, int priority)
     {
         Id = 0;
         Group = group;
         Team = team;
-        Order = order;
+        OrderIndex = orderIndex;
         Priority = priority;
     }
 
-    public GroupParticipant(long id, int order, int priority)
+    public GroupParticipant(long id, int orderIndex, int priority)
     {
         Id = id;
-        Order = order;
+        OrderIndex = orderIndex;
         Priority = priority;
     }
 
@@ -24,7 +24,7 @@ internal sealed class GroupParticipant : EntityBase<long>
 
     public Team Team { get; private set; } = null!;
 
-    public int Order { get; set; }
+    public int OrderIndex { get; set; }
 
     public int Priority { get; set; }
 }

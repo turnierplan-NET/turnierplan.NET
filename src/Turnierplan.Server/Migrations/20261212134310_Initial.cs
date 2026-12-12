@@ -5,10 +5,10 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Turnierplan.Server.Infrastructure.Database.Migrations;
+namespace Turnierplan.Server.Migrations;
 
 /// <inheritdoc />
-public partial class _20261212100839_Initial : Migration
+public partial class _20261212134310_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -399,7 +399,7 @@ public partial class _20261212100839_Initial : Migration
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                 group_id = table.Column<long>(type: "bigint", nullable: false),
                 team_id = table.Column<long>(type: "bigint", nullable: false),
-                order = table.Column<int>(type: "integer", nullable: false),
+                order_index = table.Column<int>(type: "integer", nullable: false),
                 priority = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>

@@ -15,7 +15,7 @@ internal sealed class GroupParticipantEntityTypeConfiguration : IEntityTypeConfi
         builder.Property(x => x.Id)
             .IsRequired();
 
-        builder.Property(x => x.Order)
+        builder.Property(x => x.OrderIndex)
             .IsRequired();
 
         builder.Property(x => x.Priority)

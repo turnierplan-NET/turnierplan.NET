@@ -10,11 +10,11 @@ using Turnierplan.Server.Infrastructure.Database;
 
 #nullable disable
 
-namespace Turnierplan.Server.Infrastructure.Database.Migrations;
+namespace Turnierplan.Server.Migrations;
 
 [DbContext(typeof(TurnierplanContext))]
-[Migration("20261212100839_Initial")]
-partial class _20261212100839_Initial
+[Migration("20261212134310_Initial")]
+partial class _20261212134310_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -449,9 +449,9 @@ partial class _20261212100839_Initial
                     .HasColumnType("bigint")
                     .HasColumnName("group_id");
 
-                b.Property<int>("Order")
+                b.Property<int>("OrderIndex")
                     .HasColumnType("integer")
-                    .HasColumnName("order");
+                    .HasColumnName("order_index");
 
                 b.Property<int>("Priority")
                     .HasColumnType("integer")

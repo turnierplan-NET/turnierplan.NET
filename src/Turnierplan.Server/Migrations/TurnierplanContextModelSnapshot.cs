@@ -9,7 +9,7 @@ using Turnierplan.Server.Infrastructure.Database;
 
 #nullable disable
 
-namespace Turnierplan.Server.Infrastructure.Database.Migrations;
+namespace Turnierplan.Server.Migrations;
 
 [DbContext(typeof(TurnierplanContext))]
 partial class TurnierplanContextModelSnapshot : ModelSnapshot
@@ -17,7 +17,7 @@ partial class TurnierplanContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212100839_Initial";
+    public override string LastMigrationId => "20261212134310_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -451,9 +451,9 @@ partial class TurnierplanContextModelSnapshot : ModelSnapshot
                     .HasColumnType("bigint")
                     .HasColumnName("group_id");
 
-                b.Property<int>("Order")
+                b.Property<int>("OrderIndex")
                     .HasColumnType("integer")
-                    .HasColumnName("order");
+                    .HasColumnName("order_index");
 
                 b.Property<int>("Priority")
                     .HasColumnType("integer")
