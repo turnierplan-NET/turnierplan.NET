@@ -493,24 +493,44 @@ from turnierplan."Matches";
 -- Team selectors 'G' reference a group by id
 
 update turnierplan_v2.match
-set team_selector_a = concat('G', (select id
-                                   from turnierplan_v2.group
-                                   where tournament_id = match.tournament_id
-                                     and legacy_id = (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[1]::int), '/',
+set team_selector_a = concat('G',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[1]::int), '/',
                              (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[2])
 where team_selector_a like 'G%';
 
 update turnierplan_v2.match
-set team_selector_b = concat('G', (select id
-                                   from turnierplan_v2.group
-                                   where tournament_id = match.tournament_id
-                                     and legacy_id = (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[1]::int), '/',
+set team_selector_b = concat('G',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[1]::int), '/',
                              (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[2])
 where team_selector_b like 'G%';
 
 -- Team selectors 'N' reference one or multiple groups by id
 
 -- Team selectors 'R' reference a group by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('R',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[1]::int), '/',
+                             (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[2])
+where team_selector_a like 'R%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('R',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[1]::int), '/',
+                             (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[2])
+where team_selector_b like 'R%';
 
 -- Team selectors 'W/L' reference a match by index in schema v1 - but new schema references match by id
 
@@ -535,17 +555,19 @@ where team_selector_b like 'W%'
 -- Team selectors 'T' reference a team by id
 
 update turnierplan_v2.match
-set team_selector_a = concat('T', (select id
-                                   from turnierplan_v2.team
-                                   where tournament_id = match.tournament_id
-                                     and legacy_id = (regexp_match(team_selector_a, '^G(\d+)$'))[1]::int))
+set team_selector_a = concat('T',
+                             (select id
+                              from turnierplan_v2.team
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_a, '^G(\d+)$'))[1]::int))
 where team_selector_a like 'T%';
 
 update turnierplan_v2.match
-set team_selector_b = concat('T', (select id
-                                   from turnierplan_v2.team
-                                   where tournament_id = match.tournament_id
-                                     and legacy_id = (regexp_match(team_selector_b, '^G(\d+)$'))[1]::int))
+set team_selector_b = concat('T',
+                             (select id
+                              from turnierplan_v2.team
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_b, '^G(\d+)$'))[1]::int))
 where team_selector_b like 'T%';
 
 -- Drop the legacy_id columns since they are no longer needed
