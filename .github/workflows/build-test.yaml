@@ -23,7 +23,9 @@ jobs:
       - name: 'Restore .NET solution'
         run: 'dotnet restore'
         working-directory: './src'
-      # TODO: Separate build/test and run for the entire solution
+      - name: 'Build .NET solution'
+        run: 'dotnet build --no-restore -c Release'
+        working-directory: './src'
       - name: 'Test .NET solution'
-        run: 'dotnet test --no-restore -c Release --project **/Turnierplan.Server.Test.Architecture.csproj --project **/Turnierplan.Server.Test.Unit.csproj --project **/Turnierplan.Core.Test.Unit.csproj --project **/Turnierplan.Core.Test.Regression.csproj'
+        run: 'dotnet test --no-build -c Release'
         working-directory: './src'

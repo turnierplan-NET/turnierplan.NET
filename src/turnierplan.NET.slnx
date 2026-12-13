@@ -1,19 +1,4 @@
 <Solution>
-  <Folder Name="/Legacy/">
-    <Project Path="Turnierplan.Adapter.Test.Functional/Turnierplan.Adapter.Test.Functional.csproj" />
-    <Project Path="Turnierplan.Adapter/Turnierplan.Adapter.csproj" />
-    <Project Path="Turnierplan.App.Test.Functional/Turnierplan.App.Test.Functional.csproj" />
-    <Project Path="Turnierplan.App.Test.Unit/Turnierplan.App.Test.Unit.csproj" />
-    <Project Path="Turnierplan.App/Turnierplan.App.csproj" />
-    <Project Path="Turnierplan.CoreLegacy/Turnierplan.CoreLegacy.csproj" />
-    <Project Path="Turnierplan.Dal.Test.Unit/Turnierplan.Dal.Test.Unit.csproj" />
-    <Project Path="Turnierplan.Dal/Turnierplan.Dal.csproj" />
-    <Project Path="Turnierplan.ImageStorage.Test.Integration/Turnierplan.ImageStorage.Test.Integration.csproj" />
-    <Project Path="Turnierplan.ImageStorage.Test.Migration/Turnierplan.ImageStorage.Test.Migration.csproj" />
-    <Project Path="Turnierplan.ImageStorage/Turnierplan.ImageStorage.csproj" />
-    <Project Path="Turnierplan.PdfRendering.Test.Unit/Turnierplan.PdfRendering.Test.Unit.csproj" />
-    <Project Path="Turnierplan.PdfRendering/Turnierplan.PdfRendering.csproj" />
-  </Folder>
   <Folder Name="/Solution Files/">
     <File Path="Turnierplan.Test.Common.props" />
     <File Path="Turnierplan.Version.props" />
