@@ -112,9 +112,6 @@ export type SetApplicationContactEmailEndpointRequest = any;
 export const setApplicationContactEmail: any = undefined;
 export type SetApplicationContactTelephoneEndpointRequest = any;
 export const setApplicationContactTelephone: any = undefined;
-export type SetTournamentFolderEndpointRequest = any;
-export type FolderDto = any;
-export const getFolders: any = undefined;
 export type CreateApplicationEndpointRequest = any;
 export type CreateRankingOverwriteEndpointRequest = any;
 export type RankingOverwriteDto = any;
@@ -131,9 +128,6 @@ export enum HeaderLineContent {
 }
 export const setTournamentPresentationConfiguration: any = undefined;
 export const getTournamentPresentationConfiguration: any = undefined;
-export enum RankingReason {
-  ManuallyChanged
-}
 export enum PrincipalKind {
   User,
   ApiKey
@@ -220,7 +214,6 @@ export const setTeamEntryFeePaid: any = undefined;
 export const setTeamOutOfCompetition: any = undefined;
 export const setGroupName: any = undefined;
 export const setTournamentComputationConfiguration: any = undefined;
-export const setTournamentFolder: any = undefined;
 export const setTournamentVenue: any = undefined;
 export const setTournamentVisibility: any = undefined;
 export enum SetTournamentImageEndpointRequestTarget {

@@ -141,6 +141,32 @@ public sealed class Tournament
         return participant;
     }
 
+    public Match AddMatch(int index, TeamSelectorBase teamSelectorA, TeamSelectorBase teamSelectorB, Group? group)
+    {
+        if (_matches.Any(x => x.Index == index))
+        {
+            throw new TournamentException("The specified match index is already used by another match");
+        }
+
+        var match = new Match(index, teamSelectorA, teamSelectorB, group);
+        _matches.Add(match);
+
+        return match;
+    }
+
+    public Match AddMatch(int index, TeamSelectorBase teamSelectorA, TeamSelectorBase teamSelectorB, int? finalsRound, int? playoffPosition)
+    {
+        if (_matches.Any(x => x.Index == index))
+        {
+            throw new TournamentException("The specified match index is already used by another match");
+        }
+
+        var match = new Match(index, teamSelectorA, teamSelectorB, finalsRound, playoffPosition);
+        _matches.Add(match);
+
+        return match;
+    }
+
     public RankingOverwrite AddRankingOverwrite(int placementRank, bool hideRanking)
     {
         if (_rankingOverwrites.Any(x => x.PlacementRank == placementRank))

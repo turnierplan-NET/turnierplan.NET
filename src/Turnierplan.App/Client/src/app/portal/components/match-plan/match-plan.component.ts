@@ -6,9 +6,9 @@ import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { SmallSpinnerComponent } from '../../../core/components/small-spinner/small-spinner.component';
 import { LiveIndicatorComponent } from '../live-indicator/live-indicator.component';
 import { TranslateDatePipe } from '../../pipes/translate-date.pipe';
-import { MatchType } from '../../../api-temporary';
 import { E2eDirective } from '../../../core/directives/e2e.directive';
-import { MatchOutcomeType } from '../../../api-temporary';
+import { GetTournamentResponseMatchType } from '../../../api/models/get-tournament-response-match-type';
+import { MatchOutcomeType } from '../../../api/models/match-outcome-type';
 
 // IDEA: This interface should probably be moved to a separate .ts file as long as it is referenced by other components
 export interface MatchView {
@@ -35,7 +35,7 @@ export interface MatchView {
 
 export interface MatchViewType {
   // IDEA: Find a more elegant solution for the properties below
-  matchType: MatchType;
+  matchType: GetTournamentResponseMatchType;
   displayName: string;
   playoffPosition?: number;
   hideOnMatchPlan: boolean;
@@ -93,7 +93,7 @@ export class MatchPlanComponent implements OnChanges {
     let currentGroup: MatchViewGrouping = {
       title: {
         hideOnMatchPlan: false,
-        matchType: MatchType.GroupMatch,
+        matchType: GetTournamentResponseMatchType.GroupMatch,
         displayName: ''
       },
       matches: []

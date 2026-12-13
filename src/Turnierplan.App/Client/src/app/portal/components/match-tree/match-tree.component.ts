@@ -20,7 +20,7 @@ import { SmallSpinnerComponent } from '../../../core/components/small-spinner/sm
 import { LiveIndicatorComponent } from '../live-indicator/live-indicator.component';
 import { TranslateDirective } from '@ngx-translate/core';
 import { TranslateDatePipe } from '../../pipes/translate-date.pipe';
-import { MatchType } from '../../../api-temporary';
+import { GetTournamentResponseMatchType } from '../../../api/models/get-tournament-response-match-type';
 
 type TreeColumn = {
   index: number;
@@ -83,11 +83,13 @@ export class MatchTreeComponent implements OnChanges, AfterViewInit {
       this.showKickoffWithSeconds = this.matches.some((match) => match.kickoff !== undefined && new Date(match.kickoff).getSeconds() !== 0);
 
       this.rankingMatches = this.matches.filter(
-        (x) => x.type.matchType === MatchType.ThirdPlacePlayoff || x.type.matchType === MatchType.AdditionalPlayoff
+        (x) =>
+          x.type.matchType === GetTournamentResponseMatchType.ThirdPlacePlayoff ||
+          x.type.matchType === GetTournamentResponseMatchType.AdditionalPlayoff
       );
       this.rankingMatches.sort((a, b) => (a.type.playoffPosition ?? 0) - (b.type.playoffPosition ?? 0));
 
-      const finalMatch = this.matches.find((x) => x.type.matchType === MatchType.Final);
+      const finalMatch = this.matches.find((x) => x.type.matchType === GetTournamentResponseMatchType.Final);
       if (!finalMatch) {
         return;
       }
@@ -179,7 +181,7 @@ export class MatchTreeComponent implements OnChanges, AfterViewInit {
       return;
     }
 
-    const finalMatch = this.matches.find((x) => x.type.matchType === MatchType.Final)!;
+    const finalMatch = this.matches.find((x) => x.type.matchType === GetTournamentResponseMatchType.Final)!;
     const finalMatchDivId = `match-tile-${finalMatch.id}`;
     const finalMatchDiv = matchDivs.find((x) => x.id === finalMatchDivId);
 

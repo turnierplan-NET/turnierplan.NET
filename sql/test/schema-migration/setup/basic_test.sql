@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 18m1R8MsOk1KpZOlajB0sdYJ9jRZv09uRWUIi1dp6Oy7QDZHiy1g8hvMA5ljOH7
+\restrict aK5Um8Zxdqm4zO7gIeyzNePXzokeoHh5u1WLfGe84fjj0E5NQL0OejS93qxJnea
 
 -- Dumped from database version 18.6 (Debian 18.6-1.pgdg13+2)
 -- Dumped by pg_dump version 18.6 (Debian 18.6-1.pgdg13+2)
@@ -932,6 +932,18 @@ COPY turnierplan."GroupParticipants" ("TournamentId", "GroupId", "TeamId", "Orde
 10	2	6	1	1
 10	2	8	2	1
 10	2	24	3	1
+11	1	4	1	1
+11	1	5	2	1
+11	1	6	3	1
+11	1	7	4	1
+11	2	8	1	1
+11	2	9	2	1
+11	2	10	3	1
+11	2	11	4	1
+11	3	12	1	1
+11	3	13	2	1
+11	3	14	3	1
+11	3	15	4	1
 \.
 
 
@@ -944,6 +956,9 @@ COPY turnierplan."Groups" ("Id", "TournamentId", "AlphabeticalId", "DisplayName"
 2	1	B	\N
 1	10	A	\N
 2	10	B	\N
+1	11	A	\N
+2	11	B	\N
+3	11	C	\N
 \.
 
 
@@ -1097,6 +1112,32 @@ COPY turnierplan."Matches" ("Id", "TournamentId", "Index", "Court", "Kickoff", "
 28	10	4	0	2026-12-03 22:02:00+00	G2/1	G2/2	2	\N	\N	\N	\N	\N	\N
 29	10	5	0	2026-12-03 22:13:00+00	G1/2	G1/0	1	\N	\N	\N	\N	\N	\N
 30	10	6	0	2026-12-03 22:24:00+00	G2/2	G2/0	2	\N	\N	\N	\N	\N	\N
+16	11	1	0	2026-12-12 15:29:00+00	G1/0	G1/1	1	\N	\N	\N	\N	\N	\N
+17	11	2	0	2026-12-12 15:40:00+00	G1/2	G1/3	1	\N	\N	\N	\N	\N	\N
+18	11	3	0	2026-12-12 15:51:00+00	G2/0	G2/1	2	\N	\N	\N	\N	\N	\N
+19	11	4	0	2026-12-12 16:02:00+00	G2/2	G2/3	2	\N	\N	\N	\N	\N	\N
+20	11	5	0	2026-12-12 16:13:00+00	G3/0	G3/1	3	\N	\N	\N	\N	\N	\N
+21	11	6	0	2026-12-12 16:24:00+00	G3/2	G3/3	3	\N	\N	\N	\N	\N	\N
+22	11	7	0	2026-12-12 16:35:00+00	G1/0	G1/2	1	\N	\N	\N	\N	\N	\N
+23	11	8	0	2026-12-12 16:46:00+00	G1/1	G1/3	1	\N	\N	\N	\N	\N	\N
+24	11	9	0	2026-12-12 16:57:00+00	G2/0	G2/2	2	\N	\N	\N	\N	\N	\N
+25	11	10	0	2026-12-12 17:08:00+00	G2/1	G2/3	2	\N	\N	\N	\N	\N	\N
+26	11	11	0	2026-12-12 17:19:00+00	G3/0	G3/2	3	\N	\N	\N	\N	\N	\N
+27	11	12	0	2026-12-12 17:30:00+00	G3/1	G3/3	3	\N	\N	\N	\N	\N	\N
+28	11	13	0	2026-12-12 17:41:00+00	G1/3	G1/0	1	\N	\N	\N	\N	\N	\N
+29	11	14	0	2026-12-12 17:52:00+00	G1/1	G1/2	1	\N	\N	\N	\N	\N	\N
+30	11	15	0	2026-12-12 18:03:00+00	G2/3	G2/0	2	\N	\N	\N	\N	\N	\N
+31	11	16	0	2026-12-12 18:14:00+00	G2/1	G2/2	2	\N	\N	\N	\N	\N	\N
+32	11	17	0	2026-12-12 18:25:00+00	G3/3	G3/0	3	\N	\N	\N	\N	\N	\N
+33	11	18	0	2026-12-12 18:36:00+00	G3/1	G3/2	3	\N	\N	\N	\N	\N	\N
+34	11	19	0	2026-12-12 18:51:00+00	R1/1	N1,2,3/0/3	\N	2	\N	\N	\N	\N	\N
+35	11	20	0	2026-12-12 19:02:00+00	R2/1	N1,2,3/1/3	\N	2	\N	\N	\N	\N	\N
+36	11	21	0	2026-12-12 19:13:00+00	R1/2	R3/2	\N	2	\N	\N	\N	\N	\N
+37	11	22	0	2026-12-12 19:24:00+00	R2/2	R3/1	\N	2	\N	\N	\N	\N	\N
+38	11	23	0	2026-12-12 19:35:00+00	W19	W20	\N	1	\N	\N	\N	\N	\N
+39	11	24	0	2026-12-12 19:46:00+00	W21	W22	\N	1	\N	\N	\N	\N	\N
+40	11	25	0	2026-12-12 19:57:00+00	L23	L24	\N	\N	3	\N	\N	\N	\N
+41	11	26	0	2026-12-12 20:08:00+00	W23	W24	\N	0	1	\N	\N	\N	\N
 \.
 
 
@@ -1162,6 +1203,18 @@ COPY turnierplan."Teams" ("Id", "TournamentId", "Name", "OutOfCompetition", "Ent
 8	10	X	f	\N
 23	10	Y 2	f	\N
 24	10	X	f	\N
+4	11	Apfel	f	\N
+5	11	Banane	f	\N
+6	11	Orange	f	\N
+7	11	Birne	f	\N
+8	11	Traube	f	\N
+9	11	Erdbeere	f	\N
+10	11	Kirsche	f	\N
+11	11	Pfirsich	f	\N
+12	11	Mango	f	\N
+13	11	Ananas	f	\N
+14	11	Kiwi	f	\N
+15	11	Wassermelone	f	\N
 \.
 
 
@@ -1189,6 +1242,7 @@ COPY turnierplan."Tournaments" ("Id", "PublicId", "OrganizationId", "CreatedAt",
 7	6728210692637439504	3	2026-12-03 21:14:00.568911+00	Test 5	2	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
 8	-1493460827140317733	3	2026-12-03 21:14:05.957356+00	Test 6	\N	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
 9	3266925345669006934	3	2026-12-03 21:14:44.268086+00	Test 7	4	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	\N	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
+11	4718431957267311020	5	2026-12-12 15:29:14.411418+00	Turnier mit 3 Gruppen	\N	\N	1	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	{"fr": {"ap": null, "fo": 2, "ts": null, "3rd": true}, "gr": {"o": 2, "r": 1}, "sc": {"f": "2026-12-12T15:29:00Z", "p": "00:05:00", "fc": 1, "fd": "00:10:00", "fp": "00:01:00", "gc": 1, "gd": "00:10:00", "gp": "00:01:00", "gsim": true}}	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
 10	1572834832566819599	1	2026-12-03 21:29:48.258878+00	T2	\N	\N	2	0	\N	\N	\N	{"d": 1, "l": 0, "r": false, "w": 3, "cmp": [1, 2, 3, 4]}	{"fr": null, "gr": {"o": 2, "r": 1}, "sc": {"f": "2026-12-03T21:29:00Z", "p": "00:00:00", "fc": 1, "fd": "00:10:00", "fp": "00:01:00", "gc": 1, "gd": "00:10:00", "gp": "00:01:00", "gsim": true}}	{"o": 1, "h1": {"c": 3, "cc": null}, "h2": {"c": 2, "cc": null}, "ol": true, "sl": true}
 \.
 
@@ -1198,10 +1252,10 @@ COPY turnierplan."Tournaments" ("Id", "PublicId", "OrganizationId", "CreatedAt",
 --
 
 COPY turnierplan."Users" ("Id", "CreatedAt", "FullName", "EMail", "NormalizedEMail", "PasswordHash", "LastPasswordChange", "LastLogin", "SecurityStamp", "IsAdministrator", "PrincipalId", "UserName", "NormalizedUserName", "AllowCreateOrganization") FROM stdin;
-16562f14-2099-4288-8279-cf3e7c20cc44	2026-12-03 21:11:14.766451+00	Administrator	\N	\N	AQAAAAIAAYagAAAAEBed+dBCThqtHQrt0rqIPTBzqNm1wxI1eAq/K5PTRyIPpr0Xu7Hv6AiJBkw+ELXhJQ==	2026-12-03 21:11:14.815728+00	2026-12-03 21:11:26.997122+00	39f9aa63-0a2a-4c30-9499-403bcc0f8097	t	6824c63a-9615-45a8-88a5-5da658d7fda8	admin	ADMIN	t
 6015e8ad-17f5-44d7-bd58-1ff004d216dd	2026-12-03 21:15:38.513501+00	usr2	\N	\N	AQAAAAIAAYagAAAAEIurvexQc6gZ5Bv0OCnxrZQ/dERAQdNTJmYX1tIGHXQHZBqr7Af49aGejbiyWz4Xfw==	2026-12-03 21:15:38.562098+00	\N	feae8a37-3760-4513-875c-e1c6d090a792	f	4ab2d9a1-a076-4ade-9804-4577bcebbeb7	usr2	USR2	f
 e3886cab-3f53-4aea-a37a-c0643ed0d11a	2026-12-03 21:15:53.441107+00	usr4	\N	\N	AQAAAAIAAYagAAAAEI1CgB8MHqYGN71JyVTXciRZobzGgu4TtHN8kzVRUGSd9CZcakbUoi+u7yrXPCnY0g==	2026-12-03 21:15:53.489614+00	\N	68327ba6-c201-43ae-b32d-6831e80a2bb9	f	5c1ef924-a7c1-4940-9960-732d976729c9	usr4	USR4	f
 80c07d85-096d-4a06-80a0-e85586fde4c1	2026-12-03 21:15:58.137922+00	usr5	\N	\N	AQAAAAIAAYagAAAAEAXAg4njjoaW4VFCnMjk3jLdsfjI4/437IeFeofNSi/IiOoiCYHOxpr/htCn2WMksA==	2026-12-03 21:15:58.188151+00	\N	c9412125-497d-4d39-9e92-1e9bdde6825a	f	11b80721-0364-4be8-9163-268fb198f8b8	usr5	USR5	f
+16562f14-2099-4288-8279-cf3e7c20cc44	2026-12-03 21:11:14.766451+00	Administrator	\N	\N	AQAAAAIAAYagAAAAEBed+dBCThqtHQrt0rqIPTBzqNm1wxI1eAq/K5PTRyIPpr0Xu7Hv6AiJBkw+ELXhJQ==	2026-12-03 21:11:14.815728+00	2026-12-12 15:27:44.518868+00	39f9aa63-0a2a-4c30-9499-403bcc0f8097	t	6824c63a-9615-45a8-88a5-5da658d7fda8	admin	ADMIN	t
 \.
 
 
@@ -1356,7 +1410,7 @@ SELECT pg_catalog.setval('turnierplan."TournamentClasses_Id_seq"', 3, true);
 -- Name: Tournaments_Id_seq; Type: SEQUENCE SET; Schema: turnierplan; Owner: postgres
 --
 
-SELECT pg_catalog.setval('turnierplan."Tournaments_Id_seq"', 10, true);
+SELECT pg_catalog.setval('turnierplan."Tournaments_Id_seq"', 11, true);
 
 
 --
@@ -2364,4 +2418,4 @@ ALTER TABLE ONLY turnierplan."Venues"
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 18m1R8MsOk1KpZOlajB0sdYJ9jRZv09uRWUIi1dp6Oy7QDZHiy1g8hvMA5ljOH7
+\unrestrict aK5Um8Zxdqm4zO7gIeyzNePXzokeoHh5u1WLfGe84fjj0E5NQL0OejS93qxJnea

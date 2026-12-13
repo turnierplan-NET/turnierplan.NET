@@ -51,8 +51,8 @@
 [ ]  ApplicationTeams
 [ ]  Documents
 [X]  Folders
-[ ]  GroupParticipants
-[ ]  Groups
+[X]  GroupParticipants
+[X]  Groups
 [X]  IAM_ApiKey
 [X]  IAM_Folder
 [X]  IAM_Image
@@ -64,12 +64,12 @@
 [ ]  InvitationLinkEntries
 [ ]  InvitationLinks
 [ ]  Labels
-[ ]  Matches
+[X]  Matches
 [X]  Organizations
 [ ]  PlanningRealms
-[ ]  RankingOverwrites
+[X]  RankingOverwrites
 [ ]  TeamLinks
-[ ]  Teams
+[X]  Teams
 [ ]  TournamentClasses
 [ ]  Tournaments
 [X]  Users
@@ -82,7 +82,7 @@
 [ ] Add migration for API keys
 
 */
-    
+
 -- Create the version history table first. Also, don't use 'if not exists' because we want
 -- to ensure that turnierplan.NET was never started until now with a new version.
 
@@ -377,10 +377,11 @@ select "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
        "Tournaments"."Visibility",
-       default_project.default_project_id
+       (select default_project.default_project_id id
+        from turnierplan_temporary.default_project
+        where default_project.organization_id =
+              turnierplan_temporary.get_mapped_entity_id('organization', "Tournaments"."OrganizationId"))
 from turnierplan."Tournaments"
-         inner join turnierplan."Organizations" on "Tournaments"."OrganizationId" = "Organizations"."Id"
-         inner join turnierplan_temporary.default_project on default_project.organization_id = "Organizations"."Id"
 where "FolderId" is null;
 
 -- Migrate existing tournaments with a folder into the corresponding project
@@ -414,3 +415,198 @@ select created_at,
        principal_id
 from turnierplan_temporary.role_assignment
 where source_table = 'IAM_Tournament';
+
+-- In the old schema, each team, group and match has an id which is unique only in the context of its tournament.
+-- In the new schema, each team has a globally unique numeric id. Because of this, we must add a temporary column
+-- to hold the legacy id until the end of the migration.
+
+alter table turnierplan_v2.team
+    add column legacy_id int;
+alter table turnierplan_v2.group
+    add column legacy_id int;
+
+-- Migrate all teams, groups, group participants and ranking overwrites
+
+insert into turnierplan_v2.team (name, out_of_competition, entry_fee_paid_at, tournament_id, legacy_id)
+select "Teams"."Name",
+       "Teams"."OutOfCompetition",
+       "Teams"."EntryFeePaidAt",
+       turnierplan_temporary.get_mapped_entity_id('tournament', "Teams"."TournamentId"),
+       "Teams"."Id"
+from turnierplan."Teams";
+
+insert into turnierplan_v2.group (alphabetical_id, display_name, tournament_id, legacy_id)
+select "Groups"."AlphabeticalId",
+       "Groups"."DisplayName",
+       turnierplan_temporary.get_mapped_entity_id('tournament', "Groups"."TournamentId"),
+       "Groups"."Id"
+from turnierplan."Groups";
+
+insert into turnierplan_v2.group_participant (group_id, team_id, order_index, priority)
+select (select id
+        from turnierplan_v2.group
+        where
+            tournament_id = turnierplan_temporary.get_mapped_entity_id('tournament', "GroupParticipants"."TournamentId")
+          and legacy_id = "GroupParticipants"."GroupId"),
+       (select id
+        from turnierplan_v2.team
+        where
+            tournament_id = turnierplan_temporary.get_mapped_entity_id('tournament', "GroupParticipants"."TournamentId")
+          and legacy_id = "GroupParticipants"."TeamId"),
+       "GroupParticipants"."Order",
+       "GroupParticipants"."Priority"
+from turnierplan."GroupParticipants";
+
+insert into turnierplan_v2.ranking_overwrite (placement_rank, hide_ranking, assign_team_id, tournament_id)
+select "RankingOverwrites"."PlacementRank",
+       "RankingOverwrites"."HideRanking",
+       (select id
+        from turnierplan_v2.team
+        where
+            tournament_id = turnierplan_temporary.get_mapped_entity_id('tournament', "RankingOverwrites"."TournamentId")
+          and legacy_id = "RankingOverwrites"."AssignTeamId"),
+       turnierplan_temporary.get_mapped_entity_id('tournament', "RankingOverwrites"."TournamentId")
+from turnierplan."RankingOverwrites";
+
+-- Migrate all matches - they need some special care for converting the team selectors
+
+insert into turnierplan_v2.match (index, court, kickoff, team_selector_a, team_selector_b, finals_round,
+                                  playoff_position, is_currently_playing, score_a, score_b, outcome_type, group_id,
+                                  tournament_id)
+select "Matches"."Index",
+       "Matches"."Court",
+       "Matches"."Kickoff",
+       "Matches"."TeamSelectorA",
+       "Matches"."TeamSelectorB",
+       "Matches"."FinalsRound",
+       "Matches"."PlayoffPosition",
+       "Matches"."IsCurrentlyPlaying",
+       "Matches"."ScoreA",
+       "Matches"."ScoreB",
+       "Matches"."OutcomeType",
+       (select id
+        from turnierplan_v2.group
+        where tournament_id = turnierplan_temporary.get_mapped_entity_id('tournament', "Matches"."TournamentId")
+          and legacy_id = "Matches"."GroupId"),
+       turnierplan_temporary.get_mapped_entity_id('tournament', "Matches"."TournamentId")
+from turnierplan."Matches";
+
+-- Team selectors 'G' reference a group by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('G',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[1]::int),
+                             '/',
+                             (regexp_match(team_selector_a, '^G(\d+)/(\d+)$'))[2])
+where team_selector_a like 'G%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('G',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[1]::int),
+                             '/',
+                             (regexp_match(team_selector_b, '^G(\d+)/(\d+)$'))[2])
+where team_selector_b like 'G%';
+
+-- Team selectors 'N' reference one or multiple groups by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('N',
+                             (select string_agg(id::text, ',')
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = any
+                                    (string_to_array(
+                                            (regexp_match(team_selector_a, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[1],
+                                            ',')::int[])),
+                             '/',
+                             (regexp_match(team_selector_a, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[2],
+                             '/',
+                             (regexp_match(team_selector_a, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[3])
+where team_selector_a like 'N%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('N',
+                             (select string_agg(id::text, ',')
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = any (string_to_array(
+                                      (regexp_match(team_selector_b, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[1],
+                                      ',')::int[])),
+                             '/',
+                             (regexp_match(team_selector_b, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[2],
+                             '/',
+                             (regexp_match(team_selector_b, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[3])
+where team_selector_b like 'N%';
+
+-- Team selectors 'R' reference a group by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('R',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[1]::int),
+                             '/',
+                             (regexp_match(team_selector_a, '^R(\d+)/(\d+)$'))[2])
+where team_selector_a like 'R%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('R',
+                             (select id
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[1]::int),
+                             '/',
+                             (regexp_match(team_selector_b, '^R(\d+)/(\d+)$'))[2])
+where team_selector_b like 'R%';
+
+-- Team selectors 'W/L' reference a match by index in schema v1 - but new schema references match by id
+
+update turnierplan_v2.match
+set team_selector_a = concat((regexp_match(team_selector_a, '^([WL])'))[1],
+                             (select id
+                              from turnierplan_v2.match as target_match
+                              where target_match.tournament_id = match.tournament_id
+                                and target_match.index = (regexp_match(match.team_selector_a, '^[WL](\d+)$'))[1]::int))
+where team_selector_a like 'W%'
+   or team_selector_a like 'L%';
+
+update turnierplan_v2.match
+set team_selector_b = concat((regexp_match(team_selector_b, '^([WL])'))[1],
+                             (select id
+                              from turnierplan_v2.match as target_match
+                              where target_match.tournament_id = match.tournament_id
+                                and target_match.index = (regexp_match(match.team_selector_b, '^[WL](\d+)$'))[1]::int))
+where team_selector_b like 'W%'
+   or team_selector_b like 'L%';
+
+-- Team selectors 'T' reference a team by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('T',
+                             (select id
+                              from turnierplan_v2.team
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_a, '^G(\d+)$'))[1]::int))
+where team_selector_a like 'T%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('T',
+                             (select id
+                              from turnierplan_v2.team
+                              where tournament_id = match.tournament_id
+                                and legacy_id = (regexp_match(team_selector_b, '^G(\d+)$'))[1]::int))
+where team_selector_b like 'T%';
+
+-- Drop the legacy_id columns since they are no longer needed
+
+alter table turnierplan_v2.team
+    drop column legacy_id;
+alter table turnierplan_v2.group
+    drop column legacy_id;

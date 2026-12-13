@@ -11,8 +11,6 @@
     <Project Path="Turnierplan.ImageStorage.Test.Integration/Turnierplan.ImageStorage.Test.Integration.csproj" />
     <Project Path="Turnierplan.ImageStorage.Test.Migration/Turnierplan.ImageStorage.Test.Migration.csproj" />
     <Project Path="Turnierplan.ImageStorage/Turnierplan.ImageStorage.csproj" />
-    <Project Path="Turnierplan.Localization.Test.Unit/Turnierplan.Localization.Test.Unit.csproj" />
-    <Project Path="Turnierplan.Localization/Turnierplan.Localization.csproj" />
     <Project Path="Turnierplan.PdfRendering.Test.Unit/Turnierplan.PdfRendering.Test.Unit.csproj" />
     <Project Path="Turnierplan.PdfRendering/Turnierplan.PdfRendering.csproj" />
   </Folder>

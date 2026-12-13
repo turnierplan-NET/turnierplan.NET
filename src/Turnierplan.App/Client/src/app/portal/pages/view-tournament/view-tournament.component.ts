@@ -11,7 +11,6 @@ import { DocumentSelectComponent } from '../../components/document-select/docume
 import { EditMatchComponent } from '../../components/edit-match/edit-match.component';
 import { GroupsComponent, GroupTeamView, GroupView } from '../../components/groups/groups.component';
 import { MatchPlanComponent, MatchView, MatchViewType } from '../../components/match-plan/match-plan.component';
-import { MoveTournamentToFolderComponent } from '../../components/move-tournament-to-folder/move-tournament-to-folder.component';
 import { PageFrameComponent, PageFrameNavigationTab } from '../../components/page-frame/page-frame.component';
 import { RankingComponent, RankingView } from '../../components/ranking/ranking.component';
 import { TeamListComponent, TeamView } from '../../components/team-list/team-list.component';
@@ -41,16 +40,11 @@ import { DeleteWidgetComponent } from '../../components/delete-widget/delete-wid
 import { MatchTreeComponent } from '../../components/match-tree/match-tree.component';
 import { TranslateDatePipe } from '../../pipes/translate-date.pipe';
 import { IdWidgetComponent } from '../../components/id-widget/id-widget.component';
-import { TurnierplanApi } from '../../../api-temporary';
-import { Visibility } from '../../../api-temporary';
-import { TournamentDto } from '../../../api-temporary';
 import { TournamentImagesDto } from '../../../api-temporary';
 import { DocumentDto } from '../../../api-temporary';
-import { getTournament } from '../../../api-temporary';
 import { getTournamentImages } from '../../../api-temporary';
 import { getDocuments } from '../../../api-temporary';
 import { setMatchOutcome } from '../../../api-temporary';
-import { MatchState } from '../../../api-temporary';
 import { DocumentType } from '../../../api-temporary';
 import { createDocument } from '../../../api-temporary';
 import { deleteDocument } from '../../../api-temporary';
@@ -63,19 +57,24 @@ import { setTeamOutOfCompetition } from '../../../api-temporary';
 import { setGroupName } from '../../../api-temporary';
 import { ComputationConfigurationDto } from '../../../api-temporary';
 import { setTournamentComputationConfiguration } from '../../../api-temporary';
-import { setTournamentFolder } from '../../../api-temporary';
 import { setTournamentVenue } from '../../../api-temporary';
 import { setTournamentVisibility } from '../../../api-temporary';
 import { SetTournamentImageEndpointRequestTarget } from '../../../api-temporary';
 import { setTournamentImage } from '../../../api-temporary';
 import { setTournamentName } from '../../../api-temporary';
-import { MatchType } from '../../../api-temporary';
-import { MatchOutcomeType } from '../../../api-temporary';
-import { RankingReason } from '../../../api-temporary';
 import { NewRankingOverwriteDialogComponent } from '../../components/new-ranking-overwrite-dialog/new-ranking-overwrite-dialog.component';
 import { createRankingOverwrite } from '../../../api-temporary';
 import { CreateRankingOverwriteEndpointRequest } from '../../../api-temporary';
 import { deleteRankingOverwrite } from '../../../api-temporary';
+import { TurnierplanApi } from '../../../api/turnierplan-api';
+import { Visibility } from '../../../api/models/visibility';
+import { GetTournamentResponse } from '../../../api/models/get-tournament-response';
+import { getTournament } from '../../../api/fn/tournaments/get-tournament';
+import { TurnierplanApi as TurnierplanApiMock } from '../../../api-temporary';
+import { GetTournamentResponseMatchType } from '../../../api/models/get-tournament-response-match-type';
+import { GetTournamentResponseMatchState } from '../../../api/models/get-tournament-response-match-state';
+import { MatchOutcomeType } from '../../../api/models/match-outcome-type';
+import { RankingReason } from '../../../api/models/ranking-reason';
 
 @Component({
   templateUrl: './view-tournament.component.html',
@@ -123,7 +122,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
   protected readonly Actions = Actions;
 
   protected loadingState: LoadingState = { isLoading: true };
-  protected tournament?: TournamentDto;
+  protected tournament?: GetTournamentResponse;
 
   protected currentPage = 0;
   protected pages: PageFrameNavigationTab[] = [
@@ -193,6 +192,8 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
 
   private readonly destroyed$ = new Subject<void>();
 
+  private readonly turnierplanApiMock: TurnierplanApiMock = undefined!;
+
   constructor(
     protected readonly authorizationService: AuthorizationService,
     private readonly turnierplanApi: TurnierplanApi,
@@ -224,7 +225,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
             return of(undefined);
           }
           this.loadingState = { isLoading: true };
-          return this.turnierplanApi.invoke(getTournament, { id: tournamentId });
+          return this.turnierplanApi.invoke(getTournament, { id: tournamentId, languageCode: 'de' });
         })
       )
       .subscribe({
@@ -252,7 +253,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
 
     if (number === ViewTournamentComponent.DocumentsPageId && this.tournament && !this.documents && !this.isLoadingDocuments) {
       this.isLoadingDocuments = true;
-      this.turnierplanApi.invoke(getDocuments, { tournamentId: this.tournament.id }).subscribe({
+      this.turnierplanApiMock.invoke(getDocuments, { tournamentId: this.tournament.id }).subscribe({
         next: (documents) => {
           this.documents = documents ?? [];
           this.sortDocuments();
@@ -275,7 +276,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     }
 
     this.isLoadingImages = true;
-    this.turnierplanApi.invoke(getTournamentImages, { id: this.tournament.id }).subscribe({
+    this.turnierplanApiMock.invoke(getTournamentImages, { id: this.tournament.id }).subscribe({
       next: (images) => {
         this.images = images;
         this.isLoadingImages = false;
@@ -322,12 +323,12 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
             }
           }),
           switchMap((command) =>
-            this.turnierplanApi
+            this.turnierplanApiMock
               .invoke(setMatchOutcome, { matchId: matchId, tournamentId: tournamentId, body: command })
               .pipe(map(() => command))
           ),
           switchMap((request) =>
-            this.turnierplanApi.invoke(getTournament, { id: tournamentId }).pipe(
+            this.turnierplanApiMock.invoke(getTournament, { id: tournamentId }).pipe(
               map((tournament) => ({
                 tournament: tournament,
                 request: request
@@ -341,7 +342,8 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
             this.notificationService.showNotification(
               'success',
               'Portal.ViewTournament.EditMatchToast.Title',
-              request.state === MatchState.CurrentlyPlaying || request.state === MatchState.Finished
+              request.state === GetTournamentResponseMatchState.CurrentlyPlaying ||
+                request.state === GetTournamentResponseMatchState.Finished
                 ? 'Portal.ViewTournament.EditMatchToast.MessageSave'
                 : 'Portal.ViewTournament.EditMatchToast.MessageClear'
             );
@@ -378,7 +380,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     component.selected$
       .pipe(
         switchMap((documentId: string) =>
-          this.turnierplanApi.invoke(copyDocument, {
+          this.turnierplanApiMock.invoke(copyDocument, {
             body: {
               tournamentId: tournamentId,
               sourceDocumentId: documentId
@@ -424,7 +426,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     component.selected$
       .pipe(
         switchMap((type: DocumentType) =>
-          this.turnierplanApi.invoke(createDocument, {
+          this.turnierplanApiMock.invoke(createDocument, {
             body: {
               tournamentId: tournamentId,
               type: type,
@@ -444,7 +446,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
   }
 
   protected deleteDocument(id: string): void {
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(deleteDocument, { id: id })
       .pipe(switchMap(() => this.reloadDocuments()))
       .subscribe({
@@ -467,7 +469,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     }
     const organizationId = this.tournament.organizationId;
     this.loadingState = { isLoading: true, error: undefined };
-    this.turnierplanApi.invoke(deleteTournament, { id: this.tournament.id }).subscribe({
+    this.turnierplanApiMock.invoke(deleteTournament, { id: this.tournament.id }).subscribe({
       next: () => {
         this.notificationService.showNotification(
           'info',
@@ -493,7 +495,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       team.showLoadingIndicator.name = true;
     }
 
-    this.turnierplanApi.invoke(setTeamName, { teamId: teamId, tournamentId: this.tournament.id, body: { name: name } }).subscribe({
+    this.turnierplanApiMock.invoke(setTeamName, { teamId: teamId, tournamentId: this.tournament.id, body: { name: name } }).subscribe({
       next: () => {
         if (this.tournament) {
           const team = this.tournament.teams.find((x) => x.id === teamId);
@@ -523,9 +525,9 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       team.showLoadingIndicator.priority = true;
     }
 
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(setTeamPriority, { teamId: teamId, tournamentId: this.tournament.id, body: { groupId: groupId, priority: priority } })
-      .pipe(switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId })))
+      .pipe(switchMap(() => this.turnierplanApiMock.invoke(getTournament, { id: tournamentId })))
       .subscribe({
         next: (result) => {
           // The tournament must be re-loaded because changing the priority of any team might change group/match outcomes.
@@ -548,7 +550,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       team.showLoadingIndicator.entryFee = true;
     }
 
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(setTeamEntryFeePaid, { teamId: teamId, tournamentId: this.tournament.id, body: { hasPaidEntryFee: entryFeePaid } })
       .subscribe({
         next: () => {
@@ -586,9 +588,9 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       team.showLoadingIndicator.outOfCompetition = true;
     }
 
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(setTeamOutOfCompetition, { teamId: teamId, tournamentId: this.tournament.id, body: { outOfCompetition: outOfCompetition } })
-      .pipe(switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId })))
+      .pipe(switchMap(() => this.turnierplanApiMock.invoke(getTournament, { id: tournamentId })))
       .subscribe({
         next: (result) => {
           // The tournament must be re-loaded because changing 'out of competition' of any team might change group/match outcomes.
@@ -613,9 +615,9 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       group.showLoadingIndicator = true;
     }
 
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(setGroupName, { groupId: groupId, tournamentId: this.tournament.id, body: { name: name } })
-      .pipe(switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId })))
+      .pipe(switchMap(() => this.turnierplanApiMock.invoke(getTournament, { id: tournamentId })))
       .subscribe({
         next: (tournament) => {
           this.setTournament(tournament);
@@ -639,52 +641,18 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       centered: true
     });
     const component = ref.componentInstance as ComputationConfigurationComponent;
-    component.initialize(this.tournament.computationConfiguration);
+    // TODO: Uncomment once computation configuration is integrated
+    // component.initialize(this.tournament.computationConfiguration);
 
     component.save$
       .pipe(
         switchMap((configuration: ComputationConfigurationDto) => {
-          return this.turnierplanApi
+          return this.turnierplanApiMock
             .invoke(setTournamentComputationConfiguration, { id: tournamentId, body: { configuration: configuration } })
             .pipe(map(() => configuration));
         }),
         finalize(() => ref.close()),
-        switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId }))
-      )
-      .subscribe({
-        next: (tournament) => {
-          this.setTournament(tournament);
-        },
-        error: (error) => {
-          this.loadingState = { isLoading: false, error: error };
-        }
-      });
-  }
-
-  protected moveToAnotherFolder(): void {
-    if (!this.tournament) {
-      return;
-    }
-
-    const tournamentId = this.tournament.id;
-
-    const ref = this.modalService.open(MoveTournamentToFolderComponent, {
-      injector: this.injector,
-      size: 'lg',
-      fullscreen: 'lg',
-      centered: true
-    });
-    const component = ref.componentInstance as MoveTournamentToFolderComponent;
-
-    component.initialize(this.tournament.organizationId, this.tournament.folderId, this.tournament.folderName ?? undefined);
-
-    component.save$
-      .pipe(
-        switchMap((command) => {
-          return this.turnierplanApi.invoke(setTournamentFolder, { id: tournamentId, body: command });
-        }),
-        switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId })),
-        finalize(() => ref.close())
+        switchMap(() => this.turnierplanApiMock.invoke(getTournament, { id: tournamentId }))
       )
       .subscribe({
         next: (tournament) => {
@@ -715,7 +683,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     component.selected$
       .pipe(
         switchMap((venueData) => {
-          return this.turnierplanApi
+          return this.turnierplanApiMock
             .invoke(setTournamentVenue, { id: tournamentId, body: { venueId: venueData?.id } })
             .pipe(map(() => venueData));
         }),
@@ -725,7 +693,8 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
         next: (venueData) => {
           if (this.tournament) {
             this.tournament.venueId = venueData?.id;
-            this.tournament.venueName = venueData?.name;
+            // TODO: Integrate once venue is added to tournament
+            // this.tournament.venueName = venueData?.name;
           }
         },
         error: (error) => {
@@ -741,7 +710,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
 
     this.isUpdatingVisibility = true;
 
-    this.turnierplanApi.invoke(setTournamentVisibility, { id: this.tournament.id, body: { visibility: visibility } }).subscribe({
+    this.turnierplanApiMock.invoke(setTournamentVisibility, { id: this.tournament.id, body: { visibility: visibility } }).subscribe({
       next: () => {
         if (this.tournament) {
           this.tournament.visibility = visibility;
@@ -773,9 +742,9 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       bannerImage: SetTournamentImageEndpointRequestTarget.BannerImage
     }[whichImage];
 
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(setTournamentImage, { id: tournamentId, body: { imageId: imageId, target: mappedTarget } })
-      .pipe(switchMap(() => this.turnierplanApi.invoke(getTournamentImages, { id: tournamentId })))
+      .pipe(switchMap(() => this.turnierplanApiMock.invoke(getTournamentImages, { id: tournamentId })))
       .subscribe({
         next: (result) => {
           this.images = result;
@@ -794,7 +763,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
 
     this.isUpdatingName = true;
 
-    this.turnierplanApi.invoke(setTournamentName, { id: this.tournament.id, body: { name: name } }).subscribe({
+    this.turnierplanApiMock.invoke(setTournamentName, { id: this.tournament.id, body: { name: name } }).subscribe({
       next: () => {
         if (this.tournament) {
           this.tournament.name = name;
@@ -830,9 +799,9 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
       .pipe(
         tap(() => (this.loadingState = { isLoading: true })),
         switchMap((request: CreateRankingOverwriteEndpointRequest) =>
-          this.turnierplanApi.invoke(createRankingOverwrite, { id: tournamentId, body: request })
+          this.turnierplanApiMock.invoke(createRankingOverwrite, { id: tournamentId, body: request })
         ),
-        switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId }))
+        switchMap(() => this.turnierplanApiMock.invoke(getTournament, { id: tournamentId }))
       )
       .subscribe({
         next: (tournament): void => {
@@ -858,11 +827,11 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
 
     const tournamentId = this.tournament.id;
 
-    this.turnierplanApi
+    this.turnierplanApiMock
       .invoke(deleteRankingOverwrite, { tournamentId: tournamentId, rankingOverwriteId: id })
       .pipe(
         tap(() => (this.loadingState = { isLoading: true })),
-        switchMap(() => this.turnierplanApi.invoke(getTournament, { id: tournamentId }))
+        switchMap(() => this.turnierplanApiMock.invoke(getTournament, { id: tournamentId }))
       )
       .subscribe({
         next: (tournament): void => {
@@ -885,7 +854,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     if (!this.tournament) {
       return of({});
     }
-    return this.turnierplanApi.invoke(getDocuments, { tournamentId: this.tournament.id }).pipe(
+    return this.turnierplanApiMock.invoke(getDocuments, { tournamentId: this.tournament.id }).pipe(
       tap((result) => {
         this.documents = result;
         this.sortDocuments();
@@ -906,7 +875,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     });
   }
 
-  private setTournament(tournament: TournamentDto | undefined): void {
+  private setTournament(tournament: GetTournamentResponse | undefined): void {
     this.tournament = tournament;
     this.titleService.setTitleFrom(tournament);
     this.processTournament();
@@ -934,7 +903,7 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
     this.totalScoreCount = 0;
     this.processedMatches = this.tournament.matches.map((match): MatchView => {
       let groupName = '';
-      if (match.type === MatchType.GroupMatch) {
+      if (match.type === GetTournamentResponseMatchType.GroupMatch) {
         const matchGroupId = match.groupId;
         const group = this.tournament?.groups.find((group) => group.id === match.groupId);
         groupName = group?.alphabeticalId ?? (matchGroupId ? `${matchGroupId}` : '');
@@ -947,14 +916,14 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
         hideOnMatchPlan: false
       };
 
-      if (match.type === MatchType.GroupMatch) {
+      if (match.type === GetTournamentResponseMatchType.GroupMatch) {
         type.hideOnMatchPlan = !hasProcessedNonGroupMatches;
       } else {
         hasProcessedNonGroupMatches = true;
       }
 
       const includeInAccumulatedScore =
-        (match.state === MatchState.CurrentlyPlaying || match.state === MatchState.Finished) &&
+        (match.state === GetTournamentResponseMatchState.CurrentlyPlaying || match.state === GetTournamentResponseMatchState.Finished) &&
         match.outcomeType !== MatchOutcomeType.SpecialScoring;
 
       if (includeInAccumulatedScore) {
@@ -972,21 +941,26 @@ export class ViewTournamentComponent implements OnInit, OnDestroy {
         teamA: this.tournament?.teams.find((team) => team.id === match.teamA.teamId)?.name ?? '',
         teamB: this.tournament?.teams.find((team) => team.id === match.teamB.teamId)?.name ?? '',
         teamSelectorA:
-          match.type === MatchType.GroupMatch || match.teamA.teamSelector.key.startsWith('T') ? '' : match.teamA.teamSelector.localized,
+          match.type === GetTournamentResponseMatchType.GroupMatch || match.teamA.teamSelector.key.startsWith('T')
+            ? ''
+            : match.teamA.teamSelector.localized,
         teamSelectorB:
-          match.type === MatchType.GroupMatch || match.teamB.teamSelector.key.startsWith('T') ? '' : match.teamB.teamSelector.localized,
+          match.type === GetTournamentResponseMatchType.GroupMatch || match.teamB.teamSelector.key.startsWith('T')
+            ? ''
+            : match.teamB.teamSelector.localized,
         teamSelectorKeyA: match.teamA.teamSelector.key,
         teamSelectorKeyB: match.teamB.teamSelector.key,
-        isLive: match.state === MatchState.CurrentlyPlaying,
+        isLive: match.state === GetTournamentResponseMatchState.CurrentlyPlaying,
         scoreA: match.teamA?.score ?? undefined,
         scoreB: match.teamB?.score ?? undefined,
-        outcomeType: match.outcomeType ? (match.outcomeType === MatchOutcomeType.Null ? undefined : match.outcomeType) : undefined,
+        outcomeType: match.outcomeType,
         scoreAccumulated: includeInAccumulatedScore ? this.totalScoreCount : undefined,
         showLoadingIndicator: false
       };
     });
 
-    this.canShowTournamentTree = this.processedMatches.filter((match) => match.type.matchType === MatchType.Final).length === 1;
+    this.canShowTournamentTree =
+      this.processedMatches.filter((match) => match.type.matchType === GetTournamentResponseMatchType.Final).length === 1;
 
     this.processedGroups = this.tournament.groups.map((group): GroupView => {
       const mappedTeams: GroupTeamView[] = group.participants.map((assignment): GroupTeamView => {
