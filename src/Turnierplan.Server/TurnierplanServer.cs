@@ -11,6 +11,7 @@ using Turnierplan.Server.Infrastructure.Database.Extensions;
 using Turnierplan.Server.Infrastructure.Endpoints;
 using Turnierplan.Server.Infrastructure.Endpoints.Extensions;
 using Turnierplan.Server.Infrastructure.Json;
+using Turnierplan.Server.Infrastructure.Localization.Extensions;
 using Turnierplan.Server.Infrastructure.Middlewares;
 using Turnierplan.Server.Infrastructure.Monitoring.Extensions;
 using Turnierplan.Server.Infrastructure.OpenApi;
@@ -37,7 +38,7 @@ internal sealed class TurnierplanServer
         builder.Services.AddTurnierplanContext(builder.Configuration);
         // builder.Services.AddTurnierplanDocumentRendering<ApplicationUrlProvider>();
         // builder.Services.AddTurnierplanImageStorage<DatabaseImageProvider>(builder.Configuration.GetSection("ImageStorage"));
-        // builder.Services.AddTurnierplanLocalization();
+        builder.Services.AddTurnierplanLocalization();
         builder.Services.AddTurnierplanAuthentication();
         builder.Services.AddTurnierplanAuthorization();
 

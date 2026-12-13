@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace Turnierplan.Server.Infrastructure.Localization;
 
-internal sealed partial class LocalizationProvider : ILocalizationProvider
+internal sealed partial class LocalizationProvider
 {
     private readonly ILogger<LocalizationProvider> _logger;
     private readonly Dictionary<string, ILocalization> _cache = [];

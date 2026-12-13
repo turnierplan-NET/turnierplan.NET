@@ -48,7 +48,7 @@ internal abstract class LocalizationBase : ILocalization
         };
     }
 
-    public string LocalizeTeamSelector(TeamSelectorBase teamSelector, Tournament tournament)
+    public string LocalizeTeamSelector(TeamSelectorBase teamSelector)
     {
         string groupName;
 

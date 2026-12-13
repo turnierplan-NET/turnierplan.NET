@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Turnierplan.Core.TeamSelectors;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.Tournaments;
 using Turnierplan.Server.Infrastructure.Authorization;
 using Turnierplan.Server.Infrastructure.Database;
 using Turnierplan.Server.Infrastructure.Endpoints;
+using Turnierplan.Server.Infrastructure.Localization;
 
 namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
@@ -18,10 +18,17 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
 
     public static async Task<IResult> HandleAsync(
         [FromRoute, Permission(typeof(Tournament), Permission.GenericRead)] PublicId id,
+        [FromQuery] string languageCode,
         TurnierplanContext context,
         ResponseRolesStore responseRolesStore,
+        LocalizationProvider localizationProvider,
         CancellationToken cancellationToken)
     {
+        if (!localizationProvider.TryGetLocalization(languageCode, out var localization))
+        {
+            return Results.BadRequest("Unknown language code specified.");
+        }
+
         var tournament = await context.Tournaments
             .Where(x => x.PublicId == id)
             .Include(t => t.Project).ThenInclude(p => p.Organization)
@@ -45,10 +52,10 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
         //     .Select(x => x.ApplicationTeam.Application.TournamentPlanner)
         //     .Distinct();
 
-        return Results.Ok(MapToResponseModel(tournament));
+        return Results.Ok(MapToResponseModel(tournament, localization));
     }
 
-    private static GetTournamentResponse MapToResponseModel(Tournament tournament)
+    private static GetTournamentResponse MapToResponseModel(Tournament tournament, ILocalization localization)
     {
         var teamIdLookup = tournament.Teams.ToDictionary(team => team.CoreTeam, team => team.Id);
 
@@ -96,7 +103,7 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                 {
                     Id = group.Id,
                     AlphabeticalId = group.AlphabeticalId,
-                    DisplayName = context.Localization.LocalizeGroupName(group),
+                    DisplayName = localization.LocalizeGroupName(group.CoreGroup),
                     HasCustomDisplayName = group.DisplayName is not null,
                     Participants = group.Participants.Select(participant =>
                     {
@@ -129,7 +136,7 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     Court = match.Court,
                     Kickoff = match.Kickoff,
                     Type = DetermineMatchType(match),
-                    FormattedType = context.Localization.LocalizeMatchDisplayName(match),
+                    FormattedType = localization.LocalizeMatchDisplayName(match.CoreMatch),
                     GroupId = match.Group?.Id,
                     FinalsRound = match.FinalsRound,
                     PlayoffPosition = match.PlayoffPosition,
@@ -138,7 +145,7 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                         TeamSelector = new GetTournamentResponseTeamSelector
                         {
                             Key = match.TeamSelectorA,
-                            Localized = context.Localization.LocalizeTeamSelector(match.TeamSelectorA, tournament)
+                            Localized = localization.LocalizeTeamSelector(match.CoreMatch.TeamSelectorA)
                         },
                         TeamId = match.CoreMatch.TeamA is null ? null : teamIdLookup[match.CoreMatch.TeamA],
                         Score = match.ScoreA
@@ -148,7 +155,7 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                         TeamSelector = new GetTournamentResponseTeamSelector
                         {
                             Key = match.TeamSelectorB,
-                            Localized = context.Localization.LocalizeTeamSelector(match.TeamSelectorB, tournament)
+                            Localized = localization.LocalizeTeamSelector(match.CoreMatch.TeamSelectorB)
                         },
                         TeamId = match.CoreMatch.TeamB is null ? null : teamIdLookup[match.CoreMatch.TeamB],
                         Score = match.ScoreB

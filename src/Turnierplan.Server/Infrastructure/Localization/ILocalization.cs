@@ -19,5 +19,5 @@ internal interface ILocalization
 
     string LocalizeMatchDisplayName(Match match);
 
-    string LocalizeTeamSelector(TeamSelectorBase teamSelector, Tournament tournament);
+    string LocalizeTeamSelector(TeamSelectorBase teamSelector);
 }

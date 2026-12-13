@@ -4,6 +4,6 @@ public static class ServiceCollectionExtensions
 {
     public static void AddTurnierplanLocalization(this IServiceCollection services)
     {
-        services.AddSingleton<ILocalizationProvider, LocalizationProvider>();
+        services.AddSingleton<LocalizationProvider>();
     }
 }
