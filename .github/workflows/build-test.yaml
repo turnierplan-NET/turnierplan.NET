@@ -18,12 +18,9 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '11.x'
-      - name: 'Restore .NET solution'
-        run: 'dotnet restore'
+      - run: 'dotnet restore'
         working-directory: './src'
-      - name: 'Build .NET solution'
-        run: 'dotnet build --no-restore -c Release'
+      - run: 'dotnet build --no-restore -c Release'
         working-directory: './src'
-      - name: 'Test .NET solution'
-        run: 'dotnet test --no-build -c Release'
+      - run: 'dotnet test --no-build -c Release'
         working-directory: './src'
