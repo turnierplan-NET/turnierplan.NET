@@ -83,6 +83,11 @@ internal sealed partial class Tournament : EntityBase<long>, IEntityWithPublicId
             {
                 match.CoreMatch = CoreTournament.AddMatch(match.Index, teamSelectorA, teamSelectorB, match.Group.CoreGroup);
             }
+
+            if (match is { IsCurrentlyPlaying: not null, ScoreA: not null, ScoreB: not null, OutcomeType: not null })
+            {
+                match.CoreMatch.SetOutcome(match.IsCurrentlyPlaying.Value, match.ScoreA.Value, match.ScoreB.Value, match.OutcomeType.Value);
+            }
         }
 
         foreach (var rankingOverwrite in RankingOverwrites)
