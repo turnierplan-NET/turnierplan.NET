@@ -22,6 +22,7 @@
   <Project Path="Turnierplan.Core.Test.Regression/Turnierplan.Core.Test.Regression.csproj" />
   <Project Path="Turnierplan.Core.Test.Unit/Turnierplan.Core.Test.Unit.csproj" />
   <Project Path="Turnierplan.Core/Turnierplan.Core.csproj" />
+  <Project Path="Turnierplan.Server.Test.Architecture/Turnierplan.Server.Test.Architecture.csproj" />
   <Project Path="Turnierplan.Server.Test.Unit/Turnierplan.Server.Test.Unit.csproj" />
   <Project Path="Turnierplan.Server/Turnierplan.Server.csproj" />
 </Solution>

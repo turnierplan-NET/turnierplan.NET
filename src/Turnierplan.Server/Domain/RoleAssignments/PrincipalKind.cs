@@ -1,6 +1,6 @@
 namespace Turnierplan.Server.Domain.RoleAssignments;
 
-public enum PrincipalKind
+internal enum PrincipalKind
 {
     // Note: Don't change enum values (DB serialization)
 

@@ -1,6 +1,6 @@
 namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
-public enum GetTournamentResponseMatchType
+internal enum GetTournamentResponseMatchType
 {
     GroupMatch,
     NonFinalKnockout,

@@ -1,6 +1,6 @@
 namespace Turnierplan.Server.Domain.Tournaments;
 
-public enum Visibility
+internal enum Visibility
 {
     // Note: Don't change enum values (DB serialization)
 
