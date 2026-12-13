@@ -16,4 +16,8 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageReference Include="OpenTelemetry.Api" Version="1.19.1" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!--    <ProjectReference Include="../Turnierplan.Core/Turnierplan.Core.csproj" />-->
+  </ItemGroup>
 </Project>
