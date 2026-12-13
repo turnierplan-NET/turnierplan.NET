@@ -1,8 +1,8 @@
-using Turnierplan.Core.Tournament;
+using Turnierplan.Core;
 
-namespace Turnierplan.App.Models;
+namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
-public sealed record RankingDto
+internal sealed record GetTournamentResponseRanking
 {
     public required int PlacementRank { get; init; }
 

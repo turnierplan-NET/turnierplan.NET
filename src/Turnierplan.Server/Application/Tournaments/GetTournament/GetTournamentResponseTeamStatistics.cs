@@ -1,6 +1,6 @@
-namespace Turnierplan.App.Models;
+namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
-public sealed record TeamStatisticsDto
+internal sealed record GetTournamentResponseTeamStatistics
 {
     public required int ScoreFor { get; init; }
 

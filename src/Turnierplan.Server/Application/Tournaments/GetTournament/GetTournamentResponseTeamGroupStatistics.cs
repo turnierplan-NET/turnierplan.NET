@@ -1,6 +1,6 @@
-namespace Turnierplan.App.Models;
+namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
-public sealed record TeamGroupStatisticsDto
+internal sealed record GetTournamentResponseTeamGroupStatistics
 {
     public required int Position { get; init; }
 

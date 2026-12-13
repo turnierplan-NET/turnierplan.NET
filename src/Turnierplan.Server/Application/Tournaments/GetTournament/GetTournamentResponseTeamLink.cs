@@ -1,8 +1,8 @@
-using Turnierplan.Core.PublicId;
+using Turnierplan.Server.Domain;
 
-namespace Turnierplan.App.Models;
+namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
-public sealed record TeamLinkDto
+internal sealed record GetTournamentResponseTeamLink
 {
     public required PublicId TournamentPlannerId { get; init; }
 
