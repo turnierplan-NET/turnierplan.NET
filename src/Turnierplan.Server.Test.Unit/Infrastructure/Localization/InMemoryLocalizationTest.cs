@@ -1,8 +1,9 @@
 ﻿using System.Globalization;
 using FluentAssertions;
+using Turnierplan.Server.Infrastructure.Localization;
 using Xunit;
 
-namespace Turnierplan.Localization.Test.Unit.Localization;
+namespace Turnierplan.Server.Test.Unit.Infrastructure.Localization;
 
 public sealed class InMemoryLocalizationTest
 {

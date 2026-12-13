@@ -2,9 +2,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Microsoft.Extensions.Logging;
 
-namespace Turnierplan.Localization;
+namespace Turnierplan.Server.Infrastructure.Localization;
 
 internal sealed partial class LocalizationProvider : ILocalizationProvider
 {
@@ -23,8 +22,7 @@ internal sealed partial class LocalizationProvider : ILocalizationProvider
         return _cache.TryGetValue(languageCode, out localization);
     }
 
-    /// <remarks>This is <c>internal</c> because this is only used in tests.</remarks>
-    internal IEnumerable<string> GetAvailableLanguages() => _cache.Keys;
+    public IEnumerable<string> GetAvailableLanguages() => _cache.Keys;
 
     private void LoadLanguages()
     {
@@ -113,6 +111,6 @@ internal sealed partial class LocalizationProvider : ILocalizationProvider
     [GeneratedRegex("^[A-Za-z_0-9-]+$")]
     private static partial Regex PathSegmentRegex();
 
-    [GeneratedRegex(@"^Turnierplan\.Localization\.Resources\.i18n\.(?<languageCode>[a-z]{2})\.json$")]
+    [GeneratedRegex(@"^Turnierplan\.Infrastructure\.Localization\.Resources\.(?<languageCode>[a-z]{2})\.json$")]
     private static partial Regex LanguageResourceNameRegex();
 }

@@ -1,6 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
-
-namespace Turnierplan.Localization.Extensions;
+namespace Turnierplan.Server.Infrastructure.Localization.Extensions;
 
 public static class ServiceCollectionExtensions
 {

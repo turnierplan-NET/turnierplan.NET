@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Turnierplan.Localization;
+namespace Turnierplan.Server.Infrastructure.Localization;
 
 internal sealed class InMemoryLocalization : LocalizationBase
 {
@@ -12,8 +12,7 @@ internal sealed class InMemoryLocalization : LocalizationBase
         Culture = culture;
     }
 
-    // internal for testing
-    internal CultureInfo Culture { get; }
+    public CultureInfo Culture { get; }
 
     public override string Get(string key)
     {

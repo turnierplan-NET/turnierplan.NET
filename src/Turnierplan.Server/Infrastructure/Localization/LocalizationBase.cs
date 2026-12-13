@@ -1,9 +1,10 @@
-using Turnierplan.Core.Tournament;
-using Turnierplan.Core.Tournament.TeamSelectors;
+using Turnierplan.Core;
+using Turnierplan.Core.Configuration;
+using Turnierplan.Core.TeamSelectors;
 
-namespace Turnierplan.Localization;
+namespace Turnierplan.Server.Infrastructure.Localization;
 
-public abstract class LocalizationBase : ILocalization
+internal abstract class LocalizationBase : ILocalization
 {
     public abstract string Get(string key);
 
@@ -49,16 +50,15 @@ public abstract class LocalizationBase : ILocalization
 
     public string LocalizeTeamSelector(TeamSelectorBase teamSelector, Tournament tournament)
     {
-        Group? group;
         string groupName;
 
         switch (teamSelector)
         {
-            case GroupDefinitionSelector groupDefinitionSelector:
-                group = tournament.Groups.FirstOrDefault(x => x.Id == groupDefinitionSelector.TargetGroupId);
-                groupName = group is null ? $"{groupDefinitionSelector.TargetGroupId}" : LocalizeGroupName(group);
+            case GroupDefinitionTeamSelector groupDefinitionSelector:
+                groupName = LocalizeGroupName(groupDefinitionSelector.TargetGroup);
                 return Get("Documents.Common.TeamSelectors.GroupDefinition", groupDefinitionSelector.TargetTeamIndex + 1, groupName);
-            case GroupResultsNthRankedSelector groupResultsNthRankedSelector:
+            case GroupResultsNthRankedTeamSelector groupResultsNthRankedSelector:
+                // TODO: Display source groups if != all groups
                 var ordinal = groupResultsNthRankedSelector.OrdinalNumber + 1;
                 var ranking = groupResultsNthRankedSelector.PlacementRank;
                 var ordinalText = ordinal <= 4
@@ -68,17 +68,15 @@ public abstract class LocalizationBase : ILocalization
                     ? Get($"Documents.Common.TeamSelectors.NthRanked.Rankings.{ranking}")
                     : Get("Documents.Common.TeamSelectors.NthRanked.Rankings.X", ranking);
                 return Get("Documents.Common.TeamSelectors.NthRanked.Combined", ordinalText, rankingText);
-            case GroupResultsSelector groupResultsSelector:
-                group = tournament.Groups.FirstOrDefault(x => x.Id == groupResultsSelector.TargetGroupId);
-                groupName = group is null ? $"{groupResultsSelector.TargetGroupId}" : LocalizeGroupName(group);
+            case GroupResultsTeamSelector groupResultsSelector:
+                groupName = LocalizeGroupName(groupResultsSelector.TargetGroup);
                 return Get("Documents.Common.TeamSelectors.GroupResults", groupResultsSelector.TargetGroupPosition, groupName);
-            case MatchSelector { SelectionMode: MatchSelector.Mode.Winner } winnerMatchSelector:
-                return Get("Documents.Common.TeamSelectors.MatchWinner", winnerMatchSelector.TargetMatchIndex);
-            case MatchSelector { SelectionMode: MatchSelector.Mode.Loser } loserMatchSelector:
-                return Get("Documents.Common.TeamSelectors.MatchLoser", loserMatchSelector.TargetMatchIndex);
+            case MatchTeamSelector { SelectionMode: MatchTeamSelector.Mode.Winner } winnerMatchSelector:
+                return Get("Documents.Common.TeamSelectors.MatchWinner", winnerMatchSelector.TargetMatch.Index);
+            case MatchTeamSelector { SelectionMode: MatchTeamSelector.Mode.Loser } loserMatchSelector:
+                return Get("Documents.Common.TeamSelectors.MatchLoser", loserMatchSelector.TargetMatch.Index);
             case StaticTeamSelector staticTeamSelector:
-                var team = tournament.Teams.FirstOrDefault(x => x.Id == staticTeamSelector.TargetTeamId);
-                return team?.Name ?? $"{staticTeamSelector.TargetTeamId}";
+                return staticTeamSelector.TargetTeam.Name;
             default:
                 throw new NotSupportedException($"Team selector of type '{teamSelector.GetType().Name}' cannot be converted to translated string.");
         }

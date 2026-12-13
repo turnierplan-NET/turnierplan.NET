@@ -1,9 +1,9 @@
-using Turnierplan.Core.Tournament;
-using Turnierplan.Core.Tournament.TeamSelectors;
+using Turnierplan.Core;
+using Turnierplan.Core.TeamSelectors;
 
-namespace Turnierplan.Localization;
+namespace Turnierplan.Server.Infrastructure.Localization;
 
-public interface ILocalization
+internal interface ILocalization
 {
     string Get(string key);
 

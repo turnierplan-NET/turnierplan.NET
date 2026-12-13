@@ -1,9 +1,10 @@
 ﻿using System.Globalization;
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
+using Turnierplan.Server.Infrastructure.Localization;
 using Xunit;
 
-namespace Turnierplan.Localization.Test.Unit.Localization;
+namespace Turnierplan.Server.Test.Unit.Infrastructure.Localization;
 
 public sealed class LocalizationProviderTest
 {

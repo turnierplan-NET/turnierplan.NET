@@ -1,8 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace Turnierplan.Localization;
+namespace Turnierplan.Server.Infrastructure.Localization;
 
-public interface ILocalizationProvider
+internal interface ILocalizationProvider
 {
     bool TryGetLocalization(string languageCode, [NotNullWhen(true)] out ILocalization? localization);
 }
