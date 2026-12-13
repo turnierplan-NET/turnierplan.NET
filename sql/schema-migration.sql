@@ -377,10 +377,11 @@ select "Tournaments"."PublicId",
        "Tournaments"."CreatedAt",
        "Tournaments"."Name",
        "Tournaments"."Visibility",
-       default_project.default_project_id
+       (select default_project.default_project_id id
+        from turnierplan_temporary.default_project
+        where default_project.organization_id =
+              turnierplan_temporary.get_mapped_entity_id('organization', "Tournaments"."OrganizationId"))
 from turnierplan."Tournaments"
-         inner join turnierplan."Organizations" on "Tournaments"."OrganizationId" = "Organizations"."Id"
-         inner join turnierplan_temporary.default_project on default_project.organization_id = "Organizations"."Id"
 where "FolderId" is null;
 
 -- Migrate existing tournaments with a folder into the corresponding project
@@ -513,6 +514,35 @@ set team_selector_b = concat('G',
 where team_selector_b like 'G%';
 
 -- Team selectors 'N' reference one or multiple groups by id
+
+update turnierplan_v2.match
+set team_selector_a = concat('N',
+                             (select string_agg(id::text, ',')
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = any
+                                    (string_to_array(
+                                            (regexp_match(team_selector_a, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[1],
+                                            ',')::int[])),
+                             '/',
+                             (regexp_match(team_selector_a, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[2],
+                             '/',
+                             (regexp_match(team_selector_a, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[3])
+where team_selector_a like 'N%';
+
+update turnierplan_v2.match
+set team_selector_b = concat('N',
+                             (select string_agg(id::text, ',')
+                              from turnierplan_v2.group
+                              where tournament_id = match.tournament_id
+                                and legacy_id = any (string_to_array(
+                                      (regexp_match(team_selector_b, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[1],
+                                      ',')::int[])),
+                             '/',
+                             (regexp_match(team_selector_b, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[2],
+                             '/',
+                             (regexp_match(team_selector_b, '^N(\d+(?:,\d+)*)/(\d+)/(\d+)$'))[3])
+where team_selector_b like 'N%';
 
 -- Team selectors 'R' reference a group by id
 
