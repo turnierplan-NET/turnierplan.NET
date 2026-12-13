@@ -213,6 +213,7 @@
                 </div>
                 <hr class="m-0" />
                 <div class="card-body">
+                  <!-- TODO: Restore once tournament.presentationConfiguration is available
                   <tp-presentation-config-widget
                     [tournamentId]="tournament.id"
                     [organizationId]="tournament.organizationId"
@@ -220,6 +221,7 @@
                     [config]="tournament.presentationConfiguration"
                     [canSaveChanges]="(authorizationService.isActionAllowed$(tournament.id, Actions.GenericWrite) | async) ?? false"
                     (errorOccured)="loadingState = { isLoading: false, error: $event }" />
+                     -->
                 </div>
               }
             }
@@ -270,6 +272,8 @@
                   [icon]="'gear'"
                   (buttonClick)="editVenueAssignment()" />
               </div>
+              <!--
+              TODO: Restore once computation configuration is implemented
               <hr class="m-0" />
               <div class="card-body">
                 <div class="fw-bold mb-3" translate="Portal.ViewTournament.Settings.EditComputationConfig.Title"></div>
@@ -310,6 +314,7 @@
                   [icon]="'gear'"
                   (buttonClick)="editComputationConfiguration()" />
               </div>
+              -->
               <hr class="m-0" />
               <div class="card-body">
                 <div class="fw-bold mb-3" translate="Portal.ViewTournament.Settings.EditImages.Title"></div>
@@ -359,23 +364,6 @@
                     }
                   }
                 }
-              </div>
-              <hr class="m-0" />
-              <div class="card-body">
-                <div class="fw-bold mb-3" translate="Portal.ViewTournament.Settings.MoveToAnotherFolder.Title"></div>
-                @if (tournament.folderId) {
-                  <div class="mb-3">
-                    <span class="me-2" translate="Portal.ViewTournament.Settings.MoveToAnotherFolder.CurrentFolderName"></span>
-                    <strong>{{ tournament.folderName }}</strong>
-                  </div>
-                } @else {
-                  <div class="mb-3" translate="Portal.ViewTournament.Settings.MoveToAnotherFolder.CurrentlyNoFolder"></div>
-                }
-                <tp-action-button
-                  [type]="'outline-secondary'"
-                  [title]="'Portal.ViewTournament.Settings.MoveToAnotherFolder.Button'"
-                  [icon]="'box-arrow-right'"
-                  (buttonClick)="moveToAnotherFolder()" />
               </div>
               <hr class="m-0" />
               <div class="card-body">

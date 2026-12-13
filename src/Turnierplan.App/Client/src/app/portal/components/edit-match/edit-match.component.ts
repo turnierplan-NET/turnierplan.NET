@@ -12,10 +12,10 @@ import { ActionButtonComponent } from '../action-button/action-button.component'
 import { LiveIndicatorComponent } from '../live-indicator/live-indicator.component';
 import { TranslateDatePipe } from '../../pipes/translate-date.pipe';
 import { SetMatchOutcomeEndpointRequest } from '../../../api-temporary';
-import { MatchType } from '../../../api-temporary';
 import { MatchState } from '../../../api-temporary';
 import { E2eDirective } from '../../../core/directives/e2e.directive';
 import { MatchOutcomeType } from '../../../api-temporary';
+import { GetTournamentResponseMatchType } from '../../../api/models/get-tournament-response-match-type';
 
 @Component({
   templateUrl: './edit-match.component.html',
@@ -73,7 +73,7 @@ export class EditMatchComponent implements OnDestroy, AfterViewInit {
   public initialize(match: MatchView, groups: GroupView[] = []): void {
     this.match = match;
     this.groups = groups;
-    this.isDrawAllowed = match.type.matchType === MatchType.GroupMatch;
+    this.isDrawAllowed = match.type.matchType === GetTournamentResponseMatchType.GroupMatch;
     this.displayOverwriteNotice =
       !match.isLive && (match.scoreA !== undefined || match.scoreB !== undefined || match.outcomeType !== undefined);
     this.scoreTeamA = match.scoreA ?? 0;
