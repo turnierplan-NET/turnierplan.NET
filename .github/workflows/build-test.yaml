@@ -1,0 +1,28 @@
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+      - release/*
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build-and-test:
+    name: 'Build and test backend'
+    runs-on: ubuntu-24.04
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: 'Setup .NET SDK 11.x'
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.x'
+      - name: 'Restore .NET solution'
+        run: 'dotnet restore'
+        working-directory: './src'
+      # TODO: Separate build/test and run for the entire solution
+      - name: 'Test .NET solution'
+        run: 'dotnet test --no-restore -c Release **/Turnierplan.Server.Test.Architecture.csproj  **/Turnierplan.Server.Test.Unit.csproj **/Turnierplan.Core.Test.Unit.csproj **/Turnierplan.Core.Test.Regression.csproj'
+        working-directory: './src'
