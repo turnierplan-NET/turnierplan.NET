@@ -130,9 +130,9 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     };
                 }).OrderBy(x => x.AlphabeticalId)
             ],
-            Matches = tournament.Matches.Select(match =>
-            {
-                return new GetTournamentResponseMatch
+            Matches =
+            [
+                ..tournament.Matches.Select(match => new GetTournamentResponseMatch
                 {
                     Id = match.Id,
                     Index = match.Index,
@@ -165,28 +165,28 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     },
                     State = DetermineMatchState(match),
                     OutcomeType = match.OutcomeType
-                };
-            }).OrderBy(x => x.Index).ToArray(),
-            RankingOverwrites = tournament.RankingOverwrites.Select(rankingOverwrite =>
-            {
-                return new GetTournamentResponseRankingOverwrite
+                }).OrderBy(x => x.Index)
+            ],
+            RankingOverwrites =
+            [
+                ..tournament.RankingOverwrites.Select(rankingOverwrite => new GetTournamentResponseRankingOverwrite
                 {
                     Id = rankingOverwrite.Id,
                     PlacementRank = rankingOverwrite.PlacementRank,
                     HideRanking = rankingOverwrite.HideRanking,
                     AssignTeamId = rankingOverwrite.AssignTeam?.Id
-                };
-            }).ToArray(),
-            Rankings = tournament.CoreTournament.Ranking.Select(rankingPosition =>
-            {
-                return new GetTournamentResponseRanking
+                }).OrderBy(x => x.PlacementRank)
+            ],
+            Rankings =
+            [
+                ..tournament.CoreTournament.Ranking.Select(rankingPosition => new GetTournamentResponseRanking
                 {
                     PlacementRank = rankingPosition.Position,
                     Reason = rankingPosition.Reason,
                     IsDefined = rankingPosition.IsDefined,
                     TeamId = rankingPosition.Team is null ? null : teamIdLookup[rankingPosition.Team]
-                };
-            }).ToArray(),
+                }).OrderBy(x => x.PlacementRank)
+            ],
             // MatchPlanConfiguration = new GetTournamentResponseMatchPlanConfiguration
             // {
             //     FirstMatchKickoff = source.MatchPlanConfiguration?.ScheduleConfig?.FirstMatchKickoff,
