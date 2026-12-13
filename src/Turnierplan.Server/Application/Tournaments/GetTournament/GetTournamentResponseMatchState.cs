@@ -1,6 +1,6 @@
 namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
-public enum GetTournamentResponseMatchState
+internal enum GetTournamentResponseMatchState
 {
     NotStarted,
     CurrentlyPlaying,

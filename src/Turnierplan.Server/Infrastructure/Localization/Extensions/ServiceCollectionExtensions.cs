@@ -1,6 +1,6 @@
 namespace Turnierplan.Server.Infrastructure.Localization.Extensions;
 
-public static class ServiceCollectionExtensions
+internal static class ServiceCollectionExtensions
 {
     public static void AddTurnierplanLocalization(this IServiceCollection services)
     {

@@ -2,7 +2,7 @@ namespace Turnierplan.Server.Domain.RoleAssignments;
 
 // TODO: Add attributes to define for which entities the corresponding roles are valid -> Then, we can filter in the frontend when assigning roles
 
-public enum Role
+internal enum Role
 {
     // Note: Don't change enum values (DB serialization)
 
