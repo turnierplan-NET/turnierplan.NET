@@ -26,12 +26,12 @@ internal sealed class Group : EntityBase<long>
 
     public Core.Group CoreGroup
     {
-        get => field ?? throw new InvalidOperationException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreGroup)}'.");
+        get => field ?? throw new TurnierplanDomainException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreGroup)}'.");
         set
         {
             if (field is not null)
             {
-                throw new InvalidOperationException($"The '{nameof(CoreGroup)}' can only be set once.");
+                throw new TurnierplanDomainException($"The '{nameof(CoreGroup)}' can only be set once.");
             }
 
             field = value;

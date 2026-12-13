@@ -28,12 +28,12 @@ internal sealed class Team : EntityBase<long>
 
     public Core.Team CoreTeam
     {
-        get => field ?? throw new InvalidOperationException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreTeam)}'.");
+        get => field ?? throw new TurnierplanDomainException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreTeam)}'.");
         set
         {
             if (field is not null)
             {
-                throw new InvalidOperationException($"The '{nameof(CoreTeam)}' can only be set once.");
+                throw new TurnierplanDomainException($"The '{nameof(CoreTeam)}' can only be set once.");
             }
 
             field = value;

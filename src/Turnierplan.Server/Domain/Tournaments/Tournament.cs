@@ -46,7 +46,7 @@ internal sealed class Tournament : EntityBase<long>, IEntityWithPublicId
 
     public Core.Tournament CoreTournament
     {
-        get => field ?? throw new InvalidOperationException($"Call '{nameof(InitializeCore)}()' first before accessing '{nameof(CoreTournament)}'.");
+        get => field ?? throw new TurnierplanDomainException($"Call '{nameof(InitializeCore)}()' first before accessing '{nameof(CoreTournament)}'.");
         private set;
     }
 

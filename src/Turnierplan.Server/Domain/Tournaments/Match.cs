@@ -71,12 +71,12 @@ internal sealed class Match : EntityBase<long>
 
     public Core.Match CoreMatch
     {
-        get => field ?? throw new InvalidOperationException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreMatch)}'.");
+        get => field ?? throw new TurnierplanDomainException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreMatch)}'.");
         set
         {
             if (field is not null)
             {
-                throw new InvalidOperationException($"The '{nameof(CoreMatch)}' can only be set once.");
+                throw new TurnierplanDomainException($"The '{nameof(CoreMatch)}' can only be set once.");
             }
 
             field = value;
