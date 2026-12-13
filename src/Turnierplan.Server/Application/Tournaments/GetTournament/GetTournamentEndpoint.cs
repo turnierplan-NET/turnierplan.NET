@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Turnierplan.Core.TeamSelectors;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.Tournaments;
 using Turnierplan.Server.Infrastructure.Authorization;
@@ -49,6 +50,8 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
 
     private static GetTournamentResponse MapToResponseModel(Tournament tournament)
     {
+        var teamIdLookup = tournament.Teams.ToDictionary(team => team.CoreTeam, team => team.Id);
+
         return new GetTournamentResponse
         {
             Id = tournament.PublicId,
@@ -70,20 +73,21 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     EntryFeePaidAt = team.EntryFeePaidAt,
                     Statistics = new GetTournamentResponseTeamStatistics
                     {
-                        ScoreFor = team.Statistics.ScoreFor,
-                        ScoreAgainst = team.Statistics.ScoreAgainst,
-                        MatchesPlayed = team.Statistics.MatchesPlayed,
-                        MatchesWon = team.Statistics.MatchesWon,
-                        MatchesDrawn = team.Statistics.MatchesDrawn,
-                        MatchesLost = team.Statistics.MatchesLost
+                        ScoreFor = team.CoreTeam.Statistics.ScoreFor,
+                        ScoreAgainst = team.CoreTeam.Statistics.ScoreAgainst,
+                        MatchesPlayed = team.CoreTeam.Statistics.MatchesPlayed,
+                        MatchesWon = team.CoreTeam.Statistics.MatchesWon,
+                        MatchesDrawn = team.CoreTeam.Statistics.MatchesDrawn,
+                        MatchesLost = team.CoreTeam.Statistics.MatchesLost
                     },
-                    Link = team.TeamLink is null ? null : new GetTournamentResponseTeamLink
-                    {
-                        TournamentPlannerId = team.TeamLink.ApplicationTeam.Application.TournamentPlanner.PublicId,
-                        TournamentPlannerName = team.TeamLink.ApplicationTeam.Application.TournamentPlanner.Name,
-                        TournamentClassName = team.TeamLink.ApplicationTeam.Class.Name,
-                        ApplicationTeamId = team.TeamLink.ApplicationTeam.Id
-                    }
+                    Link = null // TODO: Implement once team link is added
+                    // Link = team.TeamLink is null ? null : new GetTournamentResponseTeamLink
+                    // {
+                    //     TournamentPlannerId = team.TeamLink.ApplicationTeam.Application.TournamentPlanner.PublicId,
+                    //     TournamentPlannerName = team.TeamLink.ApplicationTeam.Application.TournamentPlanner.Name,
+                    //     TournamentClassName = team.TeamLink.ApplicationTeam.Class.Name,
+                    //     ApplicationTeamId = team.TeamLink.ApplicationTeam.Id
+                    // }
                 };
             }).OrderBy(x => x.Name).ToArray(),
             Groups = tournament.Groups.Select(group =>
@@ -102,15 +106,15 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                             Priority = participant.Priority,
                             Statistics = new GetTournamentResponseTeamGroupStatistics
                             {
-                                Position = participant.Statistics.Position,
-                                ScoreFor = participant.Statistics.ScoreFor,
-                                ScoreAgainst = participant.Statistics.ScoreAgainst,
-                                ScoreDifference = participant.Statistics.ScoreDifference,
-                                MatchesPlayed = participant.Statistics.MatchesPlayed,
-                                MatchesWon = participant.Statistics.MatchesWon,
-                                MatchesDrawn = participant.Statistics.MatchesDrawn,
-                                MatchesLost = participant.Statistics.MatchesLost,
-                                Points = participant.Statistics.Points
+                                Position = participant.CoreGroupParticipant.Statistics.Position,
+                                ScoreFor = participant.CoreGroupParticipant.Statistics.ScoreFor,
+                                ScoreAgainst = participant.CoreGroupParticipant.Statistics.ScoreAgainst,
+                                ScoreDifference = participant.CoreGroupParticipant.Statistics.ScoreDifference,
+                                MatchesPlayed = participant.CoreGroupParticipant.Statistics.MatchesPlayed,
+                                MatchesWon = participant.CoreGroupParticipant.Statistics.MatchesWon,
+                                MatchesDrawn = participant.CoreGroupParticipant.Statistics.MatchesDrawn,
+                                MatchesLost = participant.CoreGroupParticipant.Statistics.MatchesLost,
+                                Points = participant.CoreGroupParticipant.Statistics.Points
                             }
                         };
                     }).ToArray()
@@ -133,20 +137,20 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     {
                         TeamSelector = new GetTournamentResponseTeamSelector
                         {
-                            Key = TeamSelectorConverter.ConvertTeamSelectorToString(match.TeamSelectorA),
+                            Key = match.TeamSelectorA,
                             Localized = context.Localization.LocalizeTeamSelector(match.TeamSelectorA, tournament)
                         },
-                        TeamId = match.TeamA?.Id,
+                        TeamId = match.CoreMatch.TeamA is null ? null : teamIdLookup[match.CoreMatch.TeamA],
                         Score = match.ScoreA
                     },
                     TeamB = new GetTournamentResponseMatchTeamInfo
                     {
                         TeamSelector = new GetTournamentResponseTeamSelector
                         {
-                            Key = TeamSelectorConverter.ConvertTeamSelectorToString(match.TeamSelectorB),
+                            Key = match.TeamSelectorB,
                             Localized = context.Localization.LocalizeTeamSelector(match.TeamSelectorB, tournament)
                         },
-                        TeamId = match.TeamB?.Id,
+                        TeamId = match.CoreMatch.TeamB is null ? null : teamIdLookup[match.CoreMatch.TeamB],
                         Score = match.ScoreB
                     },
                     State = DetermineMatchState(match),
@@ -163,14 +167,14 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     AssignTeamId = rankingOverwrite.AssignTeam?.Id
                 };
             }).ToArray(),
-            Rankings = tournament.Ranking.Select(rankingPosition =>
+            Rankings = tournament.CoreTournament.Ranking.Select(rankingPosition =>
             {
                 return new GetTournamentResponseRanking
                 {
                     PlacementRank = rankingPosition.Position,
                     Reason = rankingPosition.Reason,
                     IsDefined = rankingPosition.IsDefined,
-                    TeamId = rankingPosition.Team?.Id
+                    TeamId = rankingPosition.Team is null ? null : teamIdLookup[rankingPosition.Team]
                 };
             }).ToArray(),
             // MatchPlanConfiguration = new GetTournamentResponseMatchPlanConfiguration
@@ -244,7 +248,7 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
 
     private static GetTournamentResponseMatchState DetermineMatchState(Match match)
     {
-        if (match.IsFinished)
+        if (match.CoreMatch.IsFinished)
         {
             return GetTournamentResponseMatchState.Finished;
         }
@@ -252,14 +256,14 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
         return match.IsCurrentlyPlaying == true ? GetTournamentResponseMatchState.CurrentlyPlaying : GetTournamentResponseMatchState.NotStarted;
     }
 
-    private static GetTournamentResponseMatchType DetermineMatchType(Match source)
+    private static GetTournamentResponseMatchType DetermineMatchType(Match match)
     {
-        if (source.IsGroupMatch)
+        if (match.CoreMatch.IsGroupMatch)
         {
             return GetTournamentResponseMatchType.GroupMatch;
         }
 
-        switch (source.PlayoffPosition)
+        switch (match.PlayoffPosition)
         {
             case 1:
                 return GetTournamentResponseMatchType.Final;
@@ -269,11 +273,11 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                 return GetTournamentResponseMatchType.AdditionalPlayoff;
         }
 
-        if (source.FinalsRound is not null)
+        if (match.FinalsRound is not null)
         {
             return GetTournamentResponseMatchType.NonFinalKnockout;
         }
 
-        throw new InvalidOperationException($"Could not determine match type of match with id {source.Id}.");
+        throw new InvalidOperationException($"Could not determine match type of match with id {match.Id}.");
     }
 }

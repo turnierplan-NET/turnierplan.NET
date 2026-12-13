@@ -2,7 +2,7 @@ namespace Turnierplan.Server.Application.Tournaments.GetTournament;
 
 internal sealed record GetTournamentResponseGroupParticipant
 {
-    public required int TeamId { get; init; }
+    public required long TeamId { get; init; }
 
     public required int Priority { get; init; }
 

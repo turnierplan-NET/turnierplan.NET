@@ -10,5 +10,5 @@ internal sealed record GetTournamentResponseRanking
 
     public required bool IsDefined { get; init; }
 
-    public required int? TeamId { get; init; }
+    public required long? TeamId { get; init; }
 }
