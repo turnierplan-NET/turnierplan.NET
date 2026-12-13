@@ -68,8 +68,11 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
             ProjectId = tournament.Project.PublicId,
             OrganizationId = tournament.Project.Organization.PublicId,
             Scope = ScopeIdentifier.Create(tournament),
-            VenueId = null, // TODO: Tournament can have an attached venue
             Name = tournament.Name,
+            ProjectName = tournament.Project.Name,
+            OrganizationName = tournament.Project.Organization.Name,
+            VenueId = null, // TODO: Tournament can have an attached venue
+            VenueName = null, // TODO: Tournament can have an attached venue
             Visibility = tournament.Visibility,
             PublicPageViews = 0, // TODO: Add public page views counter to tournament
             Teams =

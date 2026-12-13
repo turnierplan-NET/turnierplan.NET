@@ -15,7 +15,13 @@ internal sealed class GetTournamentResponse
 
     public required string Name { get; init; }
 
+    public required string ProjectName { get; init; }
+
+    public required string OrganizationName { get; init; }
+
     public required PublicId? VenueId { get; init; }
+
+    public required string? VenueName { get; init; }
 
     public required Visibility Visibility { get; init; }
 

@@ -111,6 +111,6 @@ internal sealed partial class LocalizationProvider
     [GeneratedRegex("^[A-Za-z_0-9-]+$")]
     private static partial Regex PathSegmentRegex();
 
-    [GeneratedRegex(@"^Turnierplan\.Infrastructure\.Localization\.Resources\.(?<languageCode>[a-z]{2})\.json$")]
+    [GeneratedRegex(@"^Turnierplan\.Server\.Infrastructure\.Localization\.Resources\.(?<languageCode>[a-z]{2})\.json$")]
     private static partial Regex LanguageResourceNameRegex();
 }
