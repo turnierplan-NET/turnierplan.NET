@@ -1,7 +1,5 @@
-using FluentAssertions;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.Users;
-using Xunit;
 
 namespace Turnierplan.Server.Test.Unit.Domain.Users;
 
