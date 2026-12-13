@@ -38,6 +38,8 @@ internal sealed class TournamentEntityTypeConfiguration : IEntityTypeConfigurati
 
         builder.Ignore(x => x.IsPublic);
 
+        builder.Ignore(x => x.CoreTournament);
+
         // builder.Property(x => x.PublicPageViews)
         //     .IsRequired();
         //

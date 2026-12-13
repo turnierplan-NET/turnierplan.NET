@@ -19,5 +19,7 @@ internal sealed class GroupEntityTypeConfiguration : IEntityTypeConfiguration<Gr
             .IsRequired();
 
         builder.Property(x => x.DisplayName);
+
+        builder.Ignore(x => x.CoreGroup);
     }
 }

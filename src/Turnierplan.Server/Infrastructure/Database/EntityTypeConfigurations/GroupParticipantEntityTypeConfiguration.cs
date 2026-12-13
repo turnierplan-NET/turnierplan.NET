@@ -21,6 +21,8 @@ internal sealed class GroupParticipantEntityTypeConfiguration : IEntityTypeConfi
         builder.Property(x => x.Priority)
             .IsRequired();
 
+        builder.Ignore(x => x.CoreGroupParticipant);
+
         builder.HasOne(x => x.Group)
             .WithMany(x => x.Participants)
             .OnDelete(DeleteBehavior.Cascade)

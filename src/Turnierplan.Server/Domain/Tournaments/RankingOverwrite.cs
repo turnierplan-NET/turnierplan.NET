@@ -24,4 +24,18 @@ internal sealed class RankingOverwrite : EntityBase<long>
     public bool HideRanking { get; }
 
     public Team? AssignTeam { get; }
+
+    public Core.RankingOverwrite CoreRankingOverwrite
+    {
+        get => field ?? throw new InvalidOperationException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreRankingOverwrite)}'.");
+        set
+        {
+            if (field is not null)
+            {
+                throw new InvalidOperationException($"The '{nameof(CoreRankingOverwrite)}' can only be set once.");
+            }
+
+            field = value;
+        }
+    }
 }

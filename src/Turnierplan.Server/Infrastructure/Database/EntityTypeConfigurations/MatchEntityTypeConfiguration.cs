@@ -41,6 +41,8 @@ internal sealed class MatchEntityTypeConfiguration : IEntityTypeConfiguration<Ma
 
         builder.Property(x => x.OutcomeType);
 
+        builder.Ignore(x => x.CoreMatch);
+
         builder.HasOne(x => x.Group)
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict)

@@ -27,4 +27,18 @@ internal sealed class GroupParticipant : EntityBase<long>
     public int OrderIndex { get; set; }
 
     public int Priority { get; set; }
+
+    public Core.GroupParticipant CoreGroupParticipant
+    {
+        get => field ?? throw new InvalidOperationException($"Call '{nameof(Tournament)}.{nameof(Tournament.InitializeCore)}()' first before accessing '{nameof(CoreGroupParticipant)}'.");
+        set
+        {
+            if (field is not null)
+            {
+                throw new InvalidOperationException($"The '{nameof(CoreGroupParticipant)}' can only be set once.");
+            }
+
+            field = value;
+        }
+    }
 }

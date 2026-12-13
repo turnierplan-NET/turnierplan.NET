@@ -21,6 +21,8 @@ internal sealed class RankingOverwriteEntityTypeConfiguration : IEntityTypeConfi
         builder.Property(x => x.HideRanking)
             .IsRequired();
 
+        builder.Ignore(x => x.CoreRankingOverwrite);
+
         builder.HasOne(x => x.AssignTeam)
             .WithMany()
             .OnDelete(DeleteBehavior.SetNull)

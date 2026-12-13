@@ -22,5 +22,7 @@ internal sealed class TeamEntityTypeConfiguration : IEntityTypeConfiguration<Tea
             .IsRequired();
 
         builder.Property(x => x.EntryFeePaidAt);
+
+        builder.Ignore(x => x.CoreTeam);
     }
 }
