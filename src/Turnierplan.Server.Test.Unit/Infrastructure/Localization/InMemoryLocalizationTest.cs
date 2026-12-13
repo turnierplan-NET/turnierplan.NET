@@ -1,7 +1,5 @@
 ﻿using System.Globalization;
-using FluentAssertions;
 using Turnierplan.Server.Infrastructure.Localization;
-using Xunit;
 
 namespace Turnierplan.Server.Test.Unit.Infrastructure.Localization;
 

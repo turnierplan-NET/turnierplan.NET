@@ -1,6 +1,5 @@
 ﻿using ArchUnitNET.Loader;
 using ArchUnitNET.xUnitV3;
-using Xunit;
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
 
 namespace Turnierplan.Server.Test.Architecture;

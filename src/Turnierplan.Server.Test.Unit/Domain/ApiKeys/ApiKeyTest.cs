@@ -1,8 +1,5 @@
-using FluentAssertions;
-using FluentAssertions.Extensions;
 using Turnierplan.Server.Domain;
 using Turnierplan.Server.Domain.ApiKeys;
-using Xunit;
 
 namespace Turnierplan.Server.Test.Unit.Domain.ApiKeys;
 

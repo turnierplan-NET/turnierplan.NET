@@ -1,4 +1,3 @@
-using FluentAssertions.Extensions;
 using Turnierplan.Core.Configuration;
 
 namespace Turnierplan.Core.Test.Regression.Tests;
