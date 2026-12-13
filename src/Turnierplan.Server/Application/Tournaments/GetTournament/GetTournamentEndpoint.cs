@@ -44,6 +44,9 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
             return Results.NotFound();
         }
 
+        tournament.InitializeCore();
+        tournament.CoreTournament.Compute();
+
         await responseRolesStore.AddRolesToResponseHeaderAsync(tournament, cancellationToken);
 
         // TODO: Add tournament planner roles to response header
