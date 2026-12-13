@@ -25,5 +25,5 @@ jobs:
         working-directory: './src'
       # TODO: Separate build/test and run for the entire solution
       - name: 'Test .NET solution'
-        run: 'dotnet test --no-restore -c Release **/Turnierplan.Server.Test.Architecture.csproj  **/Turnierplan.Server.Test.Unit.csproj **/Turnierplan.Core.Test.Unit.csproj **/Turnierplan.Core.Test.Regression.csproj'
+        run: 'dotnet test --no-restore -c Release --project **/Turnierplan.Server.Test.Architecture.csproj --project **/Turnierplan.Server.Test.Unit.csproj --project **/Turnierplan.Core.Test.Unit.csproj --project **/Turnierplan.Core.Test.Regression.csproj'
         working-directory: './src'
