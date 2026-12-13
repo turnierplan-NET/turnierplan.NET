@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-using Turnierplan.Core.Definitions;
-using Xunit;
+﻿using Turnierplan.Core.Definitions;
 
 namespace Turnierplan.Core.Test.Unit.Definitions;
 

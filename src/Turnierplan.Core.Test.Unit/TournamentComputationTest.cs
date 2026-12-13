@@ -1,7 +1,5 @@
-using FluentAssertions;
 using Turnierplan.Core.Configuration;
 using Turnierplan.Core.TeamSelectors;
-using Xunit;
 
 namespace Turnierplan.Core.Test.Unit;
 

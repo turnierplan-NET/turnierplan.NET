@@ -1,6 +1,4 @@
-using FluentAssertions;
 using Turnierplan.Core.TeamSelectors;
-using Xunit;
 
 namespace Turnierplan.Core.Test.Unit;
 
