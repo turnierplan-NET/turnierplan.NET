@@ -69,9 +69,9 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
             Name = tournament.Name,
             Visibility = tournament.Visibility,
             PublicPageViews = 0, // TODO: Add public page views counter to tournament
-            Teams = tournament.Teams.Select(team =>
-            {
-                return new GetTournamentResponseTeam
+            Teams =
+            [
+                ..tournament.Teams.Select(team => new GetTournamentResponseTeam
                 {
                     Id = team.Id,
                     Name = team.Name,
@@ -95,38 +95,41 @@ internal sealed class GetTournamentEndpoint : EndpointBase<GetTournamentResponse
                     //     TournamentClassName = team.TeamLink.ApplicationTeam.Class.Name,
                     //     ApplicationTeamId = team.TeamLink.ApplicationTeam.Id
                     // }
-                };
-            }).OrderBy(x => x.Name).ToArray(),
-            Groups = tournament.Groups.Select(group =>
-            {
-                return new GetTournamentResponseGroup
+                }).OrderBy(x => x.Name)
+            ],
+            Groups =
+            [
+                ..tournament.Groups.Select(group =>
                 {
-                    Id = group.Id,
-                    AlphabeticalId = group.AlphabeticalId,
-                    DisplayName = localization.LocalizeGroupName(group.CoreGroup),
-                    HasCustomDisplayName = group.DisplayName is not null,
-                    Participants = group.Participants.Select(participant =>
+                    return new GetTournamentResponseGroup
                     {
-                        return new GetTournamentResponseGroupParticipant
-                        {
-                            TeamId = participant.Team.Id,
-                            Priority = participant.Priority,
-                            Statistics = new GetTournamentResponseTeamGroupStatistics
+                        Id = group.Id,
+                        AlphabeticalId = group.AlphabeticalId,
+                        DisplayName = localization.LocalizeGroupName(group.CoreGroup),
+                        HasCustomDisplayName = group.DisplayName is not null,
+                        Participants =
+                        [
+                            .. group.Participants.Select(participant => new GetTournamentResponseGroupParticipant
                             {
-                                Position = participant.CoreGroupParticipant.Statistics.Position,
-                                ScoreFor = participant.CoreGroupParticipant.Statistics.ScoreFor,
-                                ScoreAgainst = participant.CoreGroupParticipant.Statistics.ScoreAgainst,
-                                ScoreDifference = participant.CoreGroupParticipant.Statistics.ScoreDifference,
-                                MatchesPlayed = participant.CoreGroupParticipant.Statistics.MatchesPlayed,
-                                MatchesWon = participant.CoreGroupParticipant.Statistics.MatchesWon,
-                                MatchesDrawn = participant.CoreGroupParticipant.Statistics.MatchesDrawn,
-                                MatchesLost = participant.CoreGroupParticipant.Statistics.MatchesLost,
-                                Points = participant.CoreGroupParticipant.Statistics.Points
-                            }
-                        };
-                    }).ToArray()
-                };
-            }).OrderBy(x => x.AlphabeticalId).ToArray(),
+                                TeamId = participant.Team.Id,
+                                Priority = participant.Priority,
+                                Statistics = new GetTournamentResponseTeamGroupStatistics
+                                {
+                                    Position = participant.CoreGroupParticipant.Statistics.Position,
+                                    ScoreFor = participant.CoreGroupParticipant.Statistics.ScoreFor,
+                                    ScoreAgainst = participant.CoreGroupParticipant.Statistics.ScoreAgainst,
+                                    ScoreDifference = participant.CoreGroupParticipant.Statistics.ScoreDifference,
+                                    MatchesPlayed = participant.CoreGroupParticipant.Statistics.MatchesPlayed,
+                                    MatchesWon = participant.CoreGroupParticipant.Statistics.MatchesWon,
+                                    MatchesDrawn = participant.CoreGroupParticipant.Statistics.MatchesDrawn,
+                                    MatchesLost = participant.CoreGroupParticipant.Statistics.MatchesLost,
+                                    Points = participant.CoreGroupParticipant.Statistics.Points
+                                }
+                            })
+                        ]
+                    };
+                }).OrderBy(x => x.AlphabeticalId)
+            ],
             Matches = tournament.Matches.Select(match =>
             {
                 return new GetTournamentResponseMatch
